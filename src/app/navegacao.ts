@@ -63,6 +63,7 @@ export const SECOES: Secao[] = [
         exata: true,
         tambem: ['/app/perfil/indique'],
       },
+      { para: '/app/perfil/avaliacao', nome: t.nav.avaliacao, cor: 'bg-[#a8c3b4]' },
       { para: '/app/perfil/conta', nome: t.nav.conta, cor: 'bg-[#8fa7c0]' },
     ],
   },
@@ -79,6 +80,7 @@ export const MENU_LATERAL: ItemMenu[] = [
   { para: '/app/ranking', nome: t.nav.ranking, cor: '#6E9BC9' },
   { para: '/app/loja', nome: t.nav.loja, cor: '#D9B56A' },
   { para: '/app/perfil', nome: t.nav.evolucao, cor: '#B9A2C4', fim: true },
+  { para: '/app/perfil/avaliacao', nome: t.nav.avaliacao, cor: '#A8C3B4' },
   { para: '/app/perfil/conta', nome: t.nav.conta, cor: '#8FA7C0' },
 ]
 

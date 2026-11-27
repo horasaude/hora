@@ -33,6 +33,7 @@ import { testarGravacaoLive } from './gravacao_live.test.mjs'
 import { testarReguaCobranca } from './regua_cobranca.test.mjs'
 import { testarCupons } from './cupons.test.mjs'
 import { testarParceiras } from './parceiras.test.mjs'
+import { testarAvaliacaoCorporal } from './avaliacao_corporal.test.mjs'
 
 const suites = [
   testarPerfis,
@@ -69,6 +70,7 @@ const suites = [
   testarConexaoGoogle,
   testarLinkAcesso,
   testarParceiras,
+  testarAvaliacaoCorporal,
 ]
 let falhas = 0
 for (const suite of suites) falhas += await suite()

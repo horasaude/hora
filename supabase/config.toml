@@ -455,3 +455,6 @@ verify_jwt = false
 
 [functions.cadastrar-parceira]
 verify_jwt = false
+
+[functions.avaliar-corpo]
+verify_jwt = false

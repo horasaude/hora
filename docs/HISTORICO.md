@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-27 · main · Avaliação corporal pela foto (IA)
+
+- Perfil > Avaliação corporal (/app/perfil/avaliacao), inspirada no Shaped que a Laís usa: a aluna informa peso, altura e idade, tira foto de frente e de lado com guia de pose, e o Claude (claude-opus-5-5, saída estruturada) confere as fotos e estima % de gordura e 6 medidas (cintura, quadril, braço, antebraço, coxa, panturrilha). Foto ruim volta para refazer com o motivo.
+- Laudo: peso, massa gorda e magra, água, gasto em repouso (Cunningham), IMC, índices de massa gorda e magra, cintura/altura, cintura/quadril, conicidade, cada um com faixa (Adequado, Atenção, Cuidado), nota de 0 a 100, medidas com a diferença da anterior, fotos e a tabela de evolução. Contas em src/domain/composicao.ts (faixas de mulher; gordura por Gallagher 2000).
+- Pronta também vira registro na Minha evolução (medidas). Limite de 3 tentativas por dia por aluna.
+- Banco: avaliacoes_corporais (só a service_role grava; dona e admin leem; dona apaga) e ajustar_gordura() para a profissional corrigir o % com bioimpedância. Função avaliar-corpo (segredo ANTHROPIC_API_KEY, conta da cliente).
+- Pendências: rodar o SQL, criar o segredo, publicar a função; painel das profissionais (ver avaliações e ajustar o %) ainda não tem tela.
+
 ## 2026-11-26 · main · Página da Black ORA (VSL) e menu de Configurações
 
 - /black: página preta com o verde da comunidade, válida até 30/11 23h59 (FIM_BLACK). VSL em pé de 1min36 (public/black/vsl.mp4, montada dos anúncios e do Boas-vindas das três), começa muda com "Toque para ouvir". Prova social com 14 antes e depois de pacientes da Ana, só as de roupa (public/black). Preço 12x R$ 87,90 no mensal (assinatura, não ocupa o limite).

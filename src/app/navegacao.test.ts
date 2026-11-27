@@ -35,6 +35,7 @@ describe('menu lateral da aluna', () => {
       'Ranking',
       'Loja',
       'Minha evolução',
+      'Avaliação corporal',
       'Minha conta',
     ])
   })

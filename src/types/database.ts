@@ -2055,6 +2055,75 @@ export type Database = {
           },
         ]
       }
+      avaliacoes_corporais: {
+        Row: {
+          ajustada_por: string | null
+          altura_cm: number
+          antebraco: number | null
+          braco: number | null
+          cintura: number | null
+          confianca: string | null
+          coxa: number | null
+          created_at: string
+          dia: string
+          foto_frente: string
+          foto_lado: string
+          gordura_pct: number | null
+          id: string
+          idade: number
+          motivo: string | null
+          panturrilha: number | null
+          perfil_id: string
+          peso: number
+          quadril: number | null
+          status: string
+        }
+        Insert: {
+          ajustada_por?: string | null
+          altura_cm: number
+          antebraco?: number | null
+          braco?: number | null
+          cintura?: number | null
+          confianca?: string | null
+          coxa?: number | null
+          created_at?: string
+          dia?: string
+          foto_frente: string
+          foto_lado: string
+          gordura_pct?: number | null
+          id?: string
+          idade: number
+          motivo?: string | null
+          panturrilha?: number | null
+          perfil_id: string
+          peso: number
+          quadril?: number | null
+          status: string
+        }
+        Update: {
+          ajustada_por?: string | null
+          altura_cm?: number
+          antebraco?: number | null
+          braco?: number | null
+          cintura?: number | null
+          confianca?: string | null
+          coxa?: number | null
+          created_at?: string
+          dia?: string
+          foto_frente?: string
+          foto_lado?: string
+          gordura_pct?: number | null
+          id?: string
+          idade?: number
+          motivo?: string | null
+          panturrilha?: number | null
+          perfil_id?: string
+          peso?: number
+          quadril?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
       medidas: {
         Row: {
           braco: number | null
@@ -3005,6 +3074,10 @@ export type Database = {
         Returns: undefined
       }
       eh_admin: { Args: never; Returns: boolean }
+      ajustar_gordura: {
+        Args: { p_avaliacao: string; p_gordura: number }
+        Returns: undefined
+      }
       encerrar_parceria: { Args: { p_perfil: string }; Returns: undefined }
       encerrar_pedido: {
         Args: { p_pedido: string; p_status: string }

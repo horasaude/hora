@@ -16,6 +16,7 @@ export const textosAluna = {
     desafioDoMes: 'Desafio do mês',
     comunidade: 'Comunidade',
     evolucao: 'Minha evolução',
+    avaliacao: 'Avaliação corporal',
     conta: 'Minha conta',
     liveHoje: 'Tem live hoje',
     trilha: 'Trilha',
