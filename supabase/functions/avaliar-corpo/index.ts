@@ -8,6 +8,8 @@ import { percentualGordura } from './gordura.ts'
 import { lerPedido, type Pedido } from './validar.ts'
 
 const LIMITE_DIA = 3
+/** Em teste: só a conta de desenvolvedora usa, sem limite por dia. Liberar = false. */
+const EM_TESTE = true
 
 function responder(corpo: Record<string, unknown>, status: number, origem: string): Response {
   return new Response(JSON.stringify(corpo), {
@@ -16,8 +18,10 @@ function responder(corpo: Record<string, unknown>, status: number, origem: strin
   })
 }
 
-/** Id da aluna logada com acesso ativo; senão null. */
-async function alunaAtiva(req: Request): Promise<string | null> {
+type Quem = { id: string; dev: boolean }
+
+/** Aluna logada com acesso ativo (ou a conta de desenvolvedora); senão null. */
+async function alunaAtiva(req: Request): Promise<Quem | null> {
   const autorizacao = req.headers.get('authorization') ?? ''
   const token = autorizacao.replace(/^Bearer\s+/i, '')
   if (!token) return null
@@ -31,8 +35,13 @@ async function alunaAtiva(req: Request): Promise<string | null> {
       auth: { persistSession: false },
     },
   )
-  const { data: ativo } = await dela.rpc('tem_acesso_ativo')
-  return ativo === true ? data.user.id : null
+  const [{ data: ativo }, { data: perfil }] = await Promise.all([
+    dela.rpc('tem_acesso_ativo'),
+    servico.from('perfis').select('desenvolvedora').eq('id', data.user.id).single(),
+  ])
+  const dev = perfil?.desenvolvedora === true
+  if (EM_TESTE && !dev) return null
+  return ativo === true || dev ? { id: data.user.id, dev } : null
 }
 
 async function passouDoLimite(perfil: string): Promise<boolean> {
@@ -79,8 +88,9 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS')
     return new Response(null, { status: 204, headers: cabecalhosCors(origem) })
   if (req.method !== 'POST') return responder({ ok: false }, 405, origem)
-  const perfil = await alunaAtiva(req)
-  if (!perfil) return responder({ ok: false, erro: 'sem_acesso' }, 403, origem)
+  const quem = await alunaAtiva(req)
+  if (!quem) return responder({ ok: false, erro: 'sem_acesso' }, 403, origem)
+  const perfil = quem.id
   let pedido: Pedido | null = null
   try {
     pedido = lerPedido(JSON.parse((await req.text()).slice(0, 2000)), perfil)
@@ -88,7 +98,8 @@ Deno.serve(async (req) => {
     pedido = null
   }
   if (!pedido) return responder({ ok: false, erro: 'invalido' }, 400, origem)
-  if (await passouDoLimite(perfil)) return responder({ ok: false, erro: 'limite' }, 429, origem)
+  if (!quem.dev && (await passouDoLimite(perfil)))
+    return responder({ ok: false, erro: 'limite' }, 429, origem)
   try {
     return responder(await avaliar(perfil, pedido), 200, origem)
   } catch (e) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MENU_LATERAL, secaoAtiva, telaAtiva } from './navegacao'
+import { liberada, MENU_LATERAL, secaoAtiva, telaAtiva } from './navegacao'
 
 describe('navegação da aluna', () => {
   it('agrupa as rotas nas 5 abas: tudo do tema fica em Comece aqui', () => {
@@ -41,5 +41,13 @@ describe('menu lateral da aluna', () => {
   })
   it('o ponto da live fica em Lives', () => {
     expect(MENU_LATERAL.filter((i) => i.live).map((i) => i.nome)).toEqual(['Lives'])
+  })
+})
+
+describe('telas em teste', () => {
+  it('avaliação corporal só para a conta de desenvolvedora', () => {
+    expect(liberada('/app/perfil/avaliacao', false)).toBe(false)
+    expect(liberada('/app/perfil/avaliacao', true)).toBe(true)
+    expect(liberada('/app/perfil/conta', false)).toBe(true)
   })
 })

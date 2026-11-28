@@ -69,6 +69,11 @@ export const SECOES: Secao[] = [
   },
 ]
 
+/** Telas em teste: só a conta de desenvolvedora vê, até liberar para as alunas. */
+const EM_TESTE = new Set(['/app/perfil/avaliacao'])
+export const liberada = (para: string, desenvolvedora: boolean) =>
+  desenvolvedora || !EM_TESTE.has(para)
+
 export type ItemMenu = { para: string; nome: string; cor: string; fim?: boolean; live?: boolean }
 
 /** Menu lateral do computador: lista simples, na ordem pedida, com a bolinha de cor de cada item. */

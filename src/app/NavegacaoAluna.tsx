@@ -1,9 +1,17 @@
 import { Link, useLocation } from 'react-router-dom'
 import { BotaoBrilho, ItemMenuLateral, LogoOra, Segmento } from '@/components/ui'
-import { useSair } from '@/features/auth'
+import { useMeuPerfil, useSair } from '@/features/auth'
 import { useTemLiveHoje } from '@/features/lives'
 import { IconeNavegacao } from './IconesNavegacao'
-import { destino, MENU_LATERAL, SECOES, secaoAtiva, telaAtiva, type Secao } from './navegacao'
+import {
+  destino,
+  liberada,
+  MENU_LATERAL,
+  SECOES,
+  secaoAtiva,
+  telaAtiva,
+  type Secao,
+} from './navegacao'
 import { textosAluna as t } from './textosAluna'
 
 /** Ponto dourado que pulsa quando há live hoje. */
@@ -20,7 +28,11 @@ export function PontoLive({ className = '' }: { className?: string }) {
 function useNavegacao() {
   const { pathname } = useLocation()
   const live = useTemLiveHoje()
-  return { secao: secaoAtiva(pathname), tela: telaAtiva(pathname), live }
+  const dev = Boolean(useMeuPerfil().data?.desenvolvedora)
+  const ver = (i: { para: string }) => liberada(i.para, dev)
+  const s = secaoAtiva(pathname)
+  const secao = s && { ...s, telas: s.telas.filter(ver) }
+  return { secao, tela: telaAtiva(pathname), live, menu: MENU_LATERAL.filter(ver) }
 }
 
 /** Celular: barra fixa embaixo com as 5 abas; a ativa em verde ORA. */
@@ -60,14 +72,14 @@ export function BarraInferior() {
 
 /** Computador: lista simples de botões, igual ao menu do painel; o ativo em vidro verde. */
 export function BarraLateral({ nome }: { nome: string }) {
-  const { tela, live } = useNavegacao()
+  const { tela, live, menu } = useNavegacao()
   const sair = useSair()
   return (
     <aside className="fixed top-4 bottom-4 left-4 hidden w-60 flex-col rounded-[24px] border border-linha/60 bg-white px-3.5 py-6 shadow-menu lg:flex">
       <LogoOra largura={118} className="mx-2.5 mb-2" />
       <nav className="mt-6 min-h-0 flex-1 overflow-y-auto">
         <ul className="flex flex-col gap-1">
-          {MENU_LATERAL.map((i) => (
+          {menu.map((i) => (
             <ItemMenuLateral
               key={i.para}
               tom="claro"
