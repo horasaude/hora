@@ -101,9 +101,7 @@ export function Laudo({ atual, anterior }: { atual: Avaliacao; anterior?: Avalia
       <div className="flex flex-col gap-5 lg:gap-6">
         <Indicadores c={c} />
         <Fotos a={atual} />
-        <p className="text-[13px] text-suave">
-          {atual.ajustada ? t.ajustada : t.confianca[atual.confianca]}. {textos.estimativa}
-        </p>
+        {atual.ajustada && <p className="text-[13px] text-suave">{t.ajustada}.</p>}
       </div>
     </div>
   )

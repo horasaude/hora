@@ -15,3 +15,6 @@ supabase/.temp
 supabase/.branches
 .claude/settings.local.json
 .demo/
+
+# dados baixados para treinar a avaliação corporal
+ml/corpo/dados

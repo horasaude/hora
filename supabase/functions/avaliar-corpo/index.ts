@@ -1,12 +1,11 @@
-// Avaliação corporal da aluna: lê as duas fotos da pasta dela, pede a estimativa ao Claude e grava
-// o resultado (ou o pedido para refazer). Pronta também vira um registro na Minha evolução.
-// A chave da IA e a de serviço ficam só aqui.
-import { encodeBase64 } from '@std/encoding/base64'
+// Avaliação corporal da aluna: as medidas chegam lidas das fotos no aparelho dela; o percentual de
+// gordura é calculado aqui (fórmula do NHANES) e a avaliação é gravada. Também vira um registro na
+// Minha evolução. A chave de serviço fica só aqui.
 import { createClient } from '@supabase/supabase-js'
 import { cabecalhosCors, origemPermitida } from '../_shared/cors.ts'
 import { servico } from '../_shared/servico.ts'
-import { estimar, type Foto } from './ia.ts'
-import { conferirEstimativa, lerPedido, type Pedido } from './validar.ts'
+import { percentualGordura } from './gordura.ts'
+import { lerPedido, type Pedido } from './validar.ts'
 
 const LIMITE_DIA = 3
 
@@ -36,15 +35,6 @@ async function alunaAtiva(req: Request): Promise<string | null> {
   return ativo === true ? data.user.id : null
 }
 
-async function foto(caminho: string): Promise<Foto> {
-  const { data, error } = await servico.storage.from('evolucao').download(caminho)
-  if (error || !data) throw new Error(`foto ${caminho}: ${error?.message}`)
-  return {
-    dados: encodeBase64(new Uint8Array(await data.arrayBuffer())),
-    tipo: data.type || 'image/webp',
-  }
-}
-
 async function passouDoLimite(perfil: string): Promise<boolean> {
   const desde = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
   const { count } = await servico
@@ -56,33 +46,31 @@ async function passouDoLimite(perfil: string): Promise<boolean> {
 }
 
 async function avaliar(perfil: string, p: Pedido) {
-  const [frente, lado] = await Promise.all([foto(p.foto_frente), foto(p.foto_lado)])
-  const e = await estimar(p, frente, lado)
-  const conferida = conferirEstimativa(e)
-  const { fotos_ok: _, ...medidas } = e
-  const linha: Record<string, unknown> = conferida.pronta
-    ? { perfil_id: perfil, ...p, ...medidas, status: 'pronta', motivo: null }
-    : { perfil_id: perfil, ...p, status: 'refazer', motivo: conferida.motivo }
+  const linha = {
+    perfil_id: perfil,
+    ...p,
+    gordura_pct: percentualGordura(p),
+    confianca: 'alta',
+    status: 'pronta',
+  }
   const { data, error } = await servico
     .from('avaliacoes_corporais')
     .insert(linha)
     .select('id, dia')
     .single()
   if (error || !data) throw new Error(`gravar: ${error?.message}`)
-  if (conferida.pronta) {
-    const { error: erroMedida } = await servico.from('medidas').insert({
-      perfil_id: perfil,
-      dia: data.dia,
-      peso: p.peso,
-      cintura: e.cintura,
-      quadril: e.quadril,
-      braco: e.braco,
-      coxa: e.coxa,
-      foto_path: p.foto_frente,
-    })
-    if (erroMedida) console.error('avaliar-corpo: medidas', erroMedida.message)
-  }
-  return { ok: true, id: data.id, status: linha.status, motivo: linha.motivo }
+  const { error: erroMedida } = await servico.from('medidas').insert({
+    perfil_id: perfil,
+    dia: data.dia,
+    peso: p.peso,
+    cintura: p.cintura,
+    quadril: p.quadril,
+    braco: p.braco,
+    coxa: p.coxa,
+    foto_path: p.foto_frente,
+  })
+  if (erroMedida) console.error('avaliar-corpo: medidas', erroMedida.message)
+  return { ok: true, id: data.id, status: 'pronta' }
 }
 
 Deno.serve(async (req) => {

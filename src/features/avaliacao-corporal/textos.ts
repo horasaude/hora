@@ -1,5 +1,6 @@
 // Textos da avaliação corporal (área da aluna). Os componentes só leem daqui.
 import type { Faixa } from '@/domain/composicao'
+import type { MotivoFoto } from '@/domain/conferenciaFoto'
 
 export const textos = {
   titulo: 'Avaliação corporal',
@@ -10,8 +11,6 @@ export const textos = {
   nova: 'Fazer avaliação',
   refazerMes: 'Fazer nova avaliação',
   privado: 'Só você e as profissionais veem.',
-  estimativa:
-    'Estimativa feita por inteligência artificial a partir das fotos. Não substitui a consulta.',
   dados: {
     titulo: 'Seus dados',
     peso: 'Peso (kg)',
@@ -30,7 +29,8 @@ export const textos = {
       'Corpo inteiro na foto, da cabeça aos pés.',
       'Lugar bem iluminado, fundo liso.',
       'Celular na altura da cintura, a uns 2 metros.',
-      'Braços um pouco afastados do corpo na de frente.',
+      'Na de frente, braços e pernas um pouco afastados do corpo.',
+      'Na de lado, braços esticados para a frente, na altura dos ombros.',
     ],
   },
   passos: ['Dados', 'Frente', 'Lado'],
@@ -38,7 +38,15 @@ export const textos = {
   continuar: 'Continuar',
   enviar: 'Ver meu resultado',
   analisando: 'Analisando suas fotos. Leva alguns segundos.',
-  refazer: 'Vamos tirar de novo',
+  motivos: {
+    sem_pessoa: 'Não encontrei você na foto. Tira de novo seguindo o guia.',
+    corpo_inteiro: 'Faltou um pedaço do corpo. Tira de novo da cabeça aos pés.',
+    longe: 'Você ficou longe demais. Chega um pouco mais perto da câmera.',
+    nao_frente: 'Essa foto não parece de frente. Fica de frente para a câmera.',
+    nao_lado: 'Essa foto não parece de lado. Vira de lado para a câmera.',
+    bracos: 'Afasta um pouco os braços do corpo e tira de novo.',
+    pernas: 'Afasta um pouco as pernas, sem encostar uma na outra.',
+  } satisfies Record<MotivoFoto, string>,
   limite: 'Você já fez 3 tentativas hoje. Tenta de novo amanhã.',
   falha: 'Não deu certo agora. Tenta de novo em instantes.',
   laudo: {
@@ -54,7 +62,6 @@ export const textos = {
     notaAjuda: 'Quanto mais perto de 100, melhor. Sobe conforme os indicadores entram na faixa.',
     evolucao: 'Evolução',
     ajustada: 'Percentual conferido pela profissional',
-    confianca: { alta: 'Fotos ótimas', media: 'Fotos boas', baixa: 'Fotos com pouca nitidez' },
   },
   indicadores: {
     gordura: 'Percentual de gordura',

@@ -12,7 +12,7 @@ export function useEnviarAvaliacao() {
   return useMutation({
     mutationFn: enviarAvaliacao,
     onSuccess: (r) => {
-      if (r.status !== 'pronta') return
+      if (!r.ok) return
       cliente.invalidateQueries({ queryKey: ['avaliacoes-corporais'] })
       cliente.invalidateQueries({ queryKey: ['medidas'] })
     },

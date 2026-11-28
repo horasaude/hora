@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-28 · main · Avaliação corporal sem Claude: medidas no aparelho e % pelo DXA
+
+- O Claude saiu (sem base científica para medir corpo). Agora as medidas saem das fotos no próprio celular: MediaPipe Pose (Google, Apache 2.0) acha os pontos e a silhueta (src/lib/poseCorpo.ts); a altura vira régua; largura na de frente e profundidade na de lado (src/domain/silhueta.ts, leituraFoto.ts, medidasFoto.ts).
+- Cintura e quadril viram fita pela ANSUR II (1.986 mulheres, Exército dos EUA, dados públicos): erro de 1,4 e 1,2 cm com larguras exatas. Coxa, panturrilha, braço e antebraço pela elipse, com fatores de CALIBRACAO ainda em 1.
+- % de gordura na função avaliar-corpo (gordura.ts): regressão treinada no NHANES (DXA, 7.791 mulheres), teste fora do treino com erro médio de 2,8 pontos. Treino em ml/corpo (Python; dados baixados em ml/corpo/dados, fora do Git).
+- Foto ruim (corpo cortado, longe, não está de frente ou de lado, braços ou pernas encostados) volta para aquela foto com o motivo. Laudo sem o aviso de estimativa (pedido da dona). Sem chave da Anthropic.
+- Pendências: calibrar com ~10 casos que têm laudo do Shaped; SQL, deploy da função e push.
+
 ## 2026-11-27 · main · Avaliação corporal pela foto (IA)
 
 - Perfil > Avaliação corporal (/app/perfil/avaliacao), inspirada no Shaped que a Laís usa: a aluna informa peso, altura e idade, tira foto de frente e de lado com guia de pose, e o Claude (claude-opus-5-5, saída estruturada) confere as fotos e estima % de gordura e 6 medidas (cintura, quadril, braço, antebraço, coxa, panturrilha). Foto ruim volta para refazer com o motivo.

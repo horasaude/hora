@@ -1,5 +1,8 @@
 import { z } from 'zod'
+import { conferirFoto, type MotivoFoto } from '@/domain/conferenciaFoto'
+import { medirFotos, type MedidasFoto } from '@/domain/medidasFoto'
 import { linksDasFotos, subirFoto } from '@/lib/fotos'
+import { lerCorpo } from '@/lib/poseCorpo'
 import { supabase } from '@/lib/supabase'
 
 export const PERIMETROS = [
@@ -13,7 +16,7 @@ export const PERIMETROS = [
 export type Perimetro = (typeof PERIMETROS)[number]
 
 const COLUNAS =
-  'id, dia, status, peso, altura_cm, idade, foto_frente, foto_lado, gordura_pct, cintura, quadril, braco, antebraco, coxa, panturrilha, confianca, motivo, ajustada_por'
+  'id, dia, status, peso, altura_cm, idade, foto_frente, foto_lado, gordura_pct, cintura, quadril, braco, antebraco, coxa, panturrilha, ajustada_por'
 
 export type Avaliacao = {
   id: string
@@ -22,7 +25,6 @@ export type Avaliacao = {
   altura_cm: number
   idade: number
   gordura_pct: number
-  confianca: 'alta' | 'media' | 'baixa'
   ajustada: boolean
   frente?: string
   lado?: string
@@ -46,7 +48,6 @@ export async function buscarAvaliacoes(perfil?: string): Promise<Avaliacao[]> {
     altura_cm: a.altura_cm,
     idade: a.idade,
     gordura_pct: a.gordura_pct ?? 0,
-    confianca: (a.confianca ?? 'media') as Avaliacao['confianca'],
     ajustada: Boolean(a.ajustada_por),
     cintura: a.cintura ?? 0,
     quadril: a.quadril ?? 0,
@@ -70,20 +71,37 @@ export type NovaAvaliacao = {
 const resposta = z.object({
   ok: z.boolean(),
   id: z.string().optional(),
-  status: z.enum(['pronta', 'refazer']).optional(),
-  motivo: z.string().nullish(),
   erro: z.string().optional(),
 })
-export type ResultadoAvaliacao = z.infer<typeof resposta>
+export type ResultadoAvaliacao = z.infer<typeof resposta> & {
+  refazer?: { foto: 'frente' | 'lado'; motivo: MotivoFoto }
+}
 
-/** Sobe as duas fotos na pasta dela e pede a avaliação ao servidor. */
+type Medicao =
+  { ok: true; medidas: MedidasFoto } | { ok: false; foto: 'frente' | 'lado'; motivo: MotivoFoto }
+
+/** Lê as duas fotos no aparelho: confere cada uma e tira as medidas. */
+export async function medirNoAparelho(n: NovaAvaliacao): Promise<Medicao> {
+  const frente = await lerCorpo(n.frente)
+  const motivoFrente = conferirFoto(frente, 'frente')
+  if (motivoFrente) return { ok: false, foto: 'frente', motivo: motivoFrente }
+  const lado = await lerCorpo(n.lado)
+  const motivoLado = conferirFoto(lado, 'lado')
+  if (motivoLado) return { ok: false, foto: 'lado', motivo: motivoLado }
+  return medirFotos(frente, lado, n.altura_cm)
+}
+
+/** Mede no aparelho, sobe as duas fotos na pasta dela e grava a avaliação no servidor. */
 export async function enviarAvaliacao(n: NovaAvaliacao): Promise<ResultadoAvaliacao> {
+  const medicao = await medirNoAparelho(n)
+  if (!medicao.ok) return { ok: false, refazer: { foto: medicao.foto, motivo: medicao.motivo } }
   const [foto_frente, foto_lado] = await Promise.all([
     subirFoto('evolucao', 'corpo-frente', n.frente),
     subirFoto('evolucao', 'corpo-lado', n.lado),
   ])
+  const { peso, altura_cm, idade } = n
   const { data, error } = await supabase.functions.invoke<unknown>('avaliar-corpo', {
-    body: { peso: n.peso, altura_cm: n.altura_cm, idade: n.idade, foto_frente, foto_lado },
+    body: { peso, altura_cm, idade, foto_frente, foto_lado, ...medicao.medidas },
   })
   if (error) {
     const corpo: unknown = await error.context?.json?.().catch(() => null)

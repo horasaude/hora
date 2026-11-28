@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { conferirEstimativa, lerPedido, type Estimativa } from './validar'
+import { lerPedido } from './validar'
 
 const EU = '00000000-0000-0000-0000-000000000002'
 const ok = {
@@ -8,11 +8,17 @@ const ok = {
   idade: 35,
   foto_frente: `${EU}/a.webp`,
   foto_lado: `${EU}/b.webp`,
+  cintura: 75.04,
+  quadril: 100,
+  braco: 28,
+  antebraco: 23,
+  coxa: 55,
+  panturrilha: 36,
 }
 
 describe('lerPedido da avaliação corporal', () => {
   it('aceita os dados dela e arredonda o peso', () => {
-    expect(lerPedido(ok, EU)).toEqual({ ...ok, peso: 72.8 })
+    expect(lerPedido(ok, EU)).toEqual({ ...ok, peso: 72.8, cintura: 75 })
   })
   it('recusa foto de outra pasta, foto repetida e caminho estranho', () => {
     expect(
@@ -25,36 +31,7 @@ describe('lerPedido da avaliação corporal', () => {
     expect(lerPedido({ ...ok, peso: 10 }, EU)).toBeNull()
     expect(lerPedido({ ...ok, altura_cm: '165' }, EU)).toBeNull()
     expect(lerPedido({ ...ok, idade: 35.5 }, EU)).toBeNull()
-  })
-})
-
-const boa: Estimativa = {
-  fotos_ok: true,
-  motivo: null,
-  gordura_pct: 30,
-  cintura: 75,
-  quadril: 100,
-  braco: 28,
-  antebraco: 23,
-  coxa: 55,
-  panturrilha: 36,
-  confianca: 'media',
-}
-
-describe('conferirEstimativa', () => {
-  it('pronta quando tudo está dentro das faixas', () => {
-    expect(conferirEstimativa(boa)).toEqual({ pronta: true })
-  })
-  it('usa o motivo da IA quando as fotos não servem', () => {
-    expect(
-      conferirEstimativa({ ...boa, fotos_ok: false, motivo: 'Tira de novo com mais luz.' }),
-    ).toEqual({
-      pronta: false,
-      motivo: 'Tira de novo com mais luz.',
-    })
-  })
-  it('medida fora da faixa vira refazer com o texto padrão', () => {
-    const r = conferirEstimativa({ ...boa, cintura: 15 })
-    expect(r.pronta).toBe(false)
+    expect(lerPedido({ ...ok, cintura: 15 }, EU)).toBeNull()
+    expect(lerPedido({ ...ok, coxa: undefined }, EU)).toBeNull()
   })
 })

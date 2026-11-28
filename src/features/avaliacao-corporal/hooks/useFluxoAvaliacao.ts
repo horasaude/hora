@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { prepararLeitor } from '@/lib/poseCorpo'
 import type { ValoresDados } from '../components/Passos'
 import { esquemaDados } from '../schemas/dados.schema'
 import { textos } from '../textos'
 import { useEnviarAvaliacao } from './useAvaliacoes'
 
 /** Passo a passo da avaliação: dados, foto de frente, foto de lado e envio.
- * Se a IA pedir para refazer, limpa as fotos e volta para a de frente com o motivo. */
+ * Se uma foto não servir, limpa só ela e volta para ela com o motivo. */
 export function useFluxoAvaliacao(inicial: ValoresDados, aoConcluir: () => void) {
   const enviar = useEnviarAvaliacao()
   const [passo, setPasso] = useState(0)
@@ -13,16 +14,21 @@ export function useFluxoAvaliacao(inicial: ValoresDados, aoConcluir: () => void)
   const [fotos, setFotos] = useState<[File | null, File | null]>([null, null])
   const [aviso, setAviso] = useState<string | null>(null)
 
+  useEffect(() => {
+    prepararLeitor().catch(() => undefined)
+  }, [])
+
   const mandar = (frente: File, lado: File) =>
     enviar.mutate(
       { ...esquemaDados.parse(valores), frente, lado },
       {
         onSuccess: (r) => {
-          if (r.status === 'pronta') return aoConcluir()
-          if (r.status !== 'refazer') return
-          setAviso(r.motivo ?? textos.falha)
-          setFotos([null, null])
-          setPasso(1)
+          if (r.ok) return aoConcluir()
+          if (!r.refazer) return
+          const deFrente = r.refazer.foto === 'frente'
+          setAviso(textos.motivos[r.refazer.motivo])
+          setFotos(([frente, lado]) => (deFrente ? [null, lado] : [frente, null]))
+          setPasso(deFrente ? 1 : 2)
         },
       },
     )
