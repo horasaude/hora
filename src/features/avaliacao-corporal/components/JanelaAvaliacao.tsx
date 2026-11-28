@@ -2,7 +2,8 @@ import { AvisoErro, BotaoBrilho, Janela } from '@/components/ui'
 import type { ResultadoAvaliacao } from '../api/avaliacao.api'
 import { useFluxoAvaliacao } from '../hooks/useFluxoAvaliacao'
 import { textos } from '../textos'
-import { PassoDados, PassoFoto, type ValoresDados } from './Passos'
+import { PassoFoto } from './PassoFoto'
+import { PassoDados, type ValoresDados } from './Passos'
 
 const t = textos
 
