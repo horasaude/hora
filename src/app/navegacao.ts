@@ -70,7 +70,7 @@ export const SECOES: Secao[] = [
 ]
 
 /** Telas em teste: só a conta de desenvolvedora vê, até liberar para as alunas. */
-const EM_TESTE = new Set(['/app/perfil/avaliacao'])
+const EM_TESTE = new Set<string>()
 export const liberada = (para: string, desenvolvedora: boolean) =>
   desenvolvedora || !EM_TESTE.has(para)
 

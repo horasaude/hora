@@ -45,8 +45,8 @@ describe('menu lateral da aluna', () => {
 })
 
 describe('telas em teste', () => {
-  it('avaliação corporal só para a conta de desenvolvedora', () => {
-    expect(liberada('/app/perfil/avaliacao', false)).toBe(false)
+  it('avaliação corporal liberada para todas as alunas', () => {
+    expect(liberada('/app/perfil/avaliacao', false)).toBe(true)
     expect(liberada('/app/perfil/avaliacao', true)).toBe(true)
     expect(liberada('/app/perfil/conta', false)).toBe(true)
   })

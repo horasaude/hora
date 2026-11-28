@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
 import { BotaoBrilho, Carregando, ErroCarregar, Vazio } from '@/components/ui'
-import { useMeuPerfil } from '@/features/auth'
 import type { Avaliacao } from '../api/avaliacao.api'
 import { HistoricoAvaliacoes } from '../components/HistoricoAvaliacoes'
 import { JanelaAvaliacao } from '../components/JanelaAvaliacao'
@@ -26,8 +24,6 @@ export function AvaliacaoCorporalPage() {
     lista.findIndex((a) => a.id === aberta),
   )
   const atual = lista[indice]
-  const perfil = useMeuPerfil().data
-  if (perfil && !perfil.desenvolvedora) return <Navigate to="/app/perfil" replace />
   return (
     <section className="flex flex-col gap-5 lg:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">

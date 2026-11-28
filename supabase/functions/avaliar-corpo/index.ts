@@ -9,7 +9,7 @@ import { lerPedido, type Pedido } from './validar.ts'
 
 const LIMITE_DIA = 3
 /** Em teste: só a conta de desenvolvedora usa, sem limite por dia. Liberar = false. */
-const EM_TESTE = true
+const EM_TESTE = false
 
 function responder(corpo: Record<string, unknown>, status: number, origem: string): Response {
   return new Response(JSON.stringify(corpo), {
