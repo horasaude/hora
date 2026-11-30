@@ -2,6 +2,10 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Tutorial da avaliação com fotos reais
+
+- Os desenhos de certo e errado do tutorial viraram fotos geradas no Google Flow (public/img/avaliacao/*.webp, 382x512): roupa, celular, pose de frente e de lado, mais a foto dos acessórios. Ilustracao.tsx mostra a foto com marca de certo ou errado; FotoPasso para foto única.
+
 ## 2026-11-30 · main · Laudo da avaliação corporal em PDF, no modelo do Shaped
 
 - Botão Baixar PDF na avaliação corporal: abre a impressão do navegador (Salvar como PDF) com 3 folhas A4 (components/pdf): composição (rosca, peso, massas, água, gasto, réguas de IMC, % de gordura, IMM, IMG e o quadrante), medidas (corpo com as 6 medidas, réguas de cintura, cintura/estatura, cintura/quadril e conicidade, resumo e nota ORA) e histórico (gráficos e tabela de indicadores). Réguas em src/domain/reguas.ts.

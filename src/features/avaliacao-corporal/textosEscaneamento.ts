@@ -9,6 +9,8 @@ type Tela = {
   desenho?: Desenho
   rotulos?: [string, string]
   lista?: string[]
+  /** Foto única do passo (public/img/avaliacao). */
+  foto?: string
 }
 
 export const tutorial: Tela[] = [
@@ -30,6 +32,7 @@ export const tutorial: Tela[] = [
     id: 'acessorios',
     titulo: 'Guarde os acessórios',
     texto: 'Tire tudo o que muda o contorno do corpo e prenda o cabelo.',
+    foto: 'acessorios',
     lista: ['Boné', 'Óculos', 'Relógio', 'Colar', 'Meias', 'Chinelo e tênis'],
   },
   {

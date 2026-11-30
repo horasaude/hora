@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BotaoBrilho, EscolherFoto } from '@/components/ui'
 import { destravarVoz } from '@/lib/voz'
 import { passosFinais, tutorial } from '../textosEscaneamento'
-import { Ilustracao } from './Ilustracao'
+import { FotoPasso, Ilustracao } from './Ilustracao'
 
 /** Uma tela do passo a passo: título, explicação e o certo e errado. */
 export function TelaTutorial({ indice }: { indice: number }) {
@@ -13,6 +13,7 @@ export function TelaTutorial({ indice }: { indice: number }) {
       <h3 className="text-[20px] font-bold text-verde-escuro">{tela.titulo}</h3>
       <p>{tela.texto}</p>
       {tela.desenho && tela.rotulos && <Ilustracao desenho={tela.desenho} rotulos={tela.rotulos} />}
+      {tela.foto && <FotoPasso nome={tela.foto} alt={tela.titulo} />}
       {tela.lista && (
         <ul className="grid grid-cols-2 gap-2">
           {tela.lista.map((item) => (
