@@ -402,10 +402,13 @@ body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  /* Sem altura fixa: no celular a folha de 297 mm passava da página por arredondamento ou
+     margem do navegador e sobrava uma folha em branco depois de cada uma. */
   .laudo-folha {
-    width: 210mm;
-    height: 297mm;
-    overflow: hidden;
+    width: 100%;
+    break-inside: avoid;
+  }
+  .laudo-folha:not(:last-child) {
     break-after: page;
   }
 }

@@ -2,6 +2,10 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · PDF da avaliação sem folhas em branco
+
+- A folha do laudo tinha altura fixa de 297 mm; no celular passava um pouco da página e sobrava uma folha em branco depois de cada uma. Agora a folha não tem altura fixa e só quebra página entre uma folha e outra (src/styles/index.css).
+
 ## 2026-11-30 · main · Avaliação corporal não guarda mais as fotos (como o Shaped)
 
 - As medidas já saíam do aparelho; agora as fotos também ficam só nele. O app não sobe mais as fotos, a função avaliar-corpo não pede nem grava caminho de foto, e o laudo não mostra fotos. Migração 20261130150000 deixa foto_frente e foto_lado opcionais. As 2 fotos que existiam foram apagadas, com autorização da dona.
