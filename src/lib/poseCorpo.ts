@@ -9,6 +9,8 @@ const MODELO =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task'
 
 let leitor: Promise<PoseLandmarker> | null = null
+/** Placa de vídeo (GPU) primeiro; se ela falhar ao ler (acontece em alguns iPhones), só processador. */
+let soProcessador = false
 
 async function criar(): Promise<PoseLandmarker> {
   const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision')
@@ -20,7 +22,7 @@ async function criar(): Promise<PoseLandmarker> {
       numPoses: 1,
       outputSegmentationMasks: true,
     })
-  return abrir('GPU').catch(() => abrir('CPU'))
+  return soProcessador ? abrir('CPU') : abrir('GPU').catch(() => abrir('CPU'))
 }
 
 /** Carrega o leitor (pode chamar antes, enquanto a aluna tira as fotos). */
@@ -35,7 +37,15 @@ export function prepararLeitor(): Promise<PoseLandmarker> {
 /** Pontos do corpo e silhueta de uma imagem já desenhada no canvas. */
 async function lerCanvas(canvas: HTMLCanvasElement): Promise<Foto> {
   const { width: largura, height: altura } = canvas
-  const resultado = (await prepararLeitor()).detect(canvas)
+  let resultado
+  try {
+    resultado = (await prepararLeitor()).detect(canvas)
+  } catch (e) {
+    if (soProcessador) throw e
+    soProcessador = true
+    leitor = null
+    resultado = (await prepararLeitor()).detect(canvas)
+  }
   const mascara = resultado.segmentationMasks?.[0]
   const pontos = resultado.landmarks[0]
   if (!mascara || !pontos) {

@@ -1,9 +1,10 @@
 import { AvisoErro, BotaoBrilho, Janela } from '@/components/ui'
 import type { ResultadoAvaliacao } from '../api/avaliacao.api'
-import { useFluxoAvaliacao } from '../hooks/useFluxoAvaliacao'
+import { TOTAL_PASSOS, useFluxoAvaliacao } from '../hooks/useFluxoAvaliacao'
 import { textos } from '../textos'
-import { PassoFoto } from './PassoFoto'
+import { Escaneamento } from './Escaneamento'
 import { PassoDados, type ValoresDados } from './Passos'
+import { TelaEscanear, TelaSom, TelaTutorial } from './TelaTutorial'
 
 const t = textos
 
@@ -13,37 +14,50 @@ const avisoDoResultado = (r: ResultadoAvaliacao | undefined, falhou: boolean) =>
   return null
 }
 
-type Rodape = { passo: number; enviando: boolean; aoVoltar: () => void; aoAvancar: () => void }
+type Rodape = {
+  rotulo: string | null
+  enviando: boolean
+  aoVoltar: () => void
+  aoAvancar: () => void
+}
 
-function RodapeFluxo({ passo, enviando, aoVoltar, aoAvancar }: Rodape) {
+function RodapeFluxo({ rotulo, enviando, aoVoltar, aoAvancar }: Rodape) {
   return (
     <div className="flex justify-between gap-3">
       <BotaoBrilho tom="cinza" disabled={enviando} onClick={aoVoltar}>
         {t.voltar}
       </BotaoBrilho>
-      <BotaoBrilho tom="escuro" disabled={enviando} onClick={aoAvancar}>
-        {enviando ? t.analisando : passo === 2 ? t.enviar : t.continuar}
-      </BotaoBrilho>
+      {rotulo && (
+        <BotaoBrilho tom="escuro" disabled={enviando} onClick={aoAvancar}>
+          {enviando ? t.analisando : rotulo}
+        </BotaoBrilho>
+      )}
     </div>
   )
 }
 
 type Props = { inicial: ValoresDados; aoFechar: () => void; aoConcluir: () => void }
 
-/** Três passos: dados, foto de frente e foto de lado. */
+/** Dados, tutorial como no Shaped, teste do som e o escaneamento pela câmera. */
 export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
   const f = useFluxoAvaliacao(inicial, aoConcluir)
   const enviando = f.enviar.isPending
+  const temFotos = Boolean(f.fotos[0] && f.fotos[1])
+  const rotulo = !f.ultimo ? t.continuar : temFotos || enviando ? t.enviar : null
   const rodape = (
     <RodapeFluxo
-      passo={f.passo}
+      rotulo={rotulo}
       enviando={enviando}
       aoVoltar={() => (f.passo === 0 ? aoFechar() : f.setPasso(f.passo - 1))}
       aoAvancar={f.avancar}
     />
   )
   return (
-    <Janela titulo={`${t.titulo} · ${t.passos[f.passo]}`} aoFechar={aoFechar} rodape={rodape}>
+    <Janela
+      titulo={`${t.titulo} · ${t.passo(f.passo + 1, TOTAL_PASSOS)}`}
+      aoFechar={aoFechar}
+      rodape={rodape}
+    >
       <div className="mb-4 empty:hidden">
         <AvisoErro
           texto={f.aviso ?? (enviando ? null : avisoDoResultado(f.enviar.data, f.enviar.isError))}
@@ -51,15 +65,12 @@ export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
       </div>
       {f.passo === 0 ? (
         <PassoDados valores={f.valores} mudar={f.setValores} />
+      ) : f.ultimo ? (
+        <TelaEscanear aoComecar={f.comecar} fotos={f.fotos} aoEscolher={f.escolher} />
+      ) : f.passo === TOTAL_PASSOS - 2 ? (
+        <TelaSom />
       ) : (
-        <PassoFoto
-          key={f.passo}
-          lado={f.passo === 2}
-          arquivo={f.fotos[f.passo - 1] ?? null}
-          aoEscolher={f.escolherFoto}
-          aoTirar={f.tirada}
-          abrirCamera={f.passo === 2 && f.seguida}
-        />
+        <TelaTutorial indice={f.passo - 1} />
       )}
       {enviando && (
         <p role="status" className="mt-4 text-sm text-suave">
@@ -67,6 +78,9 @@ export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
         </p>
       )}
       <p className="mt-4 text-[13px] text-suave">{t.privado}</p>
+      {f.escaneando && (
+        <Escaneamento aoConcluir={f.escaneado} aoFechar={() => f.setEscaneando(false)} />
+      )}
     </Janela>
   )
 }

@@ -11,6 +11,8 @@ const PARA_ESCANEAR = 4
 const PARA_TIRAR = 10
 /** Quadros seguidos sem achar o corpo antes de pedir para se posicionar (um ou outro falha). */
 const PERDIDAS = 4
+/** Erros seguidos do leitor antes de desistir e oferecer a galeria. */
+const ERROS = 12
 
 export type Leitura = {
   pontos: Ponto[]
@@ -20,14 +22,17 @@ export type Leitura = {
   certas: number
 }
 
+type Opcoes = {
+  video: RefObject<HTMLVideoElement | null>
+  lado: boolean
+  ativo: boolean
+  nivelOk: boolean
+  aoTirar: (f: File) => void
+}
+
 /** Lê a pose na câmera algumas vezes por segundo e tira a foto sozinha quando a pose
  * fica certa (e o celular nivelado) por alguns instantes. */
-export function useLeituraAoVivo(
-  video: RefObject<HTMLVideoElement | null>,
-  lado: boolean,
-  nivelOk: boolean,
-  aoTirar: (f: File) => void,
-) {
+export function useLeituraAoVivo({ video, lado, ativo, nivelOk, aoTirar }: Opcoes) {
   const [leitura, setLeitura] = useState<Leitura | null>(null)
   const [semLeitor, setSemLeitor] = useState(false)
   const tirar = useRef(aoTirar)
@@ -38,16 +43,16 @@ export function useLeituraAoVivo(
   })
 
   useEffect(() => {
+    if (!ativo) return
     let viva = true
-    let certas = 0
-    let perdidas = 0
-    let relogio = 0
+    let [certas, perdidas, erros, relogio] = [0, 0, 0, 0]
     /** Uma leitura; devolve true quando a foto já foi tirada. */
     const passo = async () => {
       const v = video.current
       if (!v?.videoWidth) return false
       const f = await lerQuadro(v)
       if (!viva) return true
+      erros = 0
       perdidas = f.pontos.length ? 0 : perdidas + 1
       if (perdidas > 0 && perdidas < PERDIDAS) return false
       const motivo = poseAoVivo(f, lado ? 'lado' : 'frente')
@@ -59,19 +64,24 @@ export function useLeituraAoVivo(
       if (foto && viva) tirar.current(foto)
       return Boolean(foto)
     }
+    const falhou = () => {
+      erros += 1
+      if (erros >= ERROS) setSemLeitor(true)
+      return erros >= ERROS
+    }
     const ler = (): void =>
       void passo()
-        .catch(() => false)
-        .then((feito) => {
-          if (viva && !feito) relogio = window.setTimeout(ler, INTERVALO)
+        .catch(falhou)
+        .then((parar) => {
+          if (viva && !parar) relogio = window.setTimeout(ler, INTERVALO)
         })
     prepararLeitor().then(ler, () => viva && setSemLeitor(true))
     return () => {
       viva = false
       clearTimeout(relogio)
     }
-  }, [video, lado])
+  }, [video, lado, ativo])
 
-  const escaneando = (leitura?.certas ?? 0) >= PARA_ESCANEAR
-  return { leitura, escaneando, semLeitor }
+  const escaneando = ativo && (leitura?.certas ?? 0) >= PARA_ESCANEAR
+  return { leitura: ativo ? leitura : null, escaneando, semLeitor }
 }

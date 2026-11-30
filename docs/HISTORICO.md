@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Tutorial como no Shaped, áudio gravado e escaneamento com contagem
+
+- A dona testou no iPhone e não falou nada nem escaneou. Voz do navegador não toca no silencioso: troquei por falas gravadas (voz Luciana, public/audio/avaliacao, gerar com scripts/audios-avaliacao.sh) tocadas por um único tocador liberado no toque (src/lib/voz.ts).
+- Tutorial antes da câmera, igual ao Shaped (textosEscaneamento.ts, TelaTutorial.tsx, Ilustracao.tsx com certo e errado em silhuetas): preparo, roupa justa, acessórios, celular no umbigo, pose de frente, pose de lado, teste do som e o resumo. Fotos da galeria ficam como alternativa no último passo.
+- Escaneamento (Escaneamento.tsx, useEscaneamento.ts): nível do celular com botão Iniciar câmera só nivelado, 10 segundos para se posicionar com a contagem falada, leitura ao vivo, foto sozinha, e o mesmo de lado; depois envia. Leitor cai da GPU para o processador se falhar e, com erro seguido, oferece a galeria.
+- Conferido com o vídeo do Shaped da dona, do nível até o envio.
+- Pendência: fotos reais de uma modelo no lugar das silhuetas do tutorial (opcional).
+
 ## 2026-11-30 · main · Câmera da avaliação igual ao escaneamento do Shaped
 
 - Bug: na foto de frente com os braços abertos (pose do Shaped) o braço era medido na horizontal e parecia grosso demais, então a foto voltava sempre com "afaste os braços" (aviso ficava escondido embaixo). Agora braço e antebraço são medidos em ângulo reto com o osso (silhueta.ts larguraAtravessada) e o aviso fica no topo da janela.
