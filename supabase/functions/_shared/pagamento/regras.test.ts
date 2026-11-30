@@ -7,6 +7,7 @@ import {
   cpfValido,
   dataAsaas,
   fimDoAcesso,
+  precoPlanoQuiz,
   precoPedido,
   reais,
   type ConfiguracaoPrecos,
@@ -104,5 +105,22 @@ describe('cupom', () => {
       expect(aplicarCupom(base, c)).toBe(esperado)
       expect(cupomTela(base, c)).toBe(esperado)
     }
+  })
+})
+
+describe('precoPlanoQuiz', () => {
+  const c = { plano_mensal: 7990, plano_primeiro_mes: 4990 }
+  it('cartão: mensalidade cheia, N cobranças e o 1º mês à parte', () => {
+    expect(precoPlanoQuiz('recorrente', 6, c)).toEqual({
+      valorCentavos: 7990,
+      parcelas: 6,
+      oferta: false,
+      mesesAcesso: 6,
+      primeiroCentavos: 4990,
+    })
+  })
+  it('Pix: soma o 1º mês com os outros', () => {
+    expect(precoPlanoQuiz('pix', 3, c).valorCentavos).toBe(4990 + 7990 * 2)
+    expect(precoPlanoQuiz('pix', 3, c).mesesAcesso).toBe(3)
   })
 })

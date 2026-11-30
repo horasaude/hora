@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Quiz por objetivo vira a página inicial (fase 1)
+
+- Página inicial (/) agora é o quiz no modelo do vídeo do Seca Barriga (src/features/quiz): idade, objetivo (emagrecer com caneta, sem caneta, ganhar massa magra, manter), desejos, físico, corpo, treino, regiões (bonequinha), rotina, sono, hábitos, alimentação, altura, peso, meta, compromisso, contato. Depois: diagnóstico da trava, raspadinha e oferta. A página antiga ficou escondida em /comunidade.
+- Plano: R$ 79,90 por mês, 1º mês R$ 49,90 (configuracoes.plano_mensal e plano_primeiro_mes). Meses pelos kg: perder até 4 kg 3, até 8 kg 6, até 12 kg 9, mais 12; ganhar até 2/4/6 kg 3/6/9, mais 12; manter ela escolhe 3, 6 ou 12 (src/domain/quiz.ts).
+- Lead do quiz na tabela quiz_leads pela função nova salvar-quiz (só service role grava, admin lê). Checkout no modo quiz: só cartão mensal (assinatura de N meses, 1ª com desconto e depois o valor muda) e Pix à vista (1º mês + resto), sem cupom. criar-pedido aceita meses, objetivo e quiz.
+- Migração 20261130190000_quiz_plano: quiz_leads, pedidos.meses_acesso aceita 3/6/9/12/13, pedidos.quiz_id e objetivo, preço do plano, cobranca_assinatura conclui em pedidos.parcelas (pedido antigo continua 12).
+- Pendente: fotos do quiz (public/quiz/*.webp, geradoras sem crédito), fase 2 (app por objetivo), painel das 4 trilhas.
+
 ## 2026-11-30 · main · PDF da avaliação sem folhas em branco
 
 - A folha do laudo tinha altura fixa de 297 mm; no celular passava um pouco da página e sobrava uma folha em branco depois de cada uma. Agora a folha não tem altura fixa e só quebra página entre uma folha e outra (src/styles/index.css).

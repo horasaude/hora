@@ -40,6 +40,10 @@ export type NovoPedido = {
   rastreio: { fbp?: string; fbc?: string; recusou?: boolean }
   cartao?: CartaoPedido
   parcelas?: number
+  /** Plano do quiz. */
+  meses?: number
+  objetivo?: string
+  quiz?: string | null
 }
 
 async function chamar(corpo: unknown): Promise<RespostaPedido> {

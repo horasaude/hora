@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { cpfValido, PLANOS } from '../_shared/pagamento/regras.ts'
+import { cpfValido, MESES_PLANO, PLANOS } from '../_shared/pagamento/regras.ts'
 
 const texto = (max: number) => z.string().trim().max(max).optional()
 const digitos = (re: RegExp) =>
@@ -65,8 +65,17 @@ export const esquemaPedido = z
       .nullish(),
     cartao: cartao.optional(),
     parcelas: z.number().int().min(1).max(12).optional(),
+    /** Plano do quiz: meses do plano, objetivo e o lead (cartão mensal ou Pix, sem cupom). */
+    meses: z
+      .number()
+      .refine((v) => (MESES_PLANO as readonly number[]).includes(v))
+      .transform((v) => v as (typeof MESES_PLANO)[number])
+      .optional(),
+    objetivo: z.enum(['caneta', 'sem_caneta', 'massa', 'manter']).optional(),
+    quiz: z.uuid().nullish(),
   })
   .refine((d) => d.plano === 'pix' || d.cartao)
+  .refine((d) => !d.meses || (d.objetivo && d.plano !== 'parcelado'))
 
 export type EntradaPedido = z.infer<typeof esquemaPedido>
 export type Cartao = z.infer<typeof cartao>

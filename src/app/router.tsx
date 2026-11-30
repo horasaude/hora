@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom'
+import { QuizPage } from '@/features/quiz'
 import { BlackPage, ObrigadaPage, PrivacidadePage, TermosPage, VendasPage } from '@/features/vendas'
 import { rotasAluna } from './rotasAluna'
 import { TelaErro } from './TelaErro'
@@ -96,7 +97,8 @@ export const router = createBrowserRouter([
     // Erro inesperado ao carregar (ex.: versão nova no ar): tela com Recarregar em vez de página em branco.
     errorElement: <TelaErro tipo="geral" />,
     children: [
-      { path: '/', element: <VendasPage /> },
+      { path: '/', element: <QuizPage /> },
+      { path: '/comunidade', element: <VendasPage /> },
       { path: '/black', element: <BlackPage /> },
       { path: '/obrigada', element: <ObrigadaPage /> },
       { path: '/termos', element: <TermosPage /> },

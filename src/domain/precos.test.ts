@@ -90,6 +90,7 @@ describe('preços vindos da configuração', () => {
     oferta: { pix: 250000, parcelado: 25000, recorrente: 27000 },
     ofertaInicio: new Date('2026-11-01T03:00:00Z'),
     ofertaFim: new Date('2026-11-02T02:59:59Z'),
+    plano: { mensal: 7990, primeiro: 4990 },
   }
   it('usa a tabela e a janela configuradas', () => {
     expect(precosVigentes(new Date('2026-10-24T15:00:00Z'), c)).toMatchObject({

@@ -1,0 +1,135 @@
+import { sentidoDoObjetivo } from '@/domain/quiz'
+import { objetivoDe, type Passo, type Respostas } from '../tipos'
+
+const mantem = (r: Respostas) => sentidoDoObjetivo(objetivoDe(r)) === 'manter'
+
+export const metas: Passo[] = [
+  {
+    id: 'altura',
+    bloco: 'Metas',
+    tipo: 'numero',
+    titulo: 'Qual é a sua altura?',
+    unidade: 'cm',
+    min: 130,
+    max: 210,
+    dica: 'Digite em centímetros, ex.: 165',
+  },
+  {
+    id: 'peso',
+    bloco: 'Metas',
+    tipo: 'numero',
+    titulo: 'Qual é o seu peso atual?',
+    unidade: 'kg',
+    min: 35,
+    max: 250,
+    dica: 'Digite em kg, ex.: 72',
+  },
+  {
+    id: 'meta',
+    bloco: 'Metas',
+    tipo: 'numero',
+    se: (r) => !mantem(r),
+    titulo: (r) =>
+      sentidoDoObjetivo(objetivoDe(r)) === 'ganhar'
+        ? 'Com quantos kg você quer chegar?'
+        : 'Qual é o peso que você deseja?',
+    unidade: 'kg',
+    min: 35,
+    max: 250,
+    dica: 'Digite em kg, ex.: 65',
+  },
+  {
+    id: 'meses_manter',
+    bloco: 'Metas',
+    tipo: 'unica',
+    se: mantem,
+    titulo: 'Por quanto tempo você quer o nosso acompanhamento?',
+    opcoes: [
+      { id: '3', rotulo: '3 meses' },
+      { id: '6', rotulo: '6 meses' },
+      { id: '12', rotulo: '12 meses' },
+    ],
+  },
+  { id: 'perfil', bloco: 'Metas', tipo: 'tela', tela: 'perfil', titulo: 'Aqui está o seu perfil' },
+  {
+    id: 'compromisso',
+    bloco: 'Metas',
+    tipo: 'unica',
+    titulo: 'Você tem algum compromisso importante pela frente?',
+    sub: 'Ter uma data marcada ajuda a chegar lá',
+    opcoes: [
+      { id: 'viagem', rotulo: 'Praia ou viagem' },
+      { id: 'casamento', rotulo: 'Casamento' },
+      { id: 'aniversario', rotulo: 'Aniversário' },
+      { id: 'reencontro', rotulo: 'Reencontro com amigos' },
+      { id: 'trabalho', rotulo: 'Ensaio ou evento de trabalho' },
+      { id: 'nada', rotulo: 'Nada marcado' },
+    ],
+  },
+  {
+    id: 'data',
+    bloco: 'Metas',
+    tipo: 'data',
+    se: (r) => Boolean(r.compromisso) && r.compromisso !== 'nada',
+    titulo: 'Quando é o seu compromisso?',
+    sub: 'Vamos usar essa data como alvo',
+  },
+  { id: 'previsao', bloco: 'Metas', tipo: 'tela', tela: 'previsao', titulo: 'Seu plano' },
+  {
+    id: 'impediu',
+    bloco: 'Metas',
+    tipo: 'varias',
+    titulo: 'O que te impediu de chegar lá antes?',
+    sub: 'Escolha todos que se aplicam',
+    opcoes: [
+      { id: 'motivacao', rotulo: 'Falta de motivação' },
+      { id: 'plano', rotulo: 'Não tinha um plano claro' },
+      { id: 'tempo', rotulo: 'Falta de tempo' },
+      { id: 'fome', rotulo: 'Fome e ansiedade' },
+      { id: 'desisti', rotulo: 'Comecei e desisti no meio' },
+      { id: 'genetica', rotulo: 'Achei que era genética' },
+    ],
+  },
+  {
+    id: 'motivacao',
+    bloco: 'Metas',
+    tipo: 'varias',
+    titulo: 'Qual é a sua maior motivação?',
+    sub: 'Escolha todas que quiser',
+    opcoes: [
+      { id: 'aparencia', rotulo: 'Gostar do que vejo no espelho' },
+      { id: 'confianca', rotulo: 'Me sentir confiante no meu corpo' },
+      { id: 'saude', rotulo: 'Saúde e longevidade' },
+      { id: 'filhos', rotulo: 'Ter pique para os filhos' },
+      { id: 'roupas', rotulo: 'Voltar a usar as roupas que gosto' },
+      { id: 'provar', rotulo: 'Provar para mim mesma que consigo' },
+    ],
+  },
+  {
+    id: 'confianca',
+    bloco: 'Metas',
+    tipo: 'unica',
+    titulo: 'Quão confiante você está de chegar lá?',
+    opcoes: [
+      { id: 'consigo', rotulo: 'Acredito que consigo' },
+      { id: 'tentar', rotulo: 'Estou insegura, mas vou tentar' },
+      { id: 'insegura', rotulo: 'Ainda estou bem insegura' },
+    ],
+  },
+  { id: 'carregando', bloco: 'Metas', tipo: 'tela', tela: 'carregando', titulo: '' },
+  {
+    id: 'email',
+    bloco: 'Metas',
+    tipo: 'campo',
+    campo: 'email',
+    titulo: 'Digite seu e-mail para receber o seu plano',
+  },
+  { id: 'nome', bloco: 'Metas', tipo: 'campo', campo: 'nome', titulo: 'Qual é o seu nome?' },
+  {
+    id: 'whatsapp',
+    bloco: 'Metas',
+    tipo: 'campo',
+    campo: 'whatsapp',
+    titulo: 'Digite seu WhatsApp para liberar o resultado',
+  },
+]

@@ -420,6 +420,9 @@ verify_jwt = false
 [functions.criar-pedido]
 verify_jwt = false
 
+[functions.salvar-quiz]
+verify_jwt = false
+
 [functions.pagamento-webhook]
 verify_jwt = false
 

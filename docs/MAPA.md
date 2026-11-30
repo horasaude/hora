@@ -7,7 +7,8 @@ Fonte única de "onde está cada coisa". Atualizado ao fim de cada tarefa (/fim)
 
 | Rota                                                            | Página                                                     | Feature                       | Acesso                 | Carga                    |
 | --------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------- | ---------------------- | ------------------------ |
-| /                                                               | VendasPage                                                 | vendas                        | público                | pacote inicial           |
+| /comunidade (antiga /)                                          | VendasPage                                                 | vendas                        | público                | pacote inicial           |
+| /                                                               | QuizPage (quiz por objetivo, oferta)                       | quiz                          | público                | pacote inicial           |
 | /black                                                          | BlackPage                                                  | vendas                        | público                | sob demanda              |
 | /obrigada                                                       | ObrigadaPage                                               | vendas                        | público                | pacote inicial           |
 | /termos                                                         | TermosPage                                                 | vendas                        | público                | pacote inicial           |
@@ -28,6 +29,7 @@ Fonte única de "onde está cada coisa". Atualizado ao fim de cada tarefa (/fim)
 | /app/loja, /app/loja/:id                                        | LojaPage, ProdutoPage                                      | loja                          | logada                 | lazy                     |
 | /app/perfil (Minha evolução), /app/perfil/conta (Minha conta)   | PerfilPage                                                 | perfil                        | logada                 | lazy                     |
 | /app/admin/...                                                  | painel (conteúdo, lives, avisos)                           | admin                         | papel admin            | lazy (admin, 25 KB)      |
+| quiz                                                            | quiz da página inicial, diagnóstico, raspadinha e oferta   | QuizPage                      |
 | checkout                                                        | checkout próprio (resumo, dados, pagamento, lateral)       | CheckoutPage, salvarInscricao |
 | \*                                                              | vai para /                                                 |                               |                        |                          |
 

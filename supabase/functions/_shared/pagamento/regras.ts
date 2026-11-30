@@ -21,7 +21,9 @@ export type PrecoPedido = {
   valorCentavos: number
   parcelas: number
   oferta: boolean
-  mesesAcesso: 12 | 13
+  mesesAcesso: number
+  /** Plano do quiz no cartão: valor do 1º mês (com o desconto da raspadinha). */
+  primeiroCentavos?: number
 }
 
 export function emOferta(agora: Date, c: ConfiguracaoPrecos): boolean {
@@ -42,8 +44,39 @@ export function precoPedido(plano: Plano, agora: Date, c: ConfiguracaoPrecos): P
   return { valorCentavos: c.recorrente_oferta, parcelas: 12, oferta, mesesAcesso }
 }
 
+export const MESES_PLANO = [3, 6, 9, 12] as const
+export type MesesPlano = (typeof MESES_PLANO)[number]
+
+/** Preços do plano por objetivo (tabela configuracoes), em centavos. */
+export type PrecosPlano = { plano_mensal: number; plano_primeiro_mes: number }
+
+/**
+ * Plano do quiz: R$ X por mês pelos meses do plano, com o 1º mês mais barato.
+ * Cartão: assinatura de N mensalidades. Pix: tudo de uma vez (1º mês + os outros).
+ */
+export function precoPlanoQuiz(
+  plano: 'pix' | 'recorrente',
+  meses: MesesPlano,
+  c: PrecosPlano,
+): PrecoPedido {
+  if (plano === 'pix')
+    return {
+      valorCentavos: c.plano_primeiro_mes + c.plano_mensal * (meses - 1),
+      parcelas: 1,
+      oferta: false,
+      mesesAcesso: meses,
+    }
+  return {
+    valorCentavos: c.plano_mensal,
+    parcelas: meses,
+    oferta: false,
+    mesesAcesso: meses,
+    primeiroCentavos: c.plano_primeiro_mes,
+  }
+}
+
 /** Fim do acesso: aprovação + 12 meses (13 com a oferta do dia 24/10). */
-export function fimDoAcesso(aprovadoEm: Date, meses: 12 | 13): Date {
+export function fimDoAcesso(aprovadoEm: Date, meses: number): Date {
   const fim = new Date(aprovadoEm)
   fim.setUTCMonth(fim.getUTCMonth() + meses)
   return fim

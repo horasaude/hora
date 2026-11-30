@@ -9,6 +9,8 @@ export type Configuracao = {
   oferta: TabelaPrecos
   ofertaInicio: Date
   ofertaFim: Date
+  /** Plano por objetivo (quiz): valor de cada mês e do 1º mês com o desconto da raspadinha. */
+  plano: { mensal: number; primeiro: number }
 }
 
 export const CONFIGURACAO_PADRAO: Configuracao = {
@@ -16,4 +18,5 @@ export const CONFIGURACAO_PADRAO: Configuracao = {
   oferta: { pix: 189700, parcelado: 18770, recorrente: 21770 },
   ofertaInicio: new Date('2026-10-24T03:00:00Z'),
   ofertaFim: new Date('2026-10-25T02:59:59Z'),
+  plano: { mensal: 7990, primeiro: 4990 },
 }

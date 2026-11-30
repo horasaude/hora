@@ -13,7 +13,8 @@ import { Lateral } from '../components/Lateral'
 import { Pagamento } from '../components/Pagamento'
 import { PixGerado } from '../components/PixGerado'
 import { Resumo } from '../components/Resumo'
-import { totalParcelado, valorDoPlano } from '../components/valores'
+import { ResumoQuiz } from '../components/ResumoQuiz'
+import { totalParcelado, valorDoPlano, valorQuiz } from '../components/valores'
 import { useCheckout } from '../hooks/useCheckout'
 import { useCupom, usePlanoDoCupom } from '../hooks/useCupom'
 import { useFinalizar } from '../hooks/useFinalizar'
@@ -21,6 +22,7 @@ import { textos } from '../textos'
 
 /** Pixel da Meta: visita e início da compra. */
 function useEventosCheckout() {
+  useEffect(() => iniciarRevelar(), [])
   useEffect(() => {
     eventoMeta('PageView')
     eventoMeta('InitiateCheckout', { currency: 'BRL' })
@@ -42,19 +44,21 @@ export function CheckoutPage() {
   const [agora] = useState(() => new Date())
   const cupom = useCupom()
   const precos = precosComCupom(precosVigentes(agora, config), cupom.aplicado)
-  const { form, cpf, whatsapp, cartao } = useCheckout()
-  const plano = form.watch('plano')
-  const parcelas = Number(form.watch('parcelas'))
+  const { form, cpf, whatsapp, cartao, quiz } = useCheckout()
+  const [plano, parcelas] = [form.watch('plano'), Number(form.watch('parcelas'))]
   usePlanoDoCupom(cupom.aplicado, plano, (p) => form.setValue('plano', p))
-  const codigoCupom =
-    cupom.aplicado && cupomVale(cupom.aplicado, plano) ? cupom.aplicado.codigo : null
-  const { finalizar, enviando, erro, resultado, recomecar } = useFinalizar(plano, codigoCupom)
-  useEffect(() => iniciarRevelar(), [])
+  const vale = !quiz && cupom.aplicado && cupomVale(cupom.aplicado, plano)
+  const { finalizar, enviando, erro, resultado, recomecar } = useFinalizar(
+    plano,
+    vale ? cupom.aplicado!.codigo : null,
+    quiz,
+  )
+  const valor = quiz ? valorQuiz(quiz, config.plano, plano) : valorDoPlano(precos, plano, parcelas)
   useEventosCheckout()
   return (
     <main className="min-h-dvh bg-creme px-5 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-6">
-        <Banner emOferta={precos.emOferta} desconto={descontoOferta(config)} />
+        {!quiz && <Banner emOferta={precos.emOferta} desconto={descontoOferta(config)} />}
         <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
           <form
             data-revelar
@@ -62,8 +66,11 @@ export function CheckoutPage() {
             noValidate
             className="flex flex-col gap-8 rounded-[1.75rem] border border-ora/10 bg-[#fbfaf7] p-6 sm:p-8"
           >
-            <Resumo precos={precos} plano={plano} campo={form.register('plano')} />
-            <CampoCupom plano={plano} {...cupom} />
+            {quiz && (
+              <ResumoQuiz quiz={quiz} precos={config.plano} campo={form.register('plano')} />
+            )}
+            {!quiz && <Resumo precos={precos} plano={plano} campo={form.register('plano')} />}
+            {!quiz && <CampoCupom plano={plano} {...cupom} />}
             <DadosPessoais
               register={form.register}
               erros={form.formState.errors}
@@ -74,12 +81,7 @@ export function CheckoutPage() {
               <PixGerado pedido={resultado.pedido} pix={resultado.pix} aoGerarOutro={recomecar} />
             )}
             {!resultado && (
-              <Pagamento
-                plano={plano}
-                valor={valorDoPlano(precos, plano, parcelas)}
-                enviando={enviando}
-                erro={erro}
-              >
+              <Pagamento plano={plano} valor={valor} enviando={enviando} erro={erro}>
                 <DadosCartao
                   register={form.register}
                   erros={form.formState.errors}

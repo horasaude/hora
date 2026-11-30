@@ -34,6 +34,7 @@ import { testarReguaCobranca } from './regua_cobranca.test.mjs'
 import { testarCupons } from './cupons.test.mjs'
 import { testarParceiras } from './parceiras.test.mjs'
 import { testarAvaliacaoCorporal } from './avaliacao_corporal.test.mjs'
+import { testarQuizPlano } from './quiz_plano.test.mjs'
 
 const suites = [
   testarPerfis,
@@ -59,6 +60,7 @@ const suites = [
   testarPagamentos,
   testarCancelamento,
   testarAssinaturas,
+  testarQuizPlano,
   testarReguaCobranca,
   testarCupons,
   testarAulaAssistida,

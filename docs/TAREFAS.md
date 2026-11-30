@@ -108,3 +108,10 @@ Venda inicial por links do Mercado Pago; o checkout integrado da Sprint 2 substi
 - [x] Menu "Saúde" no painel: anamnese com área (saúde, treino, nutrição), materiais da médica ligados ao tema e respostas no cartão da aluna
 - [x] Parte "Saúde" dentro do tema (painel) e aba "Saúde" no tema da aluna, com as orientações da Dra. Clara
 - [x] Respostas da anamnese de saúde: as três sócias veem (decidido em 23/10)
+
+## App por objetivo (quiz, 30/11)
+
+- [x] Fase 1: quiz na página inicial, lead, plano de N meses no checkout e no Asaas
+- [ ] Fotos do quiz em public/quiz (idade, fases, físico, corpo, regiões, treino)
+- [ ] Fase 2: app abre na trilha do objetivo (Meu plano, Seu dia, avaliação), aulas viram biblioteca, grupo do WhatsApp, loja continua; alunas atuais escolhem o objetivo; fim do plano oferece continuar
+- [ ] Fase 3: painel das 4 trilhas (caneta e manter usam Emagrecimento até gravar)

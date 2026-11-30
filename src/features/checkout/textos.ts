@@ -22,6 +22,19 @@ export const textos = {
       recorrente: { nome: 'Mensal', detalhe: 'no cartão, mês a mês, sem comprometer o limite' },
     },
   },
+  quiz: {
+    plano: (objetivo: string, meses: number) => `Plano de ${meses} meses: ${objetivo}`,
+    objetivos: {
+      sem_caneta: 'emagrecer sem caneta',
+      caneta: 'emagrecer com caneta',
+      massa: 'ganhar massa magra',
+      manter: 'manter o peso',
+    },
+    cartao: 'Mensal no cartão',
+    cartaoDetalhe: (primeiro: string, mensal: string) => `1º mês ${primeiro}, depois ${mensal}`,
+    cartaoValor: (primeiro: string) => `${primeiro} hoje`,
+    pix: 'À vista no Pix',
+  },
   cupom: {
     rotulo: 'Cupom de desconto',
     exemplo: 'Digite o cupom',

@@ -16,7 +16,7 @@ export function useCheckout() {
   const form = useForm<EntradaCheckout, unknown, DadosCheckout>({
     resolver: zodResolver(esquemaCheckout),
     defaultValues: {
-      plano: inicial?.plano ?? PLANO_PADRAO,
+      plano: inicial?.quiz ? 'recorrente' : (inicial?.plano ?? PLANO_PADRAO),
       email: inicial?.email ?? '',
       nome: inicial?.nome ?? '',
       cpf: '',
@@ -39,6 +39,7 @@ export function useCheckout() {
   }
   return {
     form,
+    quiz: inicial?.quiz,
     cpf: mascarado('cpf', mascararCpf),
     whatsapp: mascarado('whatsapp', mascararTelefone),
     cartao,

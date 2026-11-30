@@ -15,7 +15,7 @@ export type Resultado = {
 /** ip: aparelho de quem paga (o Asaas exige no cartão, para a análise de fraude). */
 type Pedido = { id: string; dados: EntradaPedido; preco: PrecoPedido; ip: string }
 
-const DESCRICAO = 'ORA: comunidade de 12 meses'
+const descricao = (p: Pedido) => `ORA: comunidade de ${p.preco.mesesAcesso} meses`
 
 const atualizar = (id: string, campos: Record<string, unknown>) =>
   servico.from('pedidos').update(campos).eq('id', id)
@@ -64,7 +64,7 @@ export async function pagarPix(p: Pedido): Promise<Resultado> {
     billingType: 'PIX',
     value: reais(p.preco.valorCentavos),
     dueDate: dataAsaas(new Date()),
-    description: DESCRICAO,
+    description: descricao(p),
     externalReference: p.id,
   })
   const pix = await asaas.pix(c.id)
@@ -92,7 +92,7 @@ export async function pagarParcelado(p: Pedido): Promise<Resultado> {
     billingType: 'CREDIT_CARD',
     ...(n > 1 ? { installmentCount: n, totalValue: total } : { value: total }),
     dueDate: dataAsaas(new Date()),
-    description: DESCRICAO,
+    description: descricao(p),
     externalReference: p.id,
     ...cartaoAsaas(p),
   })
@@ -101,19 +101,26 @@ export async function pagarParcelado(p: Pedido): Promise<Resultado> {
   return { ok: true, pedido: p.id, status: statusDoPagamento(c.status) ?? 'pendente' }
 }
 
-/** Mensal: assinatura de 12 cobranças; a primeira sai na hora e o Asaas guarda o cartão. */
+/**
+ * Mensal: assinatura de N cobranças (12 na oferta, os meses do plano no quiz); a primeira sai na
+ * hora e o Asaas guarda o cartão. No plano do quiz a 1ª sai com o desconto e, logo depois, o valor
+ * das próximas volta para o do mês.
+ */
 export async function assinar(p: Pedido): Promise<Resultado> {
+  const primeiro = p.preco.primeiroCentavos ?? p.preco.valorCentavos
   const a = await asaas.criarAssinatura({
     customer: await cliente(p),
     billingType: 'CREDIT_CARD',
-    value: reais(p.preco.valorCentavos),
+    value: reais(primeiro),
     nextDueDate: dataAsaas(new Date()),
     cycle: 'MONTHLY',
     maxPayments: p.preco.parcelas,
-    description: 'ORA: mensalidade (12 meses)',
+    description: `ORA: mensalidade (${p.preco.parcelas} meses)`,
     externalReference: p.id,
     ...cartaoAsaas(p),
   })
+  if (primeiro !== p.preco.valorCentavos)
+    await asaas.mudarValorAssinatura(a.id, reais(p.preco.valorCentavos))
   const primeira = (await asaas.cobrancasDaAssinatura(a.id)).data[0]
   await atualizar(p.id, { mp_assinatura_id: a.id, mp_pagamento_id: primeira?.id ?? null })
   await servico.rpc('registrar_assinatura', {

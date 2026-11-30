@@ -6,6 +6,7 @@ import { soDigitos } from '@/lib/telefone'
 import { rastreioMeta } from '@/lib/pixelMeta'
 import { utmsGuardadas } from '@/lib/utm'
 import { criarPedido, type CartaoPedido, type Pix } from '../api/pedido.api'
+import type { Inscricao } from '../inscricao'
 import type { DadosCheckout } from '../schemas/checkout'
 import { textos } from '../textos'
 
@@ -38,7 +39,11 @@ const ERROS: Record<string, string> = {
 }
 
 /** Envia o pedido: Pix devolve o QR na tela; cartão aprovado ou em análise vai para /obrigada. */
-export function useFinalizar(plano: Plano, cupom: string | null = null) {
+export function useFinalizar(
+  plano: Plano,
+  cupom: string | null = null,
+  quiz: Inscricao['quiz'] = undefined,
+) {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const [resultado, setResultado] = useState<Resultado | null>(null)
@@ -58,6 +63,7 @@ export function useFinalizar(plano: Plano, cupom: string | null = null) {
       rastreio: rastreioMeta(),
       ...(d.plano !== 'pix' && { cartao: cartaoDe(d) }),
       ...(d.plano === 'parcelado' && { parcelas: d.parcelas }),
+      ...(quiz && { meses: quiz.meses, objetivo: quiz.objetivo, quiz: quiz.id ?? null }),
     })
     if (r.ok && r.pedido && !r.pix) return irParaObrigada(r.pedido)
     setEnviando(false)

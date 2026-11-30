@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MESES_PLANO, OBJETIVOS_QUIZ } from '@/domain/quiz'
 import { PLANOS, type Plano } from '@/domain/precos'
 
 const CHAVE = 'ora:inscricao'
@@ -8,6 +9,14 @@ const esquema = z.object({
   nome: z.string().max(120),
   email: z.string().max(254),
   whatsapp: z.string().max(20),
+  /** Veio do quiz: plano por objetivo, com os meses e a ficha das respostas. */
+  quiz: z
+    .object({
+      meses: z.number().refine((v) => (MESES_PLANO as readonly number[]).includes(v)),
+      objetivo: z.enum(OBJETIVOS_QUIZ),
+      id: z.string().uuid().optional().catch(undefined),
+    })
+    .optional(),
 })
 
 export type Inscricao = z.infer<typeof esquema>

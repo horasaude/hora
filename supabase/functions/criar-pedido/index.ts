@@ -5,6 +5,8 @@ import { cabecalhosCors, origemPermitida } from '../_shared/cors.ts'
 import {
   aplicarCupom,
   precoPedido,
+  precoPlanoQuiz,
+  type PrecosPlano,
   type ConfiguracaoPrecos,
   type CupomPedido,
   type PrecoPedido,
@@ -53,21 +55,33 @@ async function buscarCupom(
 const comCupom = (preco: PrecoPedido, c: CupomPedido | null) =>
   c ? { ...preco, valorCentavos: aplicarCupom(preco.valorCentavos, c) } : preco
 
-async function criar(dados: EntradaPedido, ip: string, ua: string): Promise<[Resultado, number]> {
-  const { data: config, error } = await servico
-    .from('configuracoes')
-    .select(
-      'pix_cheio, parcelado_cheio, recorrente_cheio, pix_oferta, parcelado_oferta, recorrente_oferta, oferta_inicio, oferta_fim',
-    )
-    .single<ConfiguracaoPrecos>()
-  if (error || !config) return [{ ok: false, erro: 'falha' }, 500]
+/** Preço do pedido: o plano do quiz (meses, sem cupom) ou a oferta de 12 meses com cupom. */
+async function precoDo(dados: EntradaPedido, config: ConfiguracaoPrecos & PrecosPlano) {
+  if (dados.meses && dados.plano !== 'parcelado') {
+    const p = precoPlanoQuiz(dados.plano, dados.meses, config)
+    return { base: p, preco: p, cupom: null }
+  }
   const cupom = await buscarCupom(dados)
-  if (typeof cupom === 'string') return [{ ok: false, erro: cupom }, 200]
+  if (typeof cupom === 'string') return cupom
   const base = precoPedido(dados.plano, new Date(), config)
   const preco = comCupom(
     dados.plano === 'parcelado' ? { ...base, parcelas: dados.parcelas ?? base.parcelas } : base,
     cupom,
   )
+  return { base, preco, cupom }
+}
+
+async function criar(dados: EntradaPedido, ip: string, ua: string): Promise<[Resultado, number]> {
+  const { data: config, error } = await servico
+    .from('configuracoes')
+    .select(
+      'pix_cheio, parcelado_cheio, recorrente_cheio, pix_oferta, parcelado_oferta, recorrente_oferta, oferta_inicio, oferta_fim, plano_mensal, plano_primeiro_mes',
+    )
+    .single<ConfiguracaoPrecos & PrecosPlano>()
+  if (error || !config) return [{ ok: false, erro: 'falha' }, 500]
+  const calculado = await precoDo(dados, config)
+  if (typeof calculado === 'string') return [{ ok: false, erro: calculado }, 200]
+  const { base, preco, cupom } = calculado
   const utms = Object.fromEntries(Object.entries(dados.utms).filter(([, v]) => v))
   const { data: pedido, error: erroPedido } = await servico
     .from('pedidos')
@@ -84,6 +98,8 @@ async function criar(dados: EntradaPedido, ip: string, ua: string): Promise<[Res
       codigo_indicacao: dados.indicacao ?? null,
       cupom_id: cupom?.id ?? null,
       desconto_centavos: base.valorCentavos - preco.valorCentavos,
+      objetivo: dados.meses ? (dados.objetivo ?? null) : null,
+      quiz_id: dados.meses ? (dados.quiz ?? null) : null,
       utms,
       rastreio: { ...dados.rastreio, ip, ua: ua.slice(0, 400) },
     })

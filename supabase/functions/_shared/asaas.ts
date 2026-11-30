@@ -15,7 +15,7 @@ const chave = () => Deno.env.get('ASAAS_API_KEY') ?? ''
 export const baseAsaas = (k: string) =>
   k.startsWith('$aact_prod_') ? 'https://api.asaas.com/v3' : 'https://api-sandbox.asaas.com/v3'
 
-type Opcoes = { metodo?: 'GET' | 'POST' | 'DELETE'; corpo?: unknown }
+type Opcoes = { metodo?: 'GET' | 'POST' | 'PUT' | 'DELETE'; corpo?: unknown }
 
 async function chamar<T>(caminho: string, o: Opcoes = {}): Promise<T> {
   const k = chave()
@@ -66,6 +66,12 @@ export const asaas = {
   criarAssinatura: (corpo: unknown) =>
     chamar<AssinaturaAsaas>('/subscriptions', { metodo: 'POST', corpo }),
   assinatura: (a: string) => chamar<AssinaturaAsaas>(`/subscriptions/${id(a)}`),
+  /** Muda o valor das próximas mensalidades (as já geradas ficam como estão). */
+  mudarValorAssinatura: (a: string, value: number) =>
+    chamar<AssinaturaAsaas>(`/subscriptions/${id(a)}`, {
+      metodo: 'PUT',
+      corpo: { value, updatePendingPayments: false },
+    }),
   cobrancasDaAssinatura: (a: string) =>
     chamar<Lista<CobrancaAsaas>>(`/subscriptions/${id(a)}/payments?limit=100`),
   /** Estorno integral de uma cobrança (cartão volta na fatura, Pix volta na conta de quem pagou). */
