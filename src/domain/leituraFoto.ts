@@ -4,7 +4,9 @@ import type { MedidasFoto } from './medidasFoto'
 import {
   entre,
   extremoNaFaixa,
+  larguraAtravessada,
   larguraEm,
+  maiorAtravessada,
   trechosDaLinha,
   type Mascara,
   type Ponto,
@@ -71,20 +73,12 @@ export function lerFrente({ mascara: m, pontos: p }: Foto): Larguras {
       membro(m, pt(p, P.joelhoD), pt(p, P.tornozeloD), 0.2, 0.5),
     ),
     braco: media(
-      larguraEm(
-        m,
-        entre(pt(p, P.ombroE), pt(p, P.cotoveloE), 0.5).y,
-        entre(pt(p, P.ombroE), pt(p, P.cotoveloE), 0.5).x,
-      ),
-      larguraEm(
-        m,
-        entre(pt(p, P.ombroD), pt(p, P.cotoveloD), 0.5).y,
-        entre(pt(p, P.ombroD), pt(p, P.cotoveloD), 0.5).x,
-      ),
+      larguraAtravessada(m, pt(p, P.ombroE), pt(p, P.cotoveloE), 0.5),
+      larguraAtravessada(m, pt(p, P.ombroD), pt(p, P.cotoveloD), 0.5),
     ),
     antebraco: media(
-      membro(m, pt(p, P.cotoveloE), pt(p, P.punhoE), 0.1, 0.45),
-      membro(m, pt(p, P.cotoveloD), pt(p, P.punhoD), 0.1, 0.45),
+      maiorAtravessada(m, pt(p, P.cotoveloE), pt(p, P.punhoE), 0.1, 0.45),
+      maiorAtravessada(m, pt(p, P.cotoveloD), pt(p, P.punhoD), 0.1, 0.45),
     ),
   }
 }

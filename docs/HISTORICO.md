@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Câmera da avaliação igual ao escaneamento do Shaped
+
+- Bug: na foto de frente com os braços abertos (pose do Shaped) o braço era medido na horizontal e parecia grosso demais, então a foto voltava sempre com "afaste os braços" (aviso ficava escondido embaixo). Agora braço e antebraço são medidos em ângulo reto com o osso (silhueta.ts larguraAtravessada) e o aviso fica no topo da janela.
+- Câmera nova (CameraGuiada): linhas do corpo ao vivo (Esqueleto), o ajuste escrito e falado (src/lib/voz.ts), e a foto sai sozinha quando a pose fica certa por uns 2,5 s (useLeituraAoVivo, src/domain/poseAoVivo.ts). Depois da de frente abre direto a de lado e, tirada a de lado, envia.
+- Pose de lado como no Shaped: lado direito para a câmera, pernas juntas e só o braço direito esticado na altura do ombro (motivo braco_lado). Orientações de roupa e acessórios no passo a passo.
+- Conferido no vídeo do Shaped da dona: frente e lado passam e a foto sai sozinha.
+- Pendências: calibrar com o laudo do Shaped de 30/11 (fotos salvas da pose de frente e de lado); nível do celular (sensor) ainda não.
+
 ## 2026-11-28 · main · Avaliação corporal sem Claude: medidas no aparelho e % pelo DXA
 
 - O Claude saiu (sem base científica para medir corpo). Agora as medidas saem das fotos no próprio celular: MediaPipe Pose (Google, Apache 2.0) acha os pontos e a silhueta (src/lib/poseCorpo.ts); a altura vira régua; largura na de frente e profundidade na de lado (src/domain/silhueta.ts, leituraFoto.ts, medidasFoto.ts).

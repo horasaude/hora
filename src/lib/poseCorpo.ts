@@ -32,16 +32,9 @@ export function prepararLeitor(): Promise<PoseLandmarker> {
   return leitor
 }
 
-/** Pontos do corpo e silhueta da foto, na mesma escala (lado maior até 1024 px). */
-export async function lerCorpo(arquivo: File, maximo = 1024): Promise<Foto> {
-  const bitmap = await createImageBitmap(arquivo, { imageOrientation: 'from-image' })
-  const { largura, altura } = medidaReduzida(bitmap.width, bitmap.height, maximo)
-  const canvas = document.createElement('canvas')
-  canvas.width = largura
-  canvas.height = altura
-  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, largura, altura)
-  bitmap.close()
-
+/** Pontos do corpo e silhueta de uma imagem já desenhada no canvas. */
+async function lerCanvas(canvas: HTMLCanvasElement): Promise<Foto> {
+  const { width: largura, height: altura } = canvas
   const resultado = (await prepararLeitor()).detect(canvas)
   const mascara = resultado.segmentationMasks?.[0]
   const pontos = resultado.landmarks[0]
@@ -56,4 +49,27 @@ export async function lerCorpo(arquivo: File, maximo = 1024): Promise<Foto> {
     mascara: { ...m, dados },
     pontos: pontos.map((p) => ({ x: p.x * m.largura, y: p.y * m.altura, v: p.visibility })),
   }
+}
+
+/** Desenha a imagem reduzida (lado maior até o máximo) num canvas. */
+function reduzir(fonte: CanvasImageSource, w: number, h: number, maximo: number) {
+  const { largura, altura } = medidaReduzida(w, h, maximo)
+  const canvas = document.createElement('canvas')
+  canvas.width = largura
+  canvas.height = altura
+  canvas.getContext('2d')?.drawImage(fonte, 0, 0, largura, altura)
+  return canvas
+}
+
+/** Pontos do corpo e silhueta da foto, na mesma escala (lado maior até 1024 px). */
+export async function lerCorpo(arquivo: File, maximo = 1024): Promise<Foto> {
+  const bitmap = await createImageBitmap(arquivo, { imageOrientation: 'from-image' })
+  const canvas = reduzir(bitmap, bitmap.width, bitmap.height, maximo)
+  bitmap.close()
+  return lerCanvas(canvas)
+}
+
+/** Lê o quadro atual da câmera, menor, para conferir a pose ao vivo. */
+export function lerQuadro(video: HTMLVideoElement, maximo = 384): Promise<Foto> {
+  return lerCanvas(reduzir(video, video.videoWidth, video.videoHeight, maximo))
 }

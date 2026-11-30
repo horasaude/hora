@@ -85,3 +85,33 @@ export function perimetroElipse(largura: number, profundidade: number): number {
   const h = ((a - b) / (a + b)) ** 2
   return Math.PI * (a + b) * (1 + (3 * h) / (10 + Math.sqrt(4 - 3 * h)))
 }
+
+const dentro = (m: Mascara, x: number, y: number) => {
+  const [xi, yi] = [Math.round(x), Math.round(y)]
+  if (xi < 0 || yi < 0 || xi >= m.largura || yi >= m.altura) return false
+  return (m.dados[yi * m.largura + xi] ?? 0) >= LIMIAR
+}
+
+/** Largura do membro atravessada de lado a lado, em ângulo reto com o osso de a até b,
+ * no ponto t do caminho. Assim o braço aberto em diagonal mede o mesmo que o braço reto. */
+export function larguraAtravessada(m: Mascara, a: Ponto, b: Ponto, t: number): number {
+  const c = entre(a, b, t)
+  const comp = Math.hypot(b.x - a.x, b.y - a.y)
+  if (!comp || !dentro(m, c.x, c.y)) return 0
+  const [nx, ny] = [-(b.y - a.y) / comp, (b.x - a.x) / comp]
+  const PASSO = 0.25
+  const andar = (s: number) => {
+    let d = 0
+    while (d < comp && dentro(m, c.x + nx * s * (d + PASSO), c.y + ny * s * (d + PASSO))) d += PASSO
+    return d
+  }
+  return Math.round(andar(1) + andar(-1))
+}
+
+/** A maior largura atravessada entre os pontos de e ate do caminho de a até b. */
+export function maiorAtravessada(m: Mascara, a: Ponto, b: Ponto, de: number, ate: number): number {
+  let maior = 0
+  for (let t = de; t <= ate + 1e-9; t += 0.05)
+    maior = Math.max(maior, larguraAtravessada(m, a, b, t))
+  return maior
+}

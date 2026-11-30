@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Foto do quadro atual do vídeo, sem espelhar (o espelho é só na tela). */
-function quadro(v: HTMLVideoElement | null) {
+export function quadro(v: HTMLVideoElement | null) {
   return new Promise<File | null>((ok) => {
     if (!v || !v.videoWidth) return ok(null)
     const canvas = document.createElement('canvas')
@@ -16,14 +16,12 @@ function quadro(v: HTMLVideoElement | null) {
   })
 }
 
-/** Câmera ao vivo no próprio app: liga ao abrir, desliga ao fechar, troca frente e traseira
- * e tira a foto depois de uma contagem (para a aluna apoiar o celular e se posicionar sozinha). */
+/** Câmera ao vivo no próprio app: liga ao abrir, desliga ao fechar e troca frente e traseira. */
 export function useCamera(aberta: boolean) {
   const video = useRef<HTMLVideoElement>(null)
   const [frontal, setFrontal] = useState(true)
   const [falhou, setFalhou] = useState(false)
   const semCamera = typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia
-  const [contagem, setContagem] = useState<number | null>(null)
 
   useEffect(() => {
     if (!aberta || semCamera) return
@@ -53,22 +51,9 @@ export function useCamera(aberta: boolean) {
     }
   }, [aberta, frontal, semCamera])
 
-  /** Conta os segundos e tira a foto. */
-  const disparar = (segundos: number, aoTirar: (f: File) => void) => {
-    let falta = segundos
-    setContagem(falta)
-    const relogio = setInterval(() => {
-      falta -= 1
-      if (falta > 0) return setContagem(falta)
-      clearInterval(relogio)
-      setContagem(null)
-      void quadro(video.current).then((f) => f && aoTirar(f))
-    }, 1000)
-  }
-
   const virar = () => {
     setFalhou(false)
     setFrontal((f) => !f)
   }
-  return { video, frontal, virar, erro: semCamera || falhou, contagem, disparar }
+  return { video, frontal, virar, erro: semCamera || falhou }
 }

@@ -19,7 +19,14 @@ export const P = {
 } as const
 
 export type MotivoFoto =
-  'sem_pessoa' | 'corpo_inteiro' | 'longe' | 'nao_frente' | 'nao_lado' | 'bracos' | 'pernas'
+  | 'sem_pessoa'
+  | 'corpo_inteiro'
+  | 'longe'
+  | 'nao_frente'
+  | 'nao_lado'
+  | 'bracos'
+  | 'pernas'
+  | 'braco_lado'
 
 export type Foto = { mascara: Mascara; pontos: Ponto[] }
 

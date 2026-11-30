@@ -46,5 +46,19 @@ export function useFluxoAvaliacao(inicial: ValoresDados, aoConcluir: () => void)
 
   const escolherFoto = (f: File | null) => setFotos((x) => (passo === 1 ? [f, x[1]] : [x[0], f]))
 
-  return { enviar, passo, setPasso, valores, setValores, fotos, escolherFoto, aviso, avancar }
+  /** Foto tirada pela câmera: segue sozinha para a de lado e, depois dela, envia. */
+  const [seguida, setSeguida] = useState(false)
+  const tirada = (f: File) => {
+    const novas: [File | null, File | null] = passo === 1 ? [f, fotos[1]] : [fotos[0], f]
+    setFotos(novas)
+    setAviso(null)
+    setSeguida(passo === 1)
+    if (passo === 1) return setPasso(2)
+    if (novas[0] && novas[1]) mandar(novas[0], novas[1])
+  }
+
+  return {
+    ...{ enviar, passo, setPasso, valores, setValores, fotos, aviso, avancar },
+    ...{ escolherFoto, tirada, seguida },
+  }
 }

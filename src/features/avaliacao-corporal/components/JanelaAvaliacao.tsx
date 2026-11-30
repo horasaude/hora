@@ -44,6 +44,11 @@ export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
   )
   return (
     <Janela titulo={`${t.titulo} · ${t.passos[f.passo]}`} aoFechar={aoFechar} rodape={rodape}>
+      <div className="mb-4 empty:hidden">
+        <AvisoErro
+          texto={f.aviso ?? (enviando ? null : avisoDoResultado(f.enviar.data, f.enviar.isError))}
+        />
+      </div>
       {f.passo === 0 ? (
         <PassoDados valores={f.valores} mudar={f.setValores} />
       ) : (
@@ -52,6 +57,8 @@ export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
           lado={f.passo === 2}
           arquivo={f.fotos[f.passo - 1] ?? null}
           aoEscolher={f.escolherFoto}
+          aoTirar={f.tirada}
+          abrirCamera={f.passo === 2 && f.seguida}
         />
       )}
       {enviando && (
@@ -59,9 +66,6 @@ export function JanelaAvaliacao({ inicial, aoFechar, aoConcluir }: Props) {
           {t.analisando}
         </p>
       )}
-      <AvisoErro
-        texto={f.aviso ?? (enviando ? null : avisoDoResultado(f.enviar.data, f.enviar.isError))}
-      />
       <p className="mt-4 text-[13px] text-suave">{t.privado}</p>
     </Janela>
   )

@@ -1,15 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BotaoBrilho, EscolherFoto } from '@/components/ui'
+import { destravarVoz } from '@/lib/voz'
 import { textos } from '../textos'
 import { CameraGuiada } from './CameraGuiada'
 import { Silhueta } from './Silhueta'
 
-type Props = { lado: boolean; arquivo: File | null; aoEscolher: (f: File | null) => void }
+type Props = {
+  lado: boolean
+  arquivo: File | null
+  aoEscolher: (f: File | null) => void
+  aoTirar: (f: File) => void
+  /** Abre a câmera direto (quando acabou de tirar a de frente). */
+  abrirCamera?: boolean
+}
 
 /** Passo da foto: o passo a passo da pose, a câmera com contagem e, se preferir, a galeria. */
-export function PassoFoto({ lado, arquivo, aoEscolher }: Props) {
+export function PassoFoto({ lado, arquivo, aoEscolher, aoTirar, abrirCamera = false }: Props) {
   const t = textos.fotos
-  const [camera, setCamera] = useState(false)
+  const [camera, setCamera] = useState(abrirCamera)
   const previa = useMemo(() => (arquivo ? URL.createObjectURL(arquivo) : null), [arquivo])
   useEffect(() => () => void (previa && URL.revokeObjectURL(previa)), [previa])
   return (
@@ -31,7 +39,13 @@ export function PassoFoto({ lado, arquivo, aoEscolher }: Props) {
           ))}
         </ol>
         <div className="mt-1 flex flex-wrap gap-2">
-          <BotaoBrilho tom={arquivo ? 'cinza' : 'escuro'} onClick={() => setCamera(true)}>
+          <BotaoBrilho
+            tom={arquivo ? 'cinza' : 'escuro'}
+            onClick={() => {
+              destravarVoz()
+              setCamera(true)
+            }}
+          >
             {arquivo ? t.tirarDeNovo : t.abrirCamera}
           </BotaoBrilho>
           <EscolherFoto
@@ -48,8 +62,8 @@ export function PassoFoto({ lado, arquivo, aoEscolher }: Props) {
           lado={lado}
           aoFechar={() => setCamera(false)}
           aoTirar={(f) => {
-            aoEscolher(f)
             setCamera(false)
+            aoTirar(f)
           }}
         />
       )}
