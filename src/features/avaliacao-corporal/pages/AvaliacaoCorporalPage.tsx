@@ -4,8 +4,10 @@ import type { Avaliacao } from '../api/avaliacao.api'
 import { HistoricoAvaliacoes } from '../components/HistoricoAvaliacoes'
 import { JanelaAvaliacao } from '../components/JanelaAvaliacao'
 import { Laudo } from '../components/Laudo'
+import { LaudoPdf } from '../components/pdf/LaudoPdf'
 import { useAvaliacoes } from '../hooks/useAvaliacoes'
 import { textos } from '../textos'
+import { pdf } from '../textosPdf'
 
 const inicialDe = (a?: Avaliacao) => ({
   peso: '',
@@ -13,11 +15,28 @@ const inicialDe = (a?: Avaliacao) => ({
   idade: a ? String(a.idade) : '',
 })
 
+/** Botões do topo: baixar o laudo em PDF e fazer outra avaliação. */
+function Acoes({ pdf: aoPdf, nova }: { pdf?: () => void; nova: () => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {aoPdf && (
+        <BotaoBrilho tom="cinza" onClick={aoPdf}>
+          {pdf.baixar}
+        </BotaoBrilho>
+      )}
+      <BotaoBrilho tom="escuro" onClick={nova}>
+        {textos.refazerMes}
+      </BotaoBrilho>
+    </div>
+  )
+}
+
 /** Perfil > Avaliação corporal: último laudo, a evolução e o botão de fazer outra. */
 export function AvaliacaoCorporalPage() {
   const avaliacoes = useAvaliacoes()
   const [abrir, setAbrir] = useState(false)
   const [aberta, setAberta] = useState<string | null>(null)
+  const [imprimir, setImprimir] = useState(false)
   const lista = avaliacoes.data ?? []
   const indice = Math.max(
     0,
@@ -29,9 +48,7 @@ export function AvaliacaoCorporalPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[24px] font-bold text-verde-escuro">{textos.titulo}</h1>
         {lista.length > 0 && (
-          <BotaoBrilho tom="escuro" onClick={() => setAbrir(true)}>
-            {textos.refazerMes}
-          </BotaoBrilho>
+          <Acoes pdf={atual ? () => setImprimir(true) : undefined} nova={() => setAbrir(true)} />
         )}
       </div>
       {avaliacoes.isPending ? (
@@ -56,6 +73,9 @@ export function AvaliacaoCorporalPage() {
             <HistoricoAvaliacoes avaliacoes={lista} aberta={atual.id} aoAbrir={setAberta} />
           )}
         </>
+      )}
+      {imprimir && atual && (
+        <LaudoPdf atual={atual} lista={lista} aoTerminar={() => setImprimir(false)} />
       )}
       {abrir && (
         <JanelaAvaliacao

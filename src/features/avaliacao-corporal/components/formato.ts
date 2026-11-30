@@ -13,3 +13,6 @@ export const composicaoDe = (a: Avaliacao): Composicao =>
     cintura: a.cintura,
     quadril: a.quadril,
   })
+
+/** 2026-11-30 vira 30/11/2026. */
+export const dataBr = (dia: string) => dia.split('-').reverse().join('/')

@@ -394,3 +394,18 @@ body {
     box-shadow: 0 0 0 0 rgb(242 169 34 / 0);
   }
 }
+
+/* Laudo da avaliação corporal em PDF (LaudoPdf): três folhas A4, uma por página. */
+@media print {
+  .area-impressao.laudo-pdf {
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .laudo-folha {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    break-after: page;
+  }
+}

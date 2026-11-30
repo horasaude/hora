@@ -2,6 +2,11 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Laudo da avaliação corporal em PDF, no modelo do Shaped
+
+- Botão Baixar PDF na avaliação corporal: abre a impressão do navegador (Salvar como PDF) com 3 folhas A4 (components/pdf): composição (rosca, peso, massas, água, gasto, réguas de IMC, % de gordura, IMM, IMG e o quadrante), medidas (corpo com as 6 medidas, réguas de cintura, cintura/estatura, cintura/quadril e conicidade, resumo e nota ORA) e histórico (gráficos e tabela de indicadores). Réguas em src/domain/reguas.ts.
+- Comparação com o Shaped da dona (30/11): ORA 35,5% x Shaped 27,0%; cintura 76,4 x 70,1; quadril 110,9 x 97,7; braço 28,2 x 29,6; antebraço 26,8 x 24,5; coxa 59,0 x 55,3; panturrilha 36,1 x 38,1. Com as medidas do Shaped a nossa fórmula daria 33,6%: a maior parte da diferença é a referência (DXA do NHANES dá mais gordura que o Shaped), o resto é cintura e quadril medidos a mais.
+
 ## 2026-11-30 · main · Tutorial como no Shaped, áudio gravado e escaneamento com contagem
 
 - A dona testou no iPhone e não falou nada nem escaneou. Voz do navegador não toca no silencioso: troquei por falas gravadas (voz Luciana, public/audio/avaliacao, gerar com scripts/audios-avaliacao.sh) tocadas por um único tocador liberado no toque (src/lib/voz.ts).
