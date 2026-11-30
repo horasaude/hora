@@ -76,7 +76,6 @@ async function avaliar(perfil: string, p: Pedido) {
     quadril: p.quadril,
     braco: p.braco,
     coxa: p.coxa,
-    foto_path: p.foto_frente,
   })
   if (erroMedida) console.error('avaliar-corpo: medidas', erroMedida.message)
   return { ok: true, id: data.id, status: 'pronta' }
@@ -93,7 +92,7 @@ Deno.serve(async (req) => {
   const perfil = quem.id
   let pedido: Pedido | null = null
   try {
-    pedido = lerPedido(JSON.parse((await req.text()).slice(0, 2000)), perfil)
+    pedido = lerPedido(JSON.parse((await req.text()).slice(0, 2000)))
   } catch {
     pedido = null
   }

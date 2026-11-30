@@ -6,8 +6,6 @@ const ok = {
   peso: 72.84,
   altura_cm: 165,
   idade: 35,
-  foto_frente: `${EU}/a.webp`,
-  foto_lado: `${EU}/b.webp`,
   cintura: 75.04,
   quadril: 100,
   braco: 28,
@@ -18,20 +16,16 @@ const ok = {
 
 describe('lerPedido da avaliação corporal', () => {
   it('aceita os dados dela e arredonda o peso', () => {
-    expect(lerPedido(ok, EU)).toEqual({ ...ok, peso: 72.8, cintura: 75 })
+    expect(lerPedido(ok)).toEqual({ ...ok, peso: 72.8, cintura: 75 })
   })
-  it('recusa foto de outra pasta, foto repetida e caminho estranho', () => {
-    expect(
-      lerPedido({ ...ok, foto_lado: `00000000-0000-0000-0000-000000000009/b.webp` }, EU),
-    ).toBeNull()
-    expect(lerPedido({ ...ok, foto_lado: ok.foto_frente }, EU)).toBeNull()
-    expect(lerPedido({ ...ok, foto_frente: `${EU}/../x.webp` }, EU)).toBeNull()
+  it('não guarda foto nenhuma, mesmo se vier', () => {
+    expect(lerPedido({ ...ok, foto_frente: `${EU}/a.webp` })).not.toHaveProperty('foto_frente')
   })
   it('recusa número fora da faixa ou idade quebrada', () => {
-    expect(lerPedido({ ...ok, peso: 10 }, EU)).toBeNull()
-    expect(lerPedido({ ...ok, altura_cm: '165' }, EU)).toBeNull()
-    expect(lerPedido({ ...ok, idade: 35.5 }, EU)).toBeNull()
-    expect(lerPedido({ ...ok, cintura: 15 }, EU)).toBeNull()
-    expect(lerPedido({ ...ok, coxa: undefined }, EU)).toBeNull()
+    expect(lerPedido({ ...ok, peso: 10 })).toBeNull()
+    expect(lerPedido({ ...ok, altura_cm: '165' })).toBeNull()
+    expect(lerPedido({ ...ok, idade: 35.5 })).toBeNull()
+    expect(lerPedido({ ...ok, cintura: 15 })).toBeNull()
+    expect(lerPedido({ ...ok, coxa: undefined })).toBeNull()
   })
 })

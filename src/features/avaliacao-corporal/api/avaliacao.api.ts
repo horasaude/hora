@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { conferirFoto, type MotivoFoto } from '@/domain/conferenciaFoto'
 import { medirFotos, type MedidasFoto } from '@/domain/medidasFoto'
-import { linksDasFotos, subirFoto } from '@/lib/fotos'
 import { lerCorpo } from '@/lib/poseCorpo'
 import { supabase } from '@/lib/supabase'
 
@@ -16,7 +15,7 @@ export const PERIMETROS = [
 export type Perimetro = (typeof PERIMETROS)[number]
 
 const COLUNAS =
-  'id, dia, status, peso, altura_cm, idade, foto_frente, foto_lado, gordura_pct, cintura, quadril, braco, antebraco, coxa, panturrilha, ajustada_por'
+  'id, dia, status, peso, altura_cm, idade, gordura_pct, cintura, quadril, braco, antebraco, coxa, panturrilha, ajustada_por'
 
 export type Avaliacao = {
   id: string
@@ -26,21 +25,15 @@ export type Avaliacao = {
   idade: number
   gordura_pct: number
   ajustada: boolean
-  frente?: string
-  lado?: string
 } & Record<Perimetro, number>
 
-/** Avaliações prontas, da mais nova à mais antiga, com o link das fotos. Perfil: de outra aluna (painel). */
+/** Avaliações prontas, da mais nova à mais antiga, Perfil: de outra aluna (painel). */
 export async function buscarAvaliacoes(perfil?: string): Promise<Avaliacao[]> {
   let consulta = supabase.from('avaliacoes_corporais').select(COLUNAS).eq('status', 'pronta')
   if (perfil) consulta = consulta.eq('perfil_id', perfil)
   const { data, error } = await consulta.order('created_at', { ascending: false })
   if (error) throw error
   const linhas = data ?? []
-  const links = await linksDasFotos(
-    'evolucao',
-    linhas.flatMap((a) => [a.foto_frente, a.foto_lado]),
-  )
   return linhas.map((a) => ({
     id: a.id,
     dia: a.dia,
@@ -55,8 +48,6 @@ export async function buscarAvaliacoes(perfil?: string): Promise<Avaliacao[]> {
     antebraco: a.antebraco ?? 0,
     coxa: a.coxa ?? 0,
     panturrilha: a.panturrilha ?? 0,
-    frente: links.get(a.foto_frente),
-    lado: links.get(a.foto_lado),
   }))
 }
 
@@ -91,17 +82,13 @@ export async function medirNoAparelho(n: NovaAvaliacao): Promise<Medicao> {
   return medirFotos(frente, lado, n.altura_cm)
 }
 
-/** Mede no aparelho, sobe as duas fotos na pasta dela e grava a avaliação no servidor. */
+/** Mede no aparelho e grava só as medidas no servidor. As fotos não saem do aparelho. */
 export async function enviarAvaliacao(n: NovaAvaliacao): Promise<ResultadoAvaliacao> {
   const medicao = await medirNoAparelho(n)
   if (!medicao.ok) return { ok: false, refazer: { foto: medicao.foto, motivo: medicao.motivo } }
-  const [foto_frente, foto_lado] = await Promise.all([
-    subirFoto('evolucao', 'corpo-frente', n.frente),
-    subirFoto('evolucao', 'corpo-lado', n.lado),
-  ])
   const { peso, altura_cm, idade } = n
   const { data, error } = await supabase.functions.invoke<unknown>('avaliar-corpo', {
-    body: { peso, altura_cm, idade, foto_frente, foto_lado, ...medicao.medidas },
+    body: { peso, altura_cm, idade, ...medicao.medidas },
   })
   if (error) {
     const corpo: unknown = await error.context?.json?.().catch(() => null)

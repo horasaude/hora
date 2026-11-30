@@ -18,7 +18,6 @@ export const textos = {
     idade: 'Idade',
     invalido: (campo: string) => `Confira ${campo}.`,
   },
-  fotos: { frente: 'Foto de frente', lado: 'Foto de lado' },
   passo: (n: number, total: number) => `Passo ${n} de ${total}`,
   voltar: 'Voltar',
   continuar: 'Continuar',

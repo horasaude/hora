@@ -2,6 +2,10 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · Avaliação corporal não guarda mais as fotos (como o Shaped)
+
+- As medidas já saíam do aparelho; agora as fotos também ficam só nele. O app não sobe mais as fotos, a função avaliar-corpo não pede nem grava caminho de foto, e o laudo não mostra fotos. Migração 20261130150000 deixa foto_frente e foto_lado opcionais. As 2 fotos que existiam foram apagadas, com autorização da dona.
+
 ## 2026-11-30 · main · Tutorial da avaliação com fotos reais
 
 - Os desenhos de certo e errado do tutorial viraram fotos geradas no Google Flow (public/img/avaliacao/*.webp, 382x512): roupa, celular, pose de frente e de lado, mais a foto dos acessórios. Ilustracao.tsx mostra a foto com marca de certo ou errado; FotoPasso para foto única.

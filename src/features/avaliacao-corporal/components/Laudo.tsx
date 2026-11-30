@@ -55,28 +55,7 @@ function Indicadores({ c }: { c: Composicao }) {
   )
 }
 
-function Fotos({ a }: { a: Avaliacao }) {
-  const fotos = [
-    [a.frente, textos.fotos.frente],
-    [a.lado, textos.fotos.lado],
-  ] as const
-  return (
-    <div className="grid grid-cols-2 gap-3">
-      {fotos.map(([src, alt]) =>
-        src ? (
-          <img
-            key={alt}
-            src={src}
-            alt={alt}
-            className="aspect-[3/5] w-full rounded-2xl object-cover"
-          />
-        ) : null,
-      )}
-    </div>
-  )
-}
-
-/** Laudo da avaliação: composição, nota, indicadores com faixa, medidas e as fotos. */
+/** Laudo da avaliação: composição, nota, indicadores com faixa, e medidas. */
 export function Laudo({ atual, anterior }: { atual: Avaliacao; anterior?: Avaliacao }) {
   const c = composicaoDe(atual)
   const ca = anterior ? composicaoDe(anterior) : undefined
@@ -100,7 +79,6 @@ export function Laudo({ atual, anterior }: { atual: Avaliacao; anterior?: Avalia
       </div>
       <div className="flex flex-col gap-5 lg:gap-6">
         <Indicadores c={c} />
-        <Fotos a={atual} />
         {atual.ajustada && <p className="text-[13px] text-suave">{t.ajustada}.</p>}
       </div>
     </div>

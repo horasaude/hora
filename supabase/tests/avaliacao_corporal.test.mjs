@@ -35,6 +35,14 @@ async function regras(t) {
     `insert into public.avaliacoes_corporais (perfil_id, status, peso, altura_cm, idade, foto_frente, foto_lado)
      values ('${ALUNA}', 'refazer', 70, 165, 35, '${ALUNA}/c.webp', '${ALUNA}/d.webp')`,
   )
+  await esperaValor(
+    'avaliação sem fotos grava',
+    `insert into public.avaliacoes_corporais (perfil_id, status, peso, altura_cm, idade, gordura_pct,
+       cintura, quadril, braco, antebraco, coxa, panturrilha, confianca)
+     values ('${OUTRA}', 'pronta', 70, 165, 35, 30, 75, 100, 28, 23, 55, 36, 'media') returning 1`,
+    1,
+  )
+  await t.db.query(`delete from public.avaliacoes_corporais where perfil_id = '${OUTRA}'`)
   await t.comoAluna(OUTRA)
   await esperaValor(
     'outra aluna não vê',
