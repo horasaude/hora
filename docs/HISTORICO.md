@@ -8,7 +8,8 @@ Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquiv
 - Câmera nova (CameraGuiada): linhas do corpo ao vivo (Esqueleto), o ajuste escrito e falado (src/lib/voz.ts), e a foto sai sozinha quando a pose fica certa por uns 2,5 s (useLeituraAoVivo, src/domain/poseAoVivo.ts). Depois da de frente abre direto a de lado e, tirada a de lado, envia.
 - Pose de lado como no Shaped: lado direito para a câmera, pernas juntas e só o braço direito esticado na altura do ombro (motivo braco_lado). Orientações de roupa e acessórios no passo a passo.
 - Conferido no vídeo do Shaped da dona: frente e lado passam e a foto sai sozinha.
-- Pendências: calibrar com o laudo do Shaped de 30/11 (fotos salvas da pose de frente e de lado); nível do celular (sensor) ainda não.
+- Nível do celular (pedido da dona): sensor de inclinação (src/lib/sensorNivel.ts, permissão pedida no toque de Abrir câmera no iPhone), régua na tela (Nivel.tsx) e a foto só sai com o celular em pé, folga de 5 graus (src/domain/nivel.ts). Sem sensor, não trava.
+- Pendências: calibrar com o laudo do Shaped de 30/11 (fotos salvas da pose de frente e de lado).
 
 ## 2026-11-28 · main · Avaliação corporal sem Claude: medidas no aparelho e % pelo DXA
 

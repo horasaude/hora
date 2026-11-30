@@ -1,10 +1,28 @@
+import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { BotaoBrilho } from '@/components/ui'
+import { nivelado } from '@/domain/nivel'
+import { falar } from '@/lib/voz'
 import { useCamera } from '../hooks/useCamera'
-import { useLeituraAoVivo } from '../hooks/useLeituraAoVivo'
+import { useLeituraAoVivo, type Leitura } from '../hooks/useLeituraAoVivo'
+import { useNivel } from '../hooks/useNivel'
 import { textos } from '../textos'
 import { Esqueleto } from './Esqueleto'
+import { Nivel } from './Nivel'
 import { Silhueta } from './Silhueta'
+
+const t = textos.camera
+
+type Estado = { erro: boolean; semLeitor: boolean; nivelOk: boolean; leitura: Leitura | null }
+
+/** O que dizer agora, na ordem: câmera, leitor, nível do celular e pose. */
+function avisoDaCamera({ erro, semLeitor, nivelOk, leitura }: Estado): string {
+  if (erro) return t.erro
+  if (semLeitor) return t.semLeitor
+  if (!nivelOk) return t.nivel
+  if (!leitura) return t.preparando
+  return leitura.motivo ? textos.aoVivo[leitura.motivo] : t.escaneando
+}
 
 type Props = { lado: boolean; aoTirar: (f: File) => void; aoFechar: () => void }
 
@@ -12,17 +30,11 @@ type Props = { lado: boolean; aoTirar: (f: File) => void; aoFechar: () => void }
  * e a foto sai sozinha quando a pose fica certa. */
 export function CameraGuiada({ lado, aoTirar, aoFechar }: Props) {
   const { video, ...c } = useCamera(true)
-  const { leitura, escaneando, semLeitor } = useLeituraAoVivo(video, lado, aoTirar)
-  const t = textos.camera
-  const aviso = c.erro
-    ? t.erro
-    : semLeitor
-      ? t.semLeitor
-      : !leitura
-        ? t.preparando
-        : leitura.motivo
-          ? textos.aoVivo[leitura.motivo]
-          : t.escaneando
+  const beta = useNivel()
+  const nivelOk = nivelado(beta)
+  const { leitura, escaneando, semLeitor } = useLeituraAoVivo(video, lado, nivelOk, aoTirar)
+  const aviso = avisoDaCamera({ erro: c.erro, semLeitor, nivelOk, leitura })
+  useEffect(() => falar(aviso), [aviso])
   return createPortal(
     <div
       role="dialog"
@@ -44,6 +56,11 @@ export function CameraGuiada({ lado, aoTirar, aoFechar }: Props) {
           />
         )}
       </div>
+      {beta !== null && (
+        <div className="pointer-events-none absolute inset-x-0 top-[calc(3rem+env(safe-area-inset-top))]">
+          <Nivel beta={beta} rotulo={t.rotuloNivel} />
+        </div>
+      )}
       <p
         role="status"
         aria-live="polite"

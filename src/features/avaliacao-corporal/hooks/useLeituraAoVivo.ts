@@ -3,8 +3,6 @@ import type { MotivoFoto } from '@/domain/conferenciaFoto'
 import { poseAoVivo } from '@/domain/poseAoVivo'
 import type { Ponto } from '@/domain/silhueta'
 import { lerQuadro, prepararLeitor } from '@/lib/poseCorpo'
-import { falar } from '@/lib/voz'
-import { textos } from '../textos'
 import { quadro } from './useCamera'
 
 const INTERVALO = 250
@@ -22,18 +20,21 @@ export type Leitura = {
   certas: number
 }
 
-/** Lê a pose na câmera algumas vezes por segundo, fala o ajuste e tira a foto sozinha
- * quando a pose fica certa por alguns instantes. */
+/** Lê a pose na câmera algumas vezes por segundo e tira a foto sozinha quando a pose
+ * fica certa (e o celular nivelado) por alguns instantes. */
 export function useLeituraAoVivo(
   video: RefObject<HTMLVideoElement | null>,
   lado: boolean,
+  nivelOk: boolean,
   aoTirar: (f: File) => void,
 ) {
   const [leitura, setLeitura] = useState<Leitura | null>(null)
   const [semLeitor, setSemLeitor] = useState(false)
   const tirar = useRef(aoTirar)
+  const nivel = useRef(nivelOk)
   useEffect(() => {
     tirar.current = aoTirar
+    nivel.current = nivelOk
   })
 
   useEffect(() => {
@@ -50,8 +51,7 @@ export function useLeituraAoVivo(
       perdidas = f.pontos.length ? 0 : perdidas + 1
       if (perdidas > 0 && perdidas < PERDIDAS) return false
       const motivo = poseAoVivo(f, lado ? 'lado' : 'frente')
-      certas = motivo ? 0 : certas + 1
-      falar(motivo ? textos.aoVivo[motivo] : textos.camera.escaneando)
+      certas = motivo || !nivel.current ? 0 : certas + 1
       const { largura, altura } = f.mascara
       setLeitura({ pontos: f.pontos, largura, altura, motivo, certas })
       if (certas < PARA_TIRAR) return false

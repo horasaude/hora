@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BotaoBrilho, EscolherFoto } from '@/components/ui'
+import { pedirSensor } from '@/lib/sensorNivel'
 import { destravarVoz } from '@/lib/voz'
 import { textos } from '../textos'
 import { CameraGuiada } from './CameraGuiada'
@@ -43,7 +44,7 @@ export function PassoFoto({ lado, arquivo, aoEscolher, aoTirar, abrirCamera = fa
             tom={arquivo ? 'cinza' : 'escuro'}
             onClick={() => {
               destravarVoz()
-              setCamera(true)
+              void pedirSensor().finally(() => setCamera(true))
             }}
           >
             {arquivo ? t.tirarDeNovo : t.abrirCamera}

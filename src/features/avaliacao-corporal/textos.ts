@@ -44,6 +44,8 @@ export const textos = {
     tituloLado: 'Pose de lado',
     preparando: 'Preparando a câmera...',
     escaneando: 'Escaneando seu corpo. Fique parada.',
+    nivel: 'Deixe o celular em pé e reto, até a linha ficar entre as marcas',
+    rotuloNivel: 'Nível do celular',
     virar: 'Virar câmera',
     fechar: 'Fechar',
     erro: 'Não consegui abrir a câmera. Libere a câmera para a ORA no navegador ou escolha da galeria.',
