@@ -112,7 +112,7 @@ Venda inicial por links do Mercado Pago; o checkout integrado da Sprint 2 substi
 ## App por objetivo (quiz, 30/11)
 
 - [x] Fase 1: quiz na página inicial, lead, plano de N meses no checkout e no Asaas
-- [ ] Fotos do quiz em public/quiz (idade, fases, físico, corpo, regiões, treino)
+- [x] Fotos do quiz em public/quiz (idade, fases, físico, corpo, regiões, treino), geradas no Google Flow em 01/12
 - [x] Fase 2, parte 1: Meu plano no Início, escolha do objetivo, Sua trilha e Biblioteca, todos os temas abertos
 - [ ] Fase 2, parte 2: link do grupo do WhatsApp na Comunidade (falta o link)
 - [ ] (antigo) app abre na trilha do objetivo (Meu plano, Seu dia, avaliação), aulas viram biblioteca, grupo do WhatsApp, loja continua; alunas atuais escolhem o objetivo; fim do plano oferece continuar
