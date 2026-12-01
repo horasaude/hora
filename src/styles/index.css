@@ -253,6 +253,18 @@ body {
   background: #ffffff;
   color: var(--color-tinta);
   font-family: var(--font-texto);
+  overflow-x: clip;
+}
+
+/* No celular, campo com letra menor que 16 px faz o iPhone dar zoom ao tocar e a tela fica maior que o aparelho. */
+@layer base {
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

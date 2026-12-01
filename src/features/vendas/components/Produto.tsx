@@ -5,7 +5,7 @@ export function OQueE() {
   const t = textos.oQueE
   return (
     <Secao cta={t.cta} etiqueta={t.etiqueta} titulo={t.titulo} fundo="branco">
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 lg:items-start">
         <div>
           <p className="text-xl leading-relaxed text-tinta sm:text-2xl">{t.texto}</p>
           <ul className="mt-8 flex flex-col">

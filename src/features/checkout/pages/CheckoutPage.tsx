@@ -59,7 +59,7 @@ export function CheckoutPage() {
     <main className="min-h-dvh bg-creme px-5 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto flex max-w-5xl flex-col gap-6">
         {!quiz && <Banner emOferta={precos.emOferta} desconto={descontoOferta(config)} />}
-        <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
           <form
             data-revelar
             onSubmit={form.handleSubmit(finalizar)}
