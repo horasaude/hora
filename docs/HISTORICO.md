@@ -17,6 +17,10 @@ Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquiv
 - Migração 20261130190000_quiz_plano: quiz_leads, pedidos.meses_acesso aceita 3/6/9/12/13, pedidos.quiz_id e objetivo, preço do plano, cobranca_assinatura conclui em pedidos.parcelas (pedido antigo continua 12).
 - Pendente: fotos do quiz (public/quiz/*.webp, geradoras sem crédito), fase 2 (app por objetivo), painel das 4 trilhas.
 
+## 2026-12-01 · main · Gordura da avaliação ajustada pela bioimpedância
+
+- Medidas do ORA conferidas com fita métrica (erro médio 2,1 cm, contra 3,7 cm do Shaped). A gordura pela fórmula NHANES (treinada em DXA) deu 8 pontos acima de uma InBody (26,7%), que bateu com o Shaped (27%). AJUSTE_BIOIMPEDANCIA = -8 em supabase/functions/avaliar-corpo/gordura.ts, provisório até ter mais casos com bioimpedância. Função publicada pelo painel. Avaliações já gravadas não mudam.
+
 ## 2026-11-30 · main · PDF da avaliação sem folhas em branco
 
 - A folha do laudo tinha altura fixa de 297 mm; no celular passava um pouco da página e sobrava uma folha em branco depois de cada uma. Agora a folha não tem altura fixa e só quebra página entre uma folha e outra (src/styles/index.css).
