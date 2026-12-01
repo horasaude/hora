@@ -116,4 +116,4 @@ Venda inicial por links do Mercado Pago; o checkout integrado da Sprint 2 substi
 - [x] Fase 2, parte 1: Meu plano no Início, escolha do objetivo, Sua trilha e Biblioteca, todos os temas abertos
 - [ ] Fase 2, parte 2: link do grupo do WhatsApp na Comunidade (falta o link)
 - [ ] (antigo) app abre na trilha do objetivo (Meu plano, Seu dia, avaliação), aulas viram biblioteca, grupo do WhatsApp, loja continua; alunas atuais escolhem o objetivo; fim do plano oferece continuar
-- [ ] Fase 3: painel das 4 trilhas (caneta e manter usam Emagrecimento até gravar)
+- [x] Fase 3: painel das 4 trilhas (caneta e manter usam Emagrecimento até ter tema próprio), 01/12

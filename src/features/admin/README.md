@@ -40,3 +40,5 @@ Reordenar troca duas posições numa função do banco (etapas com ordem única 
 Menu na ordem: Conteúdo, Cardápios, Lives, Desafios e prêmios, Pontos e indicações, Fórum, Avisos, Alunas, Financeiro, Loja, Configurações. Status da aluna e situação do desafio em src/domain/painel.ts. Pontos e indicações em pontos/ (README próprio). Desafio aberto mostra participantes com barra dourada (Participantes.tsx, rpc participantes_desafio); prêmio pode ser caixa surpresa. No detalhe da aluna aparece o link de indicação.
 
 Exporta (index.ts): PainelLayout e as páginas de cada módulo (carregadas sob demanda pelo router).
+
+- Trilhas por objetivo: cartões no topo de Conteúdo (components/TrilhasObjetivo, api/trilhas.api) e campo Trilha do objetivo na janela de editar tema (CampoObjetivo).

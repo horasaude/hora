@@ -88,12 +88,44 @@ async function temas(t) {
   )
 }
 
+async function trilhas(t) {
+  const { esperaValor, db } = t
+  const trilha = (o, campo) =>
+    `select x -> 'tema' ->> '${campo}' from jsonb_array_elements(public.resumo_trilhas()) x where x ->> 'objetivo' = '${o}'`
+  await t.comoAluna(ID(1))
+  await esperaValor(
+    'caneta usa Emagrecimento enquanto não tem tema',
+    trilha('caneta', 'proprio'),
+    'false',
+  )
+  await esperaValor('sem caneta já tem tema próprio', trilha('sem_caneta', 'proprio'), 'true')
+  await t.comoDono()
+  await db.exec(
+    `insert into public.temas (titulo, publicado, objetivo, tipo) values ('Caneta', true, 'caneta', 'tema')`,
+  )
+  await t.comoAluna(ID(1))
+  await esperaValor(
+    'tema publicado com o objetivo vira a trilha dele',
+    trilha('caneta', 'titulo'),
+    'Caneta',
+  )
+  await t.comoAluna(ALUNA)
+  await esperaValor('aluna não lê o resumo das trilhas', 'select public.resumo_trilhas()', null)
+  await db.query("select public.definir_objetivo('caneta', 70, 64)")
+  await esperaValor(
+    'aluna da caneta recebe o tema da caneta',
+    "select public.meu_plano() -> 'tema' ->> 'titulo'",
+    'Caneta',
+  )
+}
+
 export async function testarObjetivoAluna() {
   const t = await criarBanco()
   await montar(t.db)
   await pedido(t)
   await aluna(t)
   await temas(t)
+  await trilhas(t)
   await t.comoDono()
   return t.fim('objetivo da aluna')
 }

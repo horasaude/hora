@@ -13,6 +13,9 @@ import { excluir as tx } from '../textos/excluir'
 import { BotaoExcluir } from './BotaoExcluir'
 import { BotaoPublicar } from './BotaoPublicar'
 import { CapaLive, type EstadoCapa } from './CapaLive'
+import { CampoObjetivo } from './CampoObjetivo'
+import { OBJETIVOS, salvarObjetivoDoTema, type Objetivo } from '../api/trilhas.api'
+import { trilhas as tr } from '../textos/trilhas'
 import { EtiquetaLiberacao } from './CampoLiberacao'
 import { CartaoDetalhe, Dados } from './CartaoDetalhe'
 import { Estado } from './Estado'
@@ -20,10 +23,14 @@ import { ConteudoDoTema } from './ConteudoDoTema'
 import { FormNome } from './FormNome'
 import { Situacao } from './Tabela'
 
-/** Janela de editar tema: nome, frase, dias, liberação e capa. */
+/** Janela de editar tema: nome, frase, dias, liberação, objetivo e capa. */
 function EditarTema({ tema, aoFechar }: { tema: Tema; aoFechar: () => void }) {
   const salvar = useSalvar(salvarTema)
+  const cliente = useQueryClient()
   const [capa, setCapa] = useState<EstadoCapa | null>(null)
+  const [objetivo, setObjetivo] = useState<Objetivo | null>(
+    OBJETIVOS.find((o) => o === tema.objetivo) ?? null,
+  )
   return (
     <FormNome
       titulo={textos.temas.editar}
@@ -39,11 +46,14 @@ function EditarTema({ tema, aoFechar }: { tema: Tema; aoFechar: () => void }) {
       }}
       aoCancelar={aoFechar}
       extra={
-        <CapaLive
-          inicial={tema.capa_path}
-          aoMudar={setCapa}
-          destino={{ espaco: 'capas', pasta: 'temas', titulo: textos.temas.capa }}
-        />
+        <>
+          <CampoObjetivo valor={objetivo} aoMudar={setObjetivo} />
+          <CapaLive
+            inicial={tema.capa_path}
+            aoMudar={setCapa}
+            destino={{ espaco: 'capas', pasta: 'temas', titulo: textos.temas.capa }}
+          />
+        </>
       }
       aoSalvar={async (d) => {
         if (capa?.enviando) throw new Error(textos.arquivos.esperar)
@@ -52,6 +62,10 @@ function EditarTema({ tema, aoFechar }: { tema: Tema; aoFechar: () => void }) {
           id: tema.id,
           capa_path: capa ? capa.caminho : tema.capa_path,
         })
+        if (objetivo !== tema.objetivo) {
+          await salvarObjetivoDoTema(tema.id, objetivo)
+          await cliente.invalidateQueries()
+        }
         aoFechar()
       }}
     />
@@ -88,6 +102,7 @@ function SobreTema({ tema, aulas, inicio }: { tema: Tema; aulas: Aula[]; inicio?
           [tt.abre, inicio ? String(inicio) : '-'],
           [tt.dura, tt.dias(tema.dias_liberado)],
           [textos.aulas.titulo, String(aulas.length)],
+          [tr.campo, tema.objetivo ? (tr.objetivos[tema.objetivo] ?? '-') : '-'],
           [
             textos.status,
             <span key="s" className="flex flex-wrap gap-1.5">

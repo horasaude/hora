@@ -2757,6 +2757,7 @@ export type Database = {
           descricao: string
           id: string
           libera_em: string | null
+          objetivo: string | null
           ordem: number
           publicado: boolean
           tipo: string
@@ -2773,6 +2774,7 @@ export type Database = {
           descricao?: string
           id?: string
           libera_em?: string | null
+          objetivo?: string | null
           ordem?: number
           publicado?: boolean
           tipo?: string
@@ -2789,6 +2791,7 @@ export type Database = {
           descricao?: string
           id?: string
           libera_em?: string | null
+          objetivo?: string | null
           ordem?: number
           publicado?: boolean
           tipo?: string
@@ -3483,6 +3486,7 @@ export type Database = {
         Returns: undefined
       }
       meu_plano: { Args: never; Returns: Json }
+      resumo_trilhas: { Args: never; Returns: Json }
       tem_acesso_ativo: { Args: never; Returns: boolean }
       tema_do_treino_da_aluna: { Args: never; Returns: string }
       texto_busca: { Args: { valor: string }; Returns: string }

@@ -9,6 +9,7 @@ import { NovoTema } from '../components/NovoTemaEtapa'
 import { Quadro, type Numero } from '../components/Quadro'
 import { TabelaTemas } from '../components/TabelaTemas'
 import { TemaDetalhe } from '../components/TemaDetalhe'
+import { TrilhasObjetivo } from '../components/TrilhasObjetivo'
 import { useSituacaoAulas, useTemas } from '../hooks/usePainel'
 import { textos } from '../textos'
 import { doTema } from '../textos/doTema'
@@ -83,7 +84,13 @@ export function ConteudoPage() {
   if (temas.isPending) corpo = <Estado tipo="carregando" />
   else if (temas.isError) corpo = <Estado tipo="erro" tentar={() => temas.refetch()} />
   else if (lista.length === 0) corpo = <Estado tipo="vazio" texto={t.vazio} acao={novo} />
-  else corpo = <TabelaTemas temas={lista} />
+  else
+    corpo = (
+      <>
+        <TrilhasObjetivo />
+        <TabelaTemas temas={lista} />
+      </>
+    )
   return (
     <Quadro titulo={t.pagina} acao={novo} numeros={numeros(lista, aulas.data ?? [])}>
       {corpo}

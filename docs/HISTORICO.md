@@ -17,6 +17,10 @@ Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquiv
 - Migração 20261130190000_quiz_plano: quiz_leads, pedidos.meses_acesso aceita 3/6/9/12/13, pedidos.quiz_id e objetivo, preço do plano, cobranca_assinatura conclui em pedidos.parcelas (pedido antigo continua 12).
 - Pendente: fotos do quiz (public/quiz/*.webp, geradoras sem crédito), fase 2 (app por objetivo), painel das 4 trilhas.
 
+## 2026-12-01 · main · Painel das 4 trilhas por objetivo (fase 3)
+
+- temas.objetivo (caneta, sem_caneta, massa, manter; um tema por objetivo). Emagrecimento vira sem_caneta e Ganho de massa vira massa. tema_do_objetivo usa o tema do objetivo; sem ele, caneta e manter usam o de sem_caneta. resumo_trilhas() (só admin) dá o tema e quantas alunas por objetivo. Painel > Conteúdo mostra os 4 cartões; a janela de editar tema tem o campo Trilha do objetivo. Migração 20261201120000_trilhas_objetivo.
+
 ## 2026-12-01 · main · Gordura da avaliação ajustada pela bioimpedância
 
 - Medidas do ORA conferidas com fita métrica (erro médio 2,1 cm, contra 3,7 cm do Shaped). A gordura pela fórmula NHANES (treinada em DXA) deu 8 pontos acima de uma InBody (26,7%), que bateu com o Shaped (27%). AJUSTE_BIOIMPEDANCIA = -8 em supabase/functions/avaliar-corpo/gordura.ts, provisório até ter mais casos com bioimpedância. Função publicada pelo painel. Avaliações já gravadas não mudam.
