@@ -29,6 +29,8 @@ export const textos = {
         : 'Seu plano terminou',
     continuar: 'Continuar com uma nova estratégia',
     completo: 'Ver meu plano completo',
+    faltaMeta: 'falta para a sua meta',
+    metaBatida: 'da meta: você chegou!',
   },
   pagina: {
     titulo: 'Meu plano',

@@ -46,6 +46,8 @@ describe('Meu plano', () => {
     abrir(plano())
     expect(await screen.findByText('Emagrecer sem caneta')).toBeInTheDocument()
     expect(screen.getByText('3 kg a menos, faltam 3 kg')).toBeInTheDocument()
+    expect(screen.getByText('50%')).toBeInTheDocument()
+    expect(screen.getByText('falta para a sua meta')).toBeInTheDocument()
     expect(screen.getByText('Mês 1 de 6')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ver minha trilha' })).toHaveAttribute(
       'href',
