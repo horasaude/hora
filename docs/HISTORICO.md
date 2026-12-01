@@ -2,6 +2,13 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-01 · main · Entrar com código no WhatsApp
+
+- /entrar abre na entrada sem senha: a aluna digita o celular, recebe o código no WhatsApp do ORA e entra. E-mail e senha continuam em "Entrar com e-mail e senha" (profissionais e quem preferir).
+- Supabase Auth por telefone (signInWithOtp sem criar conta, verifyOtp). O envio é o gancho "Send SMS" apontando para a Edge Function enviar-codigo, que confere a assinatura (SEND_SMS_HOOK_SECRET) e manda pela Evolution API (EVOLUTION_URL, EVOLUTION_API_KEY, EVOLUTION_INSTANCIA; número conectado por QR code).
+- Migração 20261201160000_entrar_whatsapp: celular_e164 (55 + DDD, põe o 9 no celular antigo), ligar_telefone (não toma número de outra conta nem troca o que já existe), gatilho no pedido aprovado e carga das alunas atuais pelo WhatsApp do último pedido aprovado.
+- Pendente: ligar o provedor Phone e o gancho no painel do Supabase, segredos da função e conectar o número do ORA na Evolution.
+
 ## 2026-12-01 · main · Meu plano completo (/app/meu-plano)
 
 - Escolheu o objetivo, abre a página do plano: em quantos meses ela chega na meta (tabela do quiz) e a previsão do mês; as etapas do tema divididas pelos meses (a atual em destaque, as futuras "abre depois"); Alimentação (cardápios do tema), Treino (rotina do nível dela, treinos por semana) e Aulas.

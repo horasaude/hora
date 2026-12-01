@@ -461,3 +461,6 @@ verify_jwt = false
 
 [functions.avaliar-corpo]
 verify_jwt = false
+
+[functions.enviar-codigo]
+verify_jwt = false
