@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BotaoBrilho } from '@/components/ui'
+import { GrupoWhatsApp } from '@/features/objetivo'
 import { CATEGORIAS, ehCategoria, type Categoria } from '@/domain/forum'
 import { Conteudo } from '../components/Conteudo'
 import { CartaoDuvida } from '../components/CartaoDuvida'
@@ -75,6 +76,7 @@ export function ForumPage() {
         </h1>
         <EnviarDuvida />
       </header>
+      <GrupoWhatsApp />
       <Filtros {...{ busca, setBusca, cat, setCat, minhas, setMinhas }} />
       <Conteudo consulta={lista} itens={lista.data} vazio={t.vazio}>
         {(itens) => (

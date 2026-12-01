@@ -1509,6 +1509,24 @@ export type Database = {
           },
         ]
       }
+      grupo_whatsapp: {
+        Row: {
+          id: boolean
+          link: string | null
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          link?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          link?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       indicacoes: {
         Row: {
           compra_confirmada_em: string

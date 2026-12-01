@@ -70,6 +70,11 @@ export const textos = {
     erroMeta: 'A meta precisa ir na direção do seu objetivo.',
     falha: 'Não conseguimos salvar. Tente de novo.',
   },
+  grupo: {
+    titulo: 'Grupo do WhatsApp',
+    texto: 'Fique por dentro dos avisos e converse com as outras alunas.',
+    entrar: 'Entrar no grupo',
+  },
   erro: 'Não conseguimos carregar seu plano.',
   tentar: 'Tentar de novo',
 } as const

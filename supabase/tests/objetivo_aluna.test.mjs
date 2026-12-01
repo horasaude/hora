@@ -152,6 +152,28 @@ async function detalhe(t) {
   await esperaValor('plano traz a data do objetivo', plano("? 'objetivo_em'"), true)
 }
 
+async function grupo(t) {
+  const { esperaValor, esperaErro, db } = t
+  const LINK = 'https://chat.whatsapp.com/AbCdEfGhIj1234'
+  await t.comoAluna(ID(1))
+  await db.query(`update public.grupo_whatsapp set link = '${LINK}'`)
+  await esperaErro(
+    'link que não é de grupo do WhatsApp é recusado',
+    "update public.grupo_whatsapp set link = 'https://golpe.com/x'",
+    '23514',
+  )
+  await t.comoAluna(ALUNA)
+  await esperaValor('aluna com acesso lê o link', 'select link from public.grupo_whatsapp', LINK)
+  await db.query('update public.grupo_whatsapp set link = null')
+  await esperaValor('aluna não troca o link', 'select link from public.grupo_whatsapp', LINK)
+  await t.comoAluna(OUTRA)
+  await esperaValor(
+    'sem acesso não vê o link',
+    'select count(*)::int from public.grupo_whatsapp',
+    0,
+  )
+}
+
 export async function testarObjetivoAluna() {
   const t = await criarBanco()
   await montar(t.db)
@@ -160,6 +182,7 @@ export async function testarObjetivoAluna() {
   await temas(t)
   await trilhas(t)
   await detalhe(t)
+  await grupo(t)
   await t.comoDono()
   return t.fim('objetivo da aluna')
 }

@@ -10,6 +10,7 @@ import { Divisao, Quadro, type Numero } from '../components/Quadro'
 import { celula, LinhaTabela, Tabela } from '../components/Tabela'
 import { caminhoAba, type AbaConfig } from '../configuracoes/abas'
 import { AbasConfig } from '../configuracoes/AbasConfig'
+import { GrupoConfig } from '../configuracoes/GrupoConfig'
 import { ParceirasConfig } from '../configuracoes/ParceirasConfig'
 import { useConfiguracoes } from '../hooks/useModulos'
 import { lerSecoes } from '../secoes'
@@ -42,7 +43,13 @@ function numeros(c?: Configuracoes): Numero[] {
 function lerEndereco(param?: string): { aba: AbaConfig; item?: Item } {
   const item = ITENS.find((i) => i === param)
   if (item) return { aba: GRUPOS.planos.some((i) => i === item) ? 'planos' : 'documentos', item }
-  if (param === 'cupons' || param === 'parceiras' || param === 'documentos') return { aba: param }
+  if (
+    param === 'cupons' ||
+    param === 'parceiras' ||
+    param === 'documentos' ||
+    param === 'comunidade'
+  )
+    return { aba: param }
   return { aba: 'planos' }
 }
 
@@ -70,6 +77,7 @@ export function ConfiguracoesPage() {
   let corpo: ReactNode
   if (aba === 'cupons') corpo = <CuponsDetalhe />
   else if (aba === 'parceiras') corpo = <ParceirasConfig />
+  else if (aba === 'comunidade') corpo = <GrupoConfig />
   else if (config.isPending) corpo = <Estado tipo="carregando" />
   else if (config.isError) corpo = <Estado tipo="erro" tentar={() => config.refetch()} />
   else

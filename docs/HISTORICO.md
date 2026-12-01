@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-01 · main · Grupo do WhatsApp na Comunidade e % que falta da meta
+
+- Início: o cartão Meu plano mostra em número grande quanto falta (em %) para a meta.
+- Painel > Configurações > Comunidade: a equipe cola o link de convite do grupo do WhatsApp; Lives e Fórum mostram "Entrar no grupo" para quem tem acesso. Sem link, o cartão não aparece.
+- Migração 20261201170000_grupo_whatsapp: tabela de uma linha (RLS: aluna com acesso e admin leem, só admin edita; só aceita link chat.whatsapp.com). Regra no front: src/domain/grupoWhatsApp.ts.
+
 ## 2026-12-01 · main · Entrar com código no WhatsApp
 
 - /entrar abre na entrada sem senha: a aluna digita o celular, recebe o código no WhatsApp do ORA e entra. E-mail e senha continuam em "Entrar com e-mail e senha" (profissionais e quem preferir).

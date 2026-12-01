@@ -1,4 +1,5 @@
 import { Carregando, Cartao, ErroCarregar, Vazio } from '@/components/ui'
+import { GrupoWhatsApp } from '@/features/objetivo'
 import { janelaDaLive, nomesDasProfissionais } from '@/domain/lives'
 import { formatarDataHora } from '@/lib/datas'
 import type { Live } from '../api/lives.api'
@@ -46,6 +47,7 @@ export function LivesPage() {
       <h1 className="text-[28px] leading-tight font-bold text-verde-escuro max-lg:sr-only lg:text-[30px]">
         {textos.titulo}
       </h1>
+      <GrupoWhatsApp />
       {lives.isPending ? (
         <Carregando texto={textos.carregando} />
       ) : lives.isError ? (
