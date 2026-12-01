@@ -38,11 +38,15 @@ async function plano(t) {
   await t.comoDono()
   await esperaValor(
     'preço do plano por objetivo tem padrão',
-    'select plano_mensal || \'/\' || plano_primeiro_mes from public.configuracoes',
+    "select plano_mensal || '/' || plano_primeiro_mes from public.configuracoes",
     '7990/4990',
   )
   await db.exec(PEDIDO_6)
-  await esperaValor('pedido de 6 meses é aceito', `select meses_acesso from public.pedidos where id = '${PLANO}'`, 6)
+  await esperaValor(
+    'pedido de 6 meses é aceito',
+    `select meses_acesso from public.pedidos where id = '${PLANO}'`,
+    6,
+  )
   await t.comoServico()
   await db.query(`select public.registrar_assinatura('${PLANO}', 'mp-q6', null)`)
   for (const c of ['q1', 'q2', 'q3', 'q4', 'q5']) await db.query(evento(c))

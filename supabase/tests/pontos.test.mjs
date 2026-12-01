@@ -35,11 +35,7 @@ async function checkins(t) {
     `select total || '/' || meta || ':' || pontos from public.registrar_agua(500)`,
     '500/2000:0',
   )
-  await esperaValor(
-    'desfazer tira o último copo',
-    `select total from public.registrar_agua(-1)`,
-    0,
-  )
+  await esperaValor('desfazer tira o último copo', `select total from public.registrar_agua(-1)`, 0)
   await esperaValor(
     'bater a meta de água dá 5 pontos',
     `select pontos from public.registrar_agua(2000)`,
@@ -294,7 +290,11 @@ async function habitosDaSemana(t) {
       5,
     )
   for (const tipo of ['venci', 'jejum'])
-    await esperaErro(`${tipo} não se marca à mão`, `select public.fazer_checkin('${tipo}')`, '22023')
+    await esperaErro(
+      `${tipo} não se marca à mão`,
+      `select public.fazer_checkin('${tipo}')`,
+      '22023',
+    )
   await t.db.query(`select public.fazer_checkin('treino', '${AMIGA}/t.jpg', 'corrida')`)
   await esperaValor('sem a água o dia não está vencido', venci, 0)
   await t.db.query(`select public.registrar_agua(2000)`)

@@ -42,20 +42,28 @@ async function visibilidade(t) {
   const { esperaValor } = t
   await t.comoAluna(ALUNA)
   await esperaValor(
-    'dia 11: vê os treinos publicados do Detox e do segundo tema',
+    'dia 11: vê os treinos publicados de todos os temas',
     nomes('treinos'),
-    'Treino A,Treino da preparação',
+    'Treino A,Treino da preparação,Treino de outro tema',
   )
   await esperaValor(
     'rascunho não aparece nem pela rotina',
     `select count(*)::int from public.rotina_treinos`,
     1,
   )
-  await esperaValor('vê só o exercício dos treinos dela', nomes('exercicios'), 'Agachamento livre')
+  await esperaValor(
+    'vê só os exercícios de treinos publicados',
+    nomes('exercicios'),
+    'Agachamento livre,Polichinelo',
+  )
   await esperaValor('vê a rotina publicada do tema', nomes('rotinas'), 'Iniciante em casa')
   await t.comoAluna(NOVA)
-  await esperaValor('no Detox, vê só o treino do Detox', nomes('treinos'), 'Treino da preparação')
-  await esperaValor('no Detox, não vê rotina de tema fechado', nomes('rotinas'), '')
+  await esperaValor(
+    'no começo também vê todos os treinos publicados',
+    nomes('treinos'),
+    'Treino A,Treino da preparação,Treino de outro tema',
+  )
+  await esperaValor('no começo já vê a rotina publicada', nomes('rotinas'), 'Iniciante em casa')
   await t.comoAluna(SEM_ACESSO)
   await esperaValor('sem acesso, não vê treino', nomes('treinos'), '')
   await esperaValor('sem acesso, não vê exercício', nomes('exercicios'), '')
@@ -77,11 +85,6 @@ async function feitos(t) {
     'registra o treino feito',
     `insert into public.treinos_feitos (treino_id, series, concluido_em) values ('${PUB}', '{"0": 3}', now()) returning 1`,
     1,
-  )
-  await esperaErro(
-    'não registra treino de outro tema',
-    `insert into public.treinos_feitos (treino_id) values ('${OUTRO}')`,
-    '42501',
   )
   await esperaErro(
     'não registra treino em rascunho',

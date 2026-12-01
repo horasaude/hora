@@ -43,26 +43,26 @@ async function sequencia(t) {
     1,
   )
   await esperaValor(
-    'o segundo tema abre no dia 8',
+    'o segundo tema abre já no dia 1 (biblioteca)',
     `select public.inicio_do_tema(${tema('emagrecimento')})`,
-    8,
+    1,
   )
   await esperaValor(
-    'o terceiro abre 30 dias depois, no dia 38',
+    'o terceiro também abre no dia 1',
     `select public.inicio_do_tema(${tema('composicao')})`,
-    38,
+    1,
   )
   await t.comoAluna(NOVA)
   await esperaValor('dia 3 da aluna nova', trilha('dia'), '3')
   await esperaValor('dia 3: Detox aberto', trilha('temas,0,aberto'), 'true')
-  await esperaValor('dia 3: segundo tema fechado', trilha('temas,1,aberto'), 'false')
+  await esperaValor('dia 3: segundo tema já aberto', trilha('temas,1,aberto'), 'true')
   await esperaValor('aula do Detox abre', ver(D1), 1)
   await esperaValor(
     'aula aberta traz a imagem do vídeo; a fechada não',
     `select (public.trilha_aluna() #>> '{temas,0,aulas,0,miniatura}') || '|' || coalesce(public.trilha_aluna() #>> '{temas,1,aulas,0,miniatura}', 'nada')`,
     'https://i.ytimg.com/vi/d1aaaaaaaaa/hqdefault.jpg|nada',
   )
-  await esperaValor('aula do tema fechado não devolve vídeo nem linha', ver(E1), 0)
+  await esperaValor('aula do segundo tema já abre no dia 3', ver(E1), 1)
   await esperaValor(
     'a lista mostra a aula fechada sem vídeo',
     `select (public.trilha_aluna() -> 'temas' -> 1 -> 'aulas' -> 0) ? 'video_url'`,
@@ -72,7 +72,7 @@ async function sequencia(t) {
   await esperaValor('dia 10: segundo tema aberto', trilha('temas,1,aberto'), 'true')
   await esperaValor('o Detox continua aberto para rever', ver(D1), 1)
   await esperaValor('aula do segundo tema abre inteira', ver(E1), 1)
-  await esperaValor('o terceiro tema ainda fechado', ver(C1), 0)
+  await esperaValor('o terceiro tema também abre', ver(C1), 1)
 }
 
 async function ajustes(t) {
@@ -124,9 +124,9 @@ async function doTema(t) {
     1,
   )
   await esperaValor(
-    'vê só os materiais dos temas abertos',
-    `select string_agg(nome, ',') from public.tema_materiais`,
-    'Guia do Detox',
+    'vê os materiais de todos os temas abertos',
+    `select string_agg(nome, ',' order by nome) from public.tema_materiais`,
+    'Guia da composição,Guia do Detox',
   )
   await t.comoAluna(ALUNA)
   await esperaErro(

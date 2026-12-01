@@ -41,13 +41,13 @@ async function cardapios(t) {
   const { esperaValor, esperaErro } = t
   await t.comoAluna(ALUNA)
   await esperaValor(
-    'no Detox, aluna vê só o cardápio publicado do Detox',
-    `select string_agg(titulo, ',') from public.cardapios`,
-    'Primeira semana',
+    'aluna vê os cardápios publicados de todos os temas',
+    `select string_agg(titulo, ',' order by titulo) from public.cardapios`,
+    'Primeira semana,Semana leve',
   )
   await esperaErro(
-    'não marca item de cardápio de outro tema',
-    `insert into public.lista_compras_marcados (cardapio_id, item) values ('${PUBLICADO}', 'Ovo')`,
+    'não marca item de cardápio em rascunho',
+    `insert into public.lista_compras_marcados (cardapio_id, item) values ('${RASCUNHO}', 'Ovo')`,
     '42501',
   )
   await esperaValor(
@@ -137,9 +137,9 @@ async function comTema(t) {
   )
   await t.comoAluna(OUTRA)
   await esperaValor(
-    'outra aluna, ainda no Detox, vê só o do Detox',
-    `select string_agg(titulo, ',') from public.cardapios`,
-    'Primeira semana',
+    'outra aluna também vê todos os publicados',
+    `select string_agg(titulo, ',' order by titulo) from public.cardapios`,
+    'Primeira semana,Semana leve',
   )
 }
 

@@ -3478,6 +3478,11 @@ export type Database = {
       series_validas: { Args: { p: Json }; Returns: boolean }
       situacao_pedido: { Args: { p_pedido: string }; Returns: Json }
       suspender_inadimplentes: { Args: never; Returns: number }
+      definir_objetivo: {
+        Args: { p_objetivo: string; p_peso: number | null; p_meta: number | null }
+        Returns: undefined
+      }
+      meu_plano: { Args: never; Returns: Json }
       tem_acesso_ativo: { Args: never; Returns: boolean }
       tema_do_treino_da_aluna: { Args: never; Returns: string }
       texto_busca: { Args: { valor: string }; Returns: string }

@@ -38,7 +38,11 @@ async function regras(t) {
   )
   await esperaValor('equipe vê todos os PDFs', pdfs, 'a.pdf,b.pdf,c.pdf')
   await t.comoAluna(ALUNA)
-  await esperaValor('aluna baixa só o PDF de cardápio publicado do tema aberto', pdfs, 'c.pdf')
+  await esperaValor(
+    'aluna baixa os PDFs dos cardápios publicados, nunca o rascunho',
+    pdfs,
+    'a.pdf,c.pdf',
+  )
   await esperaErro(
     'aluna não envia PDF',
     `insert into storage.objects (bucket_id, name) values ('cardapios', 'x.pdf')`,

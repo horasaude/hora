@@ -2,6 +2,13 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-11-30 · main · App por objetivo (fase 2, parte 1)
+
+- Início abre com o cartão Meu plano (src/features/objetivo): objetivo, de X kg para Y kg, kg feitos e que faltam (peso da última medida ou avaliação), mês do plano, Ver minha trilha e Trocar objetivo; nos últimos 15 dias oferece continuar. Sem objetivo (alunas atuais), a janela de escolha abre sozinha uma vez por visita.
+- Trilha: Sua trilha (tema do objetivo) em cima e Biblioteca com os outros temas. Todos os temas abrem no dia 1 (inicio_do_tema = 1); testes de trilha, cardápio, PDF, materiais e treinos ajustados à regra nova.
+- Migração 20261201090000_objetivo_aluna: perfis.objetivo, peso_inicial, peso_meta, objetivo_em; definir_objetivo, meu_plano, tema_do_objetivo, peso_atual; gatilho que leva objetivo e pesos do quiz para a aluna quando o pedido é aprovado.
+- Pendente: link do grupo do WhatsApp na Comunidade, painel das 4 trilhas, fotos do quiz. Nada publicado: sobe junto com o quiz.
+
 ## 2026-11-30 · main · Quiz por objetivo vira a página inicial (fase 1)
 
 - Página inicial (/) agora é o quiz no modelo do vídeo do Seca Barriga (src/features/quiz): idade, objetivo (emagrecer com caneta, sem caneta, ganhar massa magra, manter), desejos, físico, corpo, treino, regiões (bonequinha), rotina, sono, hábitos, alimentação, altura, peso, meta, compromisso, contato. Depois: diagnóstico da trava, raspadinha e oferta. A página antiga ficou escondida em /comunidade.

@@ -54,11 +54,7 @@ async function progressoDoVideo(t) {
   await t.comoAluna(ALUNA)
   await esperaValor('guarda o progresso da aula liberada', progresso(ABERTA, '[[0,120]]'), 1)
   await esperaValor('atualiza o mesmo progresso', progresso(ABERTA, '[[0,300]]'), 1)
-  await esperaValor(
-    'uma linha só por aula',
-    `select count(*)::int from public.aulas_progresso`,
-    1,
-  )
+  await esperaValor('uma linha só por aula', `select count(*)::int from public.aulas_progresso`, 1)
   await esperaErro('não grava progresso de aula fechada', progresso(FECHADA, '[]'), '42501')
   await esperaErro(
     'não grava progresso em nome de outra',

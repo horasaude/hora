@@ -1,5 +1,7 @@
 import { EtiquetaBrilho, Vazio } from '@/components/ui'
 import { AcessoPausado } from '@/features/auth'
+import { useMeuPlano } from '@/features/objetivo'
+import type { TemaTrilha } from '@/domain/trilha'
 import { ComeceAqui } from '../components/ComeceAqui'
 import { EstadoAluna } from '../components/EstadoAluna'
 import { ListaTemas } from '../components/ListaTemas'
@@ -8,9 +10,21 @@ import { textos } from '../textos'
 
 const t = textos.sequencia
 
-/** Comece por aqui: título com o dia da aluna, os passos iniciais e os temas em sequência (abrem pela data de assinatura). */
+/** Lista com título; some quando não tem tema. */
+function Grupo({ titulo, temas, dia }: { titulo: string; temas: TemaTrilha[]; dia: number }) {
+  if (temas.length === 0) return null
+  return (
+    <div className="flex flex-col gap-3">
+      <h2 className="text-[17px] font-bold text-verde-escuro">{titulo}</h2>
+      <ListaTemas temas={temas} dia={dia} />
+    </div>
+  )
+}
+
+/** Comece por aqui: dia da aluna, passos iniciais, a trilha do objetivo e a biblioteca com os outros temas. */
 export function TrilhaPage() {
   const trilha = useTrilha()
+  const temaObjetivo = useMeuPlano().data?.tema?.id
   if (trilha.isPending) return <EstadoAluna tipo="carregando" />
   if (trilha.isError) return <EstadoAluna tipo="erro" tentar={() => trilha.refetch()} />
   const dados = trilha.data
@@ -31,7 +45,18 @@ export function TrilhaPage() {
       {dados.temas.length === 0 ? (
         <Vazio>{t.vazio}</Vazio>
       ) : (
-        <ListaTemas temas={dados.temas} dia={dados.dia} />
+        <>
+          <Grupo
+            titulo={t.suaTrilha}
+            temas={dados.temas.filter((x) => x.id === temaObjetivo)}
+            dia={dados.dia}
+          />
+          <Grupo
+            titulo={t.biblioteca}
+            temas={dados.temas.filter((x) => x.id !== temaObjetivo)}
+            dia={dados.dia}
+          />
+        </>
       )}
     </section>
   )

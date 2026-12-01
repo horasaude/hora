@@ -82,9 +82,9 @@ async function previa(t) {
     'true',
   )
   await esperaValor(
-    'no dia 3, o segundo tema aparece fechado',
+    'no dia 3, o segundo tema já aparece aberto',
     `select (public.trilha_previa(3) #>> '{temas,1,aberto}')`,
-    'false',
+    'true',
   )
   await esperaValor(
     'aula Em breve aparece fechada na prévia',

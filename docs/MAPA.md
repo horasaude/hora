@@ -29,6 +29,7 @@ Fonte única de "onde está cada coisa". Atualizado ao fim de cada tarefa (/fim)
 | /app/loja, /app/loja/:id                                        | LojaPage, ProdutoPage                                      | loja                          | logada                 | lazy                     |
 | /app/perfil (Minha evolução), /app/perfil/conta (Minha conta)   | PerfilPage                                                 | perfil                        | logada                 | lazy                     |
 | /app/admin/...                                                  | painel (conteúdo, lives, avisos)                           | admin                         | papel admin            | lazy (admin, 25 KB)      |
+| objetivo                                                        | Meu plano no Início e escolha do objetivo                  | CartaoMeuPlano, useMeuPlano   |
 | quiz                                                            | quiz da página inicial, diagnóstico, raspadinha e oferta   | QuizPage                      |
 | checkout                                                        | checkout próprio (resumo, dados, pagamento, lateral)       | CheckoutPage, salvarInscricao |
 | \*                                                              | vai para /                                                 |                               |                        |                          |

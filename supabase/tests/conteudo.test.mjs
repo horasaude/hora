@@ -61,7 +61,11 @@ async function alunaComAcesso(t) {
   await esperaValor('aluna está no dia 6 do acesso', 'select public.dia_de_acesso()', 6)
   await esperaValor('aluna vê só o tema publicado', contar('temas'), 1)
   await esperaValor('aluna vê só a etapa publicada de tema publicado', contar('etapas'), 1)
-  await esperaValor('tema aberto: aluna vê todas as aulas publicadas dele de uma vez', contar('aulas'), 4)
+  await esperaValor(
+    'tema aberto: aluna vê todas as aulas publicadas dele de uma vez',
+    contar('aulas'),
+    4,
+  )
   await esperaValor(
     'aula de tema em rascunho não aparece',
     `select count(*)::int from public.aulas where id = '${ID(36)}'`,

@@ -23,16 +23,26 @@ async function montar(db) {
 async function equipe(t) {
   const { esperaValor, esperaErro } = t
   await t.comoAluna(ALUNA)
-  await esperaErro('aluna não vê a lista de outra', `select * from public.pendencias_aluna('${OUTRA}')`, '42501')
+  await esperaErro(
+    'aluna não vê a lista de outra',
+    `select * from public.pendencias_aluna('${OUTRA}')`,
+    '42501',
+  )
   await t.comoAluna(ADMIN)
   await esperaValor(
     'ficha lista anamnese, 5 passos do Comece e treino',
     `select count(*)::int from public.pendencias_aluna('${ALUNA}')`,
     7,
   )
-  await esperaValor('anamnese ainda não começada', situacao(`'anamnese:' || ${ANAMNESE}`), 'false:false')
+  await esperaValor(
+    'anamnese ainda não começada',
+    situacao(`'anamnese:' || ${ANAMNESE}`),
+    'false:false',
+  )
   await t.comoAluna(ALUNA)
-  await t.db.query(`insert into public.anamnese_respostas (anamnese_id, respostas) values (${ANAMNESE}, '{}')`)
+  await t.db.query(
+    `insert into public.anamnese_respostas (anamnese_id, respostas) values (${ANAMNESE}, '{}')`,
+  )
   await t.comoAluna(ADMIN)
   await esperaValor('anamnese em andamento', situacao(`'anamnese:' || ${ANAMNESE}`), 'false:true')
   await esperaValor(
@@ -55,8 +65,16 @@ async function equipe(t) {
 async function aluna(t) {
   const { esperaValor, esperaErro } = t
   await t.comoAluna(ALUNA)
-  await esperaValor('aluna vê o pedido da equipe', `select string_agg(item, ',') from public.meus_lembretes()`, 'treino')
-  await esperaErro('aluna não lembra ninguém', `select * from public.lembrar_aluna('${OUTRA}', 'treino')`, '42501')
+  await esperaValor(
+    'aluna vê o pedido da equipe',
+    `select string_agg(item, ',') from public.meus_lembretes()`,
+    'treino',
+  )
+  await esperaErro(
+    'aluna não lembra ninguém',
+    `select * from public.lembrar_aluna('${OUTRA}', 'treino')`,
+    '42501',
+  )
   await esperaErro(
     'aluna não cria lembrete direto',
     `insert into public.lembretes_aluna (perfil_id, item) values ('${ALUNA}', 'x')`,

@@ -9,6 +9,7 @@ import { ChamadaIndicar } from '@/features/perfil'
 import { useTrilha } from '@/features/trilha'
 import { ResumoDoDia, useHoje } from '@/features/checkin'
 import { AlertaDesafio, CartaoDesafioAtivo } from '@/features/desafios'
+import { CartaoMeuPlano } from '@/features/objetivo'
 import { CartaoPontos } from '../components/CartaoPontos'
 import { ContinueAula } from '../components/Cartoes'
 import { ConsultaIndividual } from '../components/ConsultaIndividual'
@@ -65,6 +66,7 @@ export function InicioPage() {
       ) : (
         <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-7">
           <div className="flex flex-col gap-5">
+            <CartaoMeuPlano />
             <CartaoPontos />
             <PedidoDaEquipe />
             <AvisosNovos />

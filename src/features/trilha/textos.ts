@@ -58,7 +58,9 @@ export const textos = {
   },
   sequencia: {
     titulo: 'Comece por aqui',
-    linha: 'Um tema de cada vez. O próximo abre sozinho no dia certo.',
+    linha: 'Sua trilha vem primeiro. As outras aulas ficam abertas na biblioteca.',
+    suaTrilha: 'Sua trilha',
+    biblioteca: 'Biblioteca',
     aulasEDias: (feitas: number, total: number, dias: number) =>
       `${feitas} de ${total} ${total === 1 ? 'aula' : 'aulas'} · ${dias} ${dias === 1 ? 'dia' : 'dias'}`,
     abreNoDia: (n: number) => `Abre no dia ${n}`,
