@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-01 · main · Meu plano completo (/app/meu-plano)
+
+- Escolheu o objetivo, abre a página do plano: em quantos meses ela chega na meta (tabela do quiz) e a previsão do mês; as etapas do tema divididas pelos meses (a atual em destaque, as futuras "abre depois"); Alimentação (cardápios do tema), Treino (rotina do nível dela, treinos por semana) e Aulas.
+- Cartão Meu plano ganhou "Ver meu plano completo". Regras em src/domain/fasesDoPlano.ts (previsaoDoPlano, fasesDoPlano, mesAtual).
+- Migração 20261201150000_plano_detalhado: meu_plano devolve objetivo_em, etapas, cardápios publicados e a rotina do tema.
+
 ## 2026-11-30 · main · App por objetivo (fase 2, parte 1)
 
 - Início abre com o cartão Meu plano (src/features/objetivo): objetivo, de X kg para Y kg, kg feitos e que faltam (peso da última medida ou avaliação), mês do plano, Ver minha trilha e Trocar objetivo; nos últimos 15 dias oferece continuar. Sem objetivo (alunas atuais), a janela de escolha abre sozinha uma vez por visita.

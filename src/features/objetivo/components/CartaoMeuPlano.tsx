@@ -36,6 +36,22 @@ function SemObjetivo() {
   )
 }
 
+/** Plano completo e a trilha do tema do objetivo. */
+function LinksPlano({ temaId }: { temaId: string | null }) {
+  return (
+    <>
+      <LinkBrilho tom="dourado" to="/app/meu-plano">
+        {t.completo}
+      </LinkBrilho>
+      {temaId && (
+        <LinkBrilho tom="cinza" to={`/app/trilha/tema/${temaId}`}>
+          {t.trilha}
+        </LinkBrilho>
+      )}
+    </>
+  )
+}
+
 /** Meu plano: objetivo, kg feitos e que faltam, mês do plano, trilha e oferta de continuar no fim. */
 export function CartaoMeuPlano() {
   const plano = useMeuPlano()
@@ -67,7 +83,7 @@ export function CartaoMeuPlano() {
         <BarraProgresso pct={pct} legenda={frase} />
       )}
       <div className="flex flex-wrap gap-2">
-        {tema && <LinkBrilho to={`/app/trilha/tema/${tema.id}`}>{t.trilha}</LinkBrilho>}
+        <LinksPlano temaId={tema?.id ?? null} />
         {pct === null && (
           <LinkBrilho tom="cinza" to="/app/perfil/avaliacao">
             {t.avaliar}

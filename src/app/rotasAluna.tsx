@@ -19,6 +19,10 @@ export const rotasAluna: RouteObject[] = [
     path: 'dia',
     lazy: async () => ({ Component: (await import('@/features/checkin')).DiaPage }),
   },
+  {
+    path: 'meu-plano',
+    lazy: async () => ({ Component: (await import('@/features/objetivo')).MeuPlanoPage }),
+  },
   { path: 'trilha', lazy: async () => ({ Component: (await trilha()).TrilhaPage }) },
   { path: 'trilha/aula/:aulaId', lazy: async () => ({ Component: (await trilha()).AulaPage }) },
   { path: 'trilha/tema/:temaId', lazy: async () => ({ Component: (await trilha()).TemaPage }) },

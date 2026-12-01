@@ -119,6 +119,39 @@ async function trilhas(t) {
   )
 }
 
+async function detalhe(t) {
+  const { esperaValor, db } = t
+  await t.comoDono()
+  await db.exec(`
+    with tm as (select id from public.temas where titulo = 'Caneta')
+    insert into public.etapas (tema_id, titulo, ordem, publicado) select id, 'Arrancada', 1, true from tm;
+    insert into public.cardapios (tema_id, titulo, publicado)
+      select id, 'Cardápio 1', true from public.temas where titulo = 'Caneta';
+    insert into public.cardapios (tema_id, titulo, publicado)
+      select id, 'Rascunho', false from public.temas where titulo = 'Caneta';
+    insert into public.rotinas (tema_id, nome, nivel, local, publicado)
+      select id, 'Rotina 3x', 'iniciante', 'academia', true from public.temas where titulo = 'Caneta'`)
+  await t.comoAluna(ALUNA)
+  const plano = (c) => `select public.meu_plano() ${c}`
+  await esperaValor(
+    'plano traz as etapas do tema',
+    plano("-> 'etapas' -> 0 ->> 'titulo'"),
+    'Arrancada',
+  )
+  await esperaValor(
+    'plano traz 1 cardápio',
+    plano("-> 'cardapios' -> 0 ->> 'titulo'"),
+    'Cardápio 1',
+  )
+  await esperaValor(
+    'plano conta só os publicados',
+    "select jsonb_array_length(public.meu_plano() -> 'cardapios')",
+    1,
+  )
+  await esperaValor('plano traz a rotina', plano("-> 'rotina' ->> 'nome'"), 'Rotina 3x')
+  await esperaValor('plano traz a data do objetivo', plano("? 'objetivo_em'"), true)
+}
+
 export async function testarObjetivoAluna() {
   const t = await criarBanco()
   await montar(t.db)
@@ -126,6 +159,7 @@ export async function testarObjetivoAluna() {
   await aluna(t)
   await temas(t)
   await trilhas(t)
+  await detalhe(t)
   await t.comoDono()
   return t.fim('objetivo da aluna')
 }

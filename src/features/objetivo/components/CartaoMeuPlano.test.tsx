@@ -20,6 +20,7 @@ const plano = (extra: Partial<NonNullable<PlanoDaAluna>['plano']> = {}): PlanoDa
     fim: dias(170),
     ...extra,
   },
+  detalhe: { objetivoEm: dias(-10), etapas: [], cardapios: [], rotina: null },
 })
 
 function abrir(dados: PlanoDaAluna) {

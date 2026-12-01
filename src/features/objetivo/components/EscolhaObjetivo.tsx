@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AvisoErro, Campo, Janela, RodapeSalvar } from '@/components/ui'
 import { metaValida, OBJETIVOS_QUIZ, type ObjetivoQuiz } from '@/domain/quiz'
 import { useDefinirObjetivo } from '../hooks/useMeuPlano'
@@ -50,6 +51,7 @@ export function EscolhaObjetivo({ aoFechar, inicial }: Props) {
   const [meta, setMeta] = useState(inicial?.meta ? String(inicial.meta) : '')
   const [erro, setErro] = useState<string | null>(null)
   const salvar = useDefinirObjetivo()
+  const navegar = useNavigate()
   const enviar = () => {
     const [p, m] = [numero(peso), numero(meta)]
     const problema = erroDosPesos(objetivo, p, m)
@@ -57,7 +59,13 @@ export function EscolhaObjetivo({ aoFechar, inicial }: Props) {
     setErro(null)
     salvar.mutate(
       { objetivo, peso: p, meta: objetivo === 'manter' ? null : m },
-      { onSuccess: aoFechar, onError: () => setErro(t.falha) },
+      {
+        onSuccess: () => {
+          aoFechar()
+          navegar('/app/meu-plano')
+        },
+        onError: () => setErro(t.falha),
+      },
     )
   }
   return (

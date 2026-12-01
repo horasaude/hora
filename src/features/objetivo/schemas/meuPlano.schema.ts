@@ -8,6 +8,9 @@ const data = z
   .nullable()
   .transform((v) => (v ? new Date(v) : null))
 
+const etapa = z.object({ titulo: z.string(), descricao: z.string().default(''), aulas: z.number() })
+const rotina = z.object({ nome: z.string(), nivel: z.string(), dias: z.number() })
+
 /** Resposta de meu_plano(): null quando a aluna está sem acesso. */
 export const esquemaMeuPlano = z
   .object({
@@ -18,6 +21,10 @@ export const esquemaMeuPlano = z
     peso_atual: numero,
     inicio: data,
     fim: data,
+    objetivo_em: data.default(null),
+    etapas: z.array(etapa).default([]),
+    cardapios: z.array(z.object({ id: z.string(), titulo: z.string() })).default([]),
+    rotina: rotina.nullable().default(null),
   })
   .nullable()
   .transform((r) =>
@@ -32,8 +39,15 @@ export const esquemaMeuPlano = z
             inicio: r.inicio,
             fim: r.fim,
           } satisfies MeuPlano,
+          detalhe: {
+            objetivoEm: r.objetivo_em,
+            etapas: r.etapas,
+            cardapios: r.cardapios,
+            rotina: r.rotina,
+          },
         }
       : null,
   )
 
 export type PlanoDaAluna = z.infer<typeof esquemaMeuPlano>
+export type DetalhePlano = NonNullable<PlanoDaAluna>['detalhe']
