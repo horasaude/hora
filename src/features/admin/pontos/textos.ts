@@ -15,6 +15,9 @@ export const ACOES: Record<string, string> = {
   desafio_bonus: 'Bônus de desafio',
   ajuste: 'Ajuste',
   estorno: 'Estorno',
+  story: 'Story no app',
+  story_instagram: 'Story no Instagram',
+  balanco: 'Balanço do dia',
 }
 
 const POR_ITEM: Record<string, string> = {
@@ -36,6 +39,7 @@ export const t = {
     historico: 'Histórico',
     fotos: 'Fotos de treino',
     stories: 'Stories',
+    balanco: 'Balanço do dia',
     indicacoes: 'Indicações',
   },
   limite: (tipo: string, qtd: number | null, acao: string) =>

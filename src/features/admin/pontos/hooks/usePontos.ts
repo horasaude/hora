@@ -9,6 +9,7 @@ import {
   resumoPontos,
   type FiltroHistorico,
 } from '../api/pontos.api'
+import { listarHabitosPainel } from '../api/balanco.api'
 import { listarComentariosPainel, listarStoriesPainel } from '../api/stories.api'
 import { ACOES } from '../textos'
 
@@ -45,3 +46,5 @@ export const useStoriesPainel = () =>
   useQuery({ queryKey: ['stories-painel'], queryFn: listarStoriesPainel })
 export const useComentariosPainel = (id: string) =>
   useQuery({ queryKey: ['comentarios-painel', id], queryFn: () => listarComentariosPainel(id) })
+export const useHabitosPainel = () =>
+  useQuery({ queryKey: ['balanco-habitos-painel'], queryFn: listarHabitosPainel })

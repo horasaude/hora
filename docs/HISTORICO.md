@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Balanço do dia (como o START 30)
+
+- Seu dia ganhou o Balanço do dia, que abre às 18h (Brasília, conferido no banco): sono da última noite, fome ao longo do dia e hábitos do dia com 2 pontos cada (regra balanco, até 5 por dia).
+- Hábitos editáveis no painel em Pontos > Balanço do dia (criar, renomear, ligar e desligar); 5 de exemplo.
+- Migração 20261202160000_balanco_do_dia: balanco_habitos, balancos, balanco_aberto(), salvar_balanco().
+
 ## 2026-12-02 Proteções do treino (como o START 30)
 
 - Progresso do treino guardado no aparelho: sair e voltar continua de onde parou no mesmo dia.

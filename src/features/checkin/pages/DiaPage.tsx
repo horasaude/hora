@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Carregando, ErroCarregar } from '@/components/ui'
+import { BalancoDoDia } from '../components/BalancoDoDia'
 import { CheckinHoje } from '../components/CheckinHoje'
 import { ListaHabitos } from '../components/ListaHabitos'
 import { VenciODia } from '../components/VenciODia'
@@ -45,6 +46,7 @@ export function DiaPage() {
         <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-6">
             <ListaHabitos />
+            <BalancoDoDia />
             <VenciODia />
           </div>
           <section aria-label={t.semana}>

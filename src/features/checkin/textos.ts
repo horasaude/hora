@@ -120,6 +120,7 @@ export const textos = {
     duvida_util: { texto: 'Tenha sua dúvida marcada como útil' },
     live: { texto: 'Entre numa live ao vivo', para: '/app/lives' },
     indicacao: { texto: 'Indique uma amiga que assine o ORA', para: '/app/desafios#indicar' },
+    balanco: { texto: 'Marque os hábitos no balanço do dia, a partir das 18h', para: '/app/dia' },
   } as Record<string, { texto: string; para?: string }>,
   seuDia: {
     titulo: 'Seu dia',

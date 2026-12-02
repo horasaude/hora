@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      balanco_habitos: {
+        Row: { ativo: boolean; created_at: string; id: string; nome: string; ordem: number }
+        Insert: { ativo?: boolean; created_at?: string; id?: string; nome: string; ordem?: number }
+        Update: { ativo?: boolean; created_at?: string; id?: string; nome?: string; ordem?: number }
+        Relationships: []
+      }
+      balancos: {
+        Row: {
+          atualizado_em: string
+          dia: string
+          fome: number | null
+          habitos: string[]
+          perfil_id: string
+          sono_horas: number | null
+        }
+        Insert: {
+          atualizado_em?: string
+          dia?: string
+          fome?: number | null
+          habitos?: string[]
+          perfil_id: string
+          sono_horas?: number | null
+        }
+        Update: {
+          atualizado_em?: string
+          dia?: string
+          fome?: number | null
+          habitos?: string[]
+          perfil_id?: string
+          sono_horas?: number | null
+        }
+        Relationships: []
+      }
       acessos_liberados: {
         Row: {
           created_at: string
@@ -3508,6 +3541,10 @@ export type Database = {
       remover_profissional: { Args: { p_perfil: string }; Returns: undefined }
       resumo_treinos: { Args: never; Returns: Json }
       retomar_treino: { Args: { p_treino: string }; Returns: Json }
+      salvar_balanco: {
+        Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }
+        Returns: number
+      }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string

@@ -1,6 +1,6 @@
 # Pontos e indicações (painel)
 
-Página /app/admin/pontos, com abas por ?aba= (regras, historico, fotos, stories, indicacoes) e quatro cartões de resumo (rpc painel_pontos).
+Página /app/admin/pontos, com abas por ?aba= (regras, historico, fotos, stories, balanco, indicacoes) e quatro cartões de resumo (rpc painel_pontos).
 
 | Arquivo                                                                                                | Faz                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -10,6 +10,7 @@ Página /app/admin/pontos, com abas por ?aba= (regras, historico, fotos, stories
 | components/AbaHistorico.tsx, AjusteJanela.tsx                                                          | histórico com filtros aluna, ação e mês; Lançar ajuste com motivo obrigatório                                                                           |
 | components/AbaFotos.tsx, FotoJanela.tsx                                                                | grade de fotos de treino (link assinado); foto aberta grande, Invalidar foto estorna os pontos                                                          |
 | components/AbaStories.tsx, StoryJanela.tsx, ComentariosStory.tsx, api/stories.api.ts, textosStories.ts | stories no ar (24 h) em grade; abrir mostra comentários; Ocultar story estorna os pontos (ocultar_story); Ocultar comentário (ocultar_comentario_story) |
+| components/AbaBalanco.tsx, api/balanco.api.ts, textosBalanco.ts                                        | hábitos do balanço do dia: criar, renomear, ligar e desligar                                                                                            |
 | components/AbaIndicacoes.tsx                                                                           | indicações com Aguardando garantia, Confirmada, Cancelada                                                                                               |
 | api/pontos.api.ts, hooks/usePontos.ts                                                                  | consultas e mutações                                                                                                                                    |
 | textos.ts                                                                                              | copy, nomes das ações, linkIndicacao(codigo)                                                                                                            |
