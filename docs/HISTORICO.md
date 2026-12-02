@@ -2,6 +2,13 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 · main · Treino de musculação só pontua com metade das séries
+
+- Regra igual à do START 30: musculação só ganha os pontos do treino com pelo menos metade das séries de um treino do app feito hoje. O check-in entra mesmo sem pontos (sequência e Venci o dia seguem). Caminhada, corrida, funcional e outro continuam valendo com a foto.
+- Se ela fizer o check-in antes e concluir o treino do app depois, os pontos caem ao concluir (gatilho em treinos_feitos). Sem ponto em dobro.
+- Fim do treino mostra "Você fez X de Y séries" e "Sem pontos: menos da metade das séries."; no check-in, ao escolher Musculação, aparece o aviso da regra.
+- Migração 20261202130000_treino_metade_series (sem cifrão): series_do_treino(), metade_das_series(), pontuar_treino(), fazer_checkin() usa pontuar_treino no treino, gatilho treinos_feitos_pontos, minhas_series_hoje(). Front: contarSeries e valePontos em src/domain/treinos.ts.
+
 ## 2026-12-02 · main · Treino no story do Instagram
 
 - Treino feito (Início e fim do treino): botão "Postar no story do Instagram". Monta no celular uma arte 1080x1920 (fundo verde ORA, logo, foto do treino, "Treino feito", dias seguidos e data) e abre o compartilhar do aparelho; ao compartilhar, ganha os pontos da regra story_instagram (10, 1 por dia, editável). Cancelar não dá ponto; no computador a arte é baixada, sem ponto.

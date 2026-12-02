@@ -70,6 +70,8 @@ export const textos = {
     texto: 'Mandou bem. Seu treino ficou registrado.',
     foto: 'Registrar com foto',
     fechar: 'Fechar',
+    series: (f: number, t: number) => `Você fez ${f} de ${t} séries.`,
+    semPontos: 'Sem pontos: menos da metade das séries.',
   },
   ficha: {
     descanso: (s: number) => `descanso ${s} s`,

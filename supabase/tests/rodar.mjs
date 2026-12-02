@@ -40,6 +40,7 @@ import { testarEntrarWhatsapp } from './entrar_whatsapp.test.mjs'
 import { testarTreinoVerificado } from './treino_verificado.test.mjs'
 import { testarStories } from './stories.test.mjs'
 import { testarStoryInstagram } from './story_instagram.test.mjs'
+import { testarTreinoMetade } from './treino_metade.test.mjs'
 
 const suites = [
   testarPerfis,
@@ -71,6 +72,7 @@ const suites = [
   testarTreinoVerificado,
   testarStories,
   testarStoryInstagram,
+  testarTreinoMetade,
   testarReguaCobranca,
   testarCupons,
   testarAulaAssistida,

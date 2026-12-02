@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { AvisoErro, Voltar } from '@/components/ui'
 import { letraCombinado, parceiros } from '@/domain/combinados'
 import { seriesDoItem } from '@/domain/series'
-import { progressoDoTreino } from '@/domain/treinos'
+import { contarSeries, progressoDoTreino } from '@/domain/treinos'
 import type { TreinoCompleto } from '../api/treinos.api'
 import { Concluido } from '../components/Concluido'
 import { Navegacao, Topo } from '../components/ControlesTreino'
@@ -54,12 +54,13 @@ function Execucao({ treino, voltar }: { treino: TreinoCompleto; voltar: string }
   const x = useExecucao(treino)
   const registrar = useRegistrarFeito()
   const [som, setSom] = useState(true)
-  const series = progressoDoTreino(
-    x.marcadas,
-    treino.itens.map((i) => seriesDoItem(i).length),
-  )
+  const porItem = treino.itens.map((i) => seriesDoItem(i).length)
+  const series = progressoDoTreino(x.marcadas, porItem)
   const pct = Math.max(series, Math.round((x.atual / Math.max(1, x.passos.length)) * 100))
-  if (x.concluido) return <Concluido voltar={voltar} previa={Boolean(previa)} />
+  if (x.concluido)
+    return (
+      <Concluido voltar={voltar} previa={Boolean(previa)} {...contarSeries(x.marcadas, porItem)} />
+    )
   const concluir = () =>
     previa
       ? x.concluir()

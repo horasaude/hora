@@ -42,6 +42,8 @@ export const textos = {
   erro: 'Não deu certo agora. Tente de novo.',
   refeicaoFeita: 'Refeição registrada hoje',
   treinoFeito: 'Treino registrado hoje',
+  musculacao:
+    'Musculação pontua quando você faz pelo menos metade das séries de um treino do app hoje.',
   instagram: {
     botao: 'Postar no story do Instagram',
     gerando: 'Preparando a arte...',

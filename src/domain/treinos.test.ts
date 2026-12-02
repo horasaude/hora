@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   combinaCom,
+  contarSeries,
+  valePontos,
   diaDaSemanaBrasilia,
   ordenarTipos,
   porDiaDaSemana,
@@ -78,5 +80,16 @@ describe('progresso do treino', () => {
     expect(progressoDoTreino({ '0': 3, '1': 1 }, [3, 3])).toBe(67)
     expect(progressoDoTreino({ '0': 9 }, [3, 3])).toBe(50)
     expect(progressoDoTreino({}, [])).toBe(0)
+  })
+})
+
+describe('contarSeries e valePontos', () => {
+  it('conta cada exercício até o total dele', () => {
+    expect(contarSeries({ '0': 9, '1': 1 }, [3, 3])).toEqual({ feitas: 4, total: 6 })
+  })
+  it('metade das séries já vale; menos não', () => {
+    expect(valePontos(3, 6)).toBe(true)
+    expect(valePontos(2, 6)).toBe(false)
+    expect(valePontos(0, 0)).toBe(true)
   })
 })

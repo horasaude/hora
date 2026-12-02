@@ -138,3 +138,13 @@ export function progressoDoTreino(marcadas: SeriesMarcadas, series: number[]): n
   const feitas = series.reduce((s, n, i) => s + Math.min(n, marcadas[String(i)] ?? 0), 0)
   return Math.round((feitas / total) * 100)
 }
+
+/** Séries feitas (cada exercício conta até o total dele) e o total do treino. */
+export function contarSeries(marcadas: SeriesMarcadas, series: number[]) {
+  const total = series.reduce((s, n) => s + n, 0)
+  const feitas = series.reduce((s, n, i) => s + Math.min(n, marcadas[String(i)] ?? 0), 0)
+  return { feitas, total }
+}
+
+/** Regra do ponto do treino de musculação: pelo menos metade das séries (a mesma conta do banco). */
+export const valePontos = (feitas: number, total: number) => feitas * 2 >= total

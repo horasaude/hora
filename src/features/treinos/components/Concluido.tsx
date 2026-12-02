@@ -1,11 +1,14 @@
 import { IconeCheck, LinkBrilho } from '@/components/ui'
 import { RegistrarTreino } from '@/features/checkin'
+import { valePontos } from '@/domain/treinos'
 import { textos } from '../textos'
 
 const t = textos.concluido
 
-/** Fim do treino: parabéns, "Registrar com foto" (check-in de Treino, mesma regra) ou fechar. */
-export function Concluido({ voltar, previa }: { voltar: string; previa: boolean }) {
+/** Fim do treino: parabéns, séries feitas (menos da metade não pontua, regra no banco), "Registrar com foto" (check-in de Treino, mesma regra) ou fechar. */
+type Props = { voltar: string; previa: boolean; feitas: number; total: number }
+
+export function Concluido({ voltar, previa, feitas, total }: Props) {
   return (
     <section className="flex flex-col items-center gap-5 py-10 text-center">
       <span
@@ -16,6 +19,12 @@ export function Concluido({ voltar, previa }: { voltar: string; previa: boolean 
       </span>
       <h1 className="text-[28px] font-bold text-verde-escuro">{t.titulo}</h1>
       <p className="max-w-sm text-base text-tinta">{t.texto}</p>
+      {total > 0 && <p className="text-sm text-suave">{t.series(feitas, total)}</p>}
+      {!valePontos(feitas, total) && (
+        <p role="alert" className="text-sm font-bold text-terracota-escuro">
+          {t.semPontos}
+        </p>
+      )}
       {!previa && <RegistrarTreino rotulo={t.foto} />}
       <LinkBrilho to={voltar} tom="cinza">
         {t.fechar}

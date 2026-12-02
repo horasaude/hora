@@ -119,7 +119,8 @@ Venda inicial por links do Mercado Pago; o checkout integrado da Sprint 2 substi
 - [x] Selo de verificado no treino pela localização
 - [x] Stories no app (3 por dia, 24 h, curtir e comentar)
 - [x] Treino no story do Instagram com arte e ponto extra
-- [ ] Desafio estilo START 30: treino só vale com metade das séries, aba de stories no painel
+- [x] Musculação só pontua com metade das séries (igual ao START 30)
+- [ ] Aba de conferência no painel: ocultar story e comentário, invalidar check-in
 - [ ] (antigo) app abre na trilha do objetivo (Meu plano, Seu dia, avaliação), aulas viram biblioteca, grupo do WhatsApp, loja continua; alunas atuais escolhem o objetivo; fim do plano oferece continuar
 - [x] Fase 3: painel das 4 trilhas (caneta e manter usam Emagrecimento até ter tema próprio), 01/12
 - [x] Meu plano completo: tempo até a meta, fases e alimentação, treino e aulas, 01/12

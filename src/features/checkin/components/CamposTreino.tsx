@@ -36,6 +36,9 @@ export function CamposTreino({ tipoTreino, setTipoTreino, duracao, setDuracao }:
             </label>
           ))}
         </div>
+        {tipoTreino === 'musculacao' && (
+          <p className="text-[13px] text-suave">{textos.musculacao}</p>
+        )}
       </fieldset>
       <div className="flex flex-col gap-1 text-sm">
         <label htmlFor={`${id}-duracao`} className="font-bold text-tinta">

@@ -33,7 +33,7 @@ async function checkins(t) {
   await t.comoAluna(ALUNA)
   await esperaValor(
     'treino com foto e tipo dá 10 pontos',
-    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'musculacao', 45)`,
+    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'corrida', 45)`,
     10,
   )
   await esperaValor(
