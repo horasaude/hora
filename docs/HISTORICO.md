@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 · main · PDF da avaliação corporal gera arquivo de verdade
+
+- Baixar PDF usava a impressão do navegador, que não abre no iPhone com o app instalado na tela inicial (e o botão ficava travado sem o afterprint). Agora as 3 folhas são montadas fora da tela, viram JPEG e entram num PDF A4 (jspdf + html-to-image, carregadas só no clique). Janela "PDF pronto" com Salvar: no celular abre o compartilhar (Salvar em Arquivos, WhatsApp), no computador baixa.
+- Bibliotecas novas: jspdf e html-to-image (justificativa: imprimir não funciona no app instalado do iPhone). Arquivo de ~60 KB por folha simples.
+- Arquivos: src/lib/pdfDeFolhas.ts, avaliacao-corporal/components/pdf/LaudoPdf.tsx, textosPdf.ts, .laudo-captura em index.css.
+
 ## 2026-12-02 · main · Treino de musculação só pontua com metade das séries
 
 - Regra igual à do START 30: musculação só ganha os pontos do treino com pelo menos metade das séries de um treino do app feito hoje. O check-in entra mesmo sem pontos (sequência e Venci o dia seguem). Caminhada, corrida, funcional e outro continuam valendo com a foto.

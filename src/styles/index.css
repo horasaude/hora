@@ -433,3 +433,14 @@ body {
     width: 100%;
   }
 }
+
+/* Laudo montado fora da tela para virar PDF (LaudoPdf): largura de uma folha A4. */
+.laudo-captura {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 794px;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

@@ -2,6 +2,12 @@
 
 export const pdf = {
   baixar: 'Baixar PDF',
+  gerando: 'Gerando o PDF...',
+  pronto: 'PDF pronto',
+  salvar: 'Salvar PDF',
+  fechar: 'Fechar',
+  erroGerar: 'Não deu para gerar o PDF. Tente de novo.',
+  arquivo: (dia: string) => `avaliacao-ora-${dia}.pdf`,
   titulo: 'Avaliação corporal',
   perfil: (idade: number, altura: string) => `Feminino · ${idade} anos · ${altura} m`,
   data: (dia: string) => `Avaliação em: ${dia}`,
