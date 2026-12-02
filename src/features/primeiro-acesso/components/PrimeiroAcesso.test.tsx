@@ -11,7 +11,7 @@ vi.mock('../hooks/useSalvarPrimeiroAcesso', () => ({
 describe('PrimeiroAcesso', () => {
   afterEach(cleanup)
 
-  it('boas-vindas, apelido e aceite, uma coisa por tela; só salva com aceite', () => {
+  it('boas-vindas, apelido, aceite e termo, uma coisa por tela; só salva com os aceites', () => {
     render(
       <MemoryRouter>
         <PrimeiroAcesso />
@@ -27,6 +27,23 @@ describe('PrimeiroAcesso', () => {
     expect(screen.getByRole('button', { name: 'Continuar' })).toBeDisabled()
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(screen.getByRole('heading', { name: 'Termo de responsabilidade' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Continuar' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
     expect(mutate).toHaveBeenCalledWith('mari')
+  })
+
+  it('quem já tinha entrado vê só o termo', () => {
+    mutate.mockClear()
+    render(
+      <MemoryRouter>
+        <PrimeiroAcesso soTermo />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: 'Termo de responsabilidade' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(mutate).toHaveBeenCalledWith(null)
   })
 })

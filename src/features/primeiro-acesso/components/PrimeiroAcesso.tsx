@@ -6,6 +6,7 @@ import { apelidoEmUso } from '@/domain/apelido'
 import { esquemaApelido } from '../schemas/apelido'
 import { textos } from '../textos'
 import { Moldura } from './Moldura'
+import { Termo } from './Termo'
 
 const titulo = 'text-[2rem] leading-tight font-bold tracking-tight text-verde-escuro'
 
@@ -35,27 +36,39 @@ function Aceite({ aceito, aoMudar }: { aceito: boolean; aoMudar: (v: boolean) =>
   )
 }
 
-/** Primeiro acesso: boas-vindas, apelido do ranking e aceite do uso dos dados de saúde. */
-export function PrimeiroAcesso({ apelidoAtual }: { apelidoAtual?: string | null }) {
-  const [passo, setPasso] = useState(1)
+function BoasVindas() {
+  return (
+    <>
+      <img
+        src="/logo-ora.png"
+        alt="ORA"
+        width={482}
+        height={189}
+        className="h-14 w-auto self-start"
+      />
+      <h1 className={titulo}>{textos.boasVindas.titulo}</h1>
+      <p className="text-base leading-relaxed text-tinta">{textos.boasVindas.texto}</p>
+    </>
+  )
+}
+
+type Props = { apelidoAtual?: string | null; soTermo?: boolean }
+
+/** Primeiro acesso: boas-vindas, apelido do ranking, aceite dos dados de saúde e termo de responsabilidade.
+ * Quem já tinha feito o primeiro acesso vê só o termo (soTermo). */
+export function PrimeiroAcesso({ apelidoAtual, soTermo = false }: Props) {
+  const [passo, setPasso] = useState(soTermo ? 4 : 1)
+  const [termo, setTermo] = useState(false)
   const [apelido, setApelido] = useState(apelidoAtual ?? '')
   const [tocou, setTocou] = useState(false)
   const [aceito, setAceito] = useState(false)
   const salvar = useSalvarPrimeiroAcesso()
   const validado = esquemaApelido.safeParse(apelido)
-  const comum = { total: 3, passo }
+  const comum = soTermo ? { total: 1, passo: 1 } : { total: 4, passo }
   if (passo === 1)
     return (
       <Moldura {...comum} podeSeguir aoContinuar={() => setPasso(2)}>
-        <img
-          src="/logo-ora.png"
-          alt="ORA"
-          width={482}
-          height={189}
-          className="h-14 w-auto self-start"
-        />
-        <h1 className={titulo}>{textos.boasVindas.titulo}</h1>
-        <p className="text-base leading-relaxed text-tinta">{textos.boasVindas.texto}</p>
+        <BoasVindas />
       </Moldura>
     )
   if (passo === 2)
@@ -76,10 +89,16 @@ export function PrimeiroAcesso({ apelidoAtual }: { apelidoAtual?: string | null 
         <p className="text-sm text-suave">{textos.apelido.nota}</p>
       </Moldura>
     )
+  if (passo === 3)
+    return (
+      <Moldura {...comum} podeSeguir={aceito} aoContinuar={() => setPasso(4)}>
+        <Aceite aceito={aceito} aoMudar={setAceito} />
+      </Moldura>
+    )
   return (
     <Moldura
       {...comum}
-      podeSeguir={aceito && validado.success}
+      podeSeguir={termo && (soTermo || (aceito && validado.success))}
       ocupado={salvar.isPending}
       erro={
         salvar.isError
@@ -88,9 +107,9 @@ export function PrimeiroAcesso({ apelidoAtual }: { apelidoAtual?: string | null 
             : textos.erro
           : undefined
       }
-      aoContinuar={() => validado.success && salvar.mutate(validado.data)}
+      aoContinuar={() => salvar.mutate(soTermo ? null : validado.success ? validado.data : null)}
     >
-      <Aceite aceito={aceito} aoMudar={setAceito} />
+      <Termo aceito={termo} aoMudar={setTermo} />
     </Moldura>
   )
 }

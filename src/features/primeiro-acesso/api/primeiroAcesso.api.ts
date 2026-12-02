@@ -10,3 +10,9 @@ export async function salvarPrimeiroAcesso(apelido: string): Promise<void> {
     .eq('id', sessao.user.id)
   if (error) throw error
 }
+
+/** Aceite do termo de responsabilidade (a data é a do servidor e não muda depois). */
+export async function aceitarTermo(): Promise<void> {
+  const { error } = await supabase.rpc('aceitar_termo')
+  if (error) throw error
+}

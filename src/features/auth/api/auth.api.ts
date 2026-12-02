@@ -53,6 +53,7 @@ export type MeuPerfil = {
   codigo_indicacao: string
   avatar_path: string | null
   bio?: string | null
+  termo_responsabilidade_em?: string | null
   /** Conta de quem constrói o sistema: passa entre o painel e a área da aluna. */
   desenvolvedora: boolean
 }
@@ -64,7 +65,7 @@ export async function buscarMeuPerfil(): Promise<MeuPerfil | null> {
   const { data, error } = await supabase
     .from('perfis')
     .select(
-      'nome, apelido, papel, consentimento_saude_em, acesso_inicio_em, ocultar_ranking, codigo_indicacao, avatar_path, bio, desenvolvedora',
+      'nome, apelido, papel, consentimento_saude_em, acesso_inicio_em, ocultar_ranking, codigo_indicacao, avatar_path, bio, termo_responsabilidade_em, desenvolvedora',
     )
     .eq('id', sessao.user.id)
     .single()

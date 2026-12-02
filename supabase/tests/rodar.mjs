@@ -46,6 +46,7 @@ import { testarBalanco } from './balanco.test.mjs'
 import { testarPerfilBio } from './perfil_bio.test.mjs'
 import { testarSorteios } from './sorteios.test.mjs'
 import { testarDiasAtrasados } from './dias_atrasados.test.mjs'
+import { testarTermo } from './termo.test.mjs'
 
 const suites = [
   testarPerfis,
@@ -83,6 +84,7 @@ const suites = [
   testarPerfilBio,
   testarSorteios,
   testarDiasAtrasados,
+  testarTermo,
   testarReguaCobranca,
   testarCupons,
   testarAulaAssistida,

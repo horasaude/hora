@@ -16,7 +16,11 @@ export function LayoutAluna() {
   const p = perfil.data
   if (p?.papel === 'admin' && !p.desenvolvedora && !pathname.startsWith('/app/previa'))
     return <Navigate to="/app/admin" replace />
-  const falta = p && p.papel !== 'admin' && (!p.apelido || !p.consentimento_saude_em)
+  const falta =
+    p &&
+    p.papel !== 'admin' &&
+    (!p.apelido || !p.consentimento_saude_em || !p.termo_responsabilidade_em)
+  const soTermo = Boolean(p?.apelido && p.consentimento_saude_em)
   return (
     <div className="flex h-dvh flex-col bg-white text-tinta lg:block lg:h-auto lg:min-h-dvh">
       {perfil.isPending ? (
@@ -36,7 +40,7 @@ export function LayoutAluna() {
         </div>
       ) : falta ? (
         <div className="min-h-dvh lg:py-px">
-          <PrimeiroAcesso apelidoAtual={p.apelido} />
+          <PrimeiroAcesso apelidoAtual={p.apelido} soTermo={soTermo} />
         </div>
       ) : (
         <>

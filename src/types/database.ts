@@ -2419,6 +2419,7 @@ export type Database = {
       }
       perfis: {
         Row: {
+          termo_responsabilidade_em: string | null
           bio: string | null
           desenvolvedora: boolean
           acesso_fim_em: string | null
@@ -2447,6 +2448,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          termo_responsabilidade_em?: string | null
           bio?: string | null
           desenvolvedora?: boolean
           acesso_fim_em?: string | null
@@ -2475,6 +2477,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          termo_responsabilidade_em?: string | null
           bio?: string | null
           desenvolvedora?: boolean
           acesso_fim_em?: string | null
@@ -3620,6 +3623,7 @@ export type Database = {
       }
       sortear_vencidos: { Args: never; Returns: number }
       registrar_dia_atrasado: { Args: { p_dia: string; p_tipo: string }; Returns: number }
+      aceitar_termo: { Args: never; Returns: string }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string

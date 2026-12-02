@@ -2,6 +2,11 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Termo de responsabilidade
+
+- Primeiro acesso ganhou o passo 4, Termo de responsabilidade (5 itens, aceite obrigatório). Quem já tinha entrado vê só o termo, uma vez, antes de abrir o app.
+- Migração 20261202210000_termo_responsabilidade: perfis.termo_responsabilidade_em gravado por aceitar_termo() com a hora do servidor (a aluna não edita).
+
 ## 2026-12-02 Marcar dias atrasados
 
 - Seu dia > Esqueceu de marcar?: Sono, Água e Dieta de ontem até 3 dias atrás (nunca antes da entrada no ORA). Os pontos caem no dia marcado e, com os 4 hábitos, o dia vira Venci o dia. Treino continua só no dia, com foto.
