@@ -38,6 +38,7 @@ import { testarQuizPlano } from './quiz_plano.test.mjs'
 import { testarObjetivoAluna } from './objetivo_aluna.test.mjs'
 import { testarEntrarWhatsapp } from './entrar_whatsapp.test.mjs'
 import { testarTreinoVerificado } from './treino_verificado.test.mjs'
+import { testarStories } from './stories.test.mjs'
 
 const suites = [
   testarPerfis,
@@ -67,6 +68,7 @@ const suites = [
   testarObjetivoAluna,
   testarEntrarWhatsapp,
   testarTreinoVerificado,
+  testarStories,
   testarReguaCobranca,
   testarCupons,
   testarAulaAssistida,

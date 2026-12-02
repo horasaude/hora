@@ -2,6 +2,14 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 · main · Stories da comunidade no app
+
+- Início: barra de bolinhas no topo. A aluna posta até 3 stories por dia (foto da câmera ou galeria e legenda de até 150 letras), que ficam 24 h no ar para quem tem acesso. Cada story vale 5 pontos (regra "Story no app", 3 por dia, editável no painel de pontos).
+- Visualizador em tela cheia: barrinhas de tempo (6 s), toque nas laterais, curtir, comentar (pausa o story) e apagar o próprio. Anel verde quando há story não visto.
+- Migração 20261202090000_stories: stories, story_vistos, story_curtidas, story_comentarios (RLS fechada; tudo por funções), bucket privado stories, ocultar_story() só admin e estorna os pontos. Apagar não libera vaga no dia.
+- Regra no front: src/domain/stories.ts (agrupar por autora, abrir no primeiro não visto). Feature src/features/stories.
+- Pendente: aba no painel para a equipe ocultar story e comentário; limpeza das fotos antigas do bucket stories.
+
 ## 2026-12-01 · main · Grupo do WhatsApp na Comunidade e % que falta da meta
 
 - Início: o cartão Meu plano mostra em número grande quanto falta (em %) para a meta.

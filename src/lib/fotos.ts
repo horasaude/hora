@@ -2,7 +2,7 @@
 import { comprimirImagem } from './imagem'
 import { supabase } from './supabase'
 
-export type EspacoFoto = 'checkins' | 'evolucao' | 'avatares'
+export type EspacoFoto = 'checkins' | 'evolucao' | 'avatares' | 'stories'
 
 /** Id da usuária logada (a pasta das fotos dela). */
 export async function minhaPasta(): Promise<string> {

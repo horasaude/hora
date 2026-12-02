@@ -3136,6 +3136,33 @@ export type Database = {
         }[]
       }
       verificar_treino: { Args: { p_precisao: number }; Returns: boolean }
+      publicar_story: { Args: { p_foto: string; p_legenda: string }; Returns: Json }
+      stories_no_ar: {
+        Args: never
+        Returns: {
+          id: string
+          perfil_id: string
+          autor: string
+          foto_path: string
+          legenda: string | null
+          created_at: string
+          minha: boolean
+          visto: boolean
+          curtidas: number
+          curti: boolean
+          comentarios: number
+        }[]
+      }
+      marcar_story_visto: { Args: { p_story: string }; Returns: undefined }
+      curtir_story: { Args: { p_story: string }; Returns: boolean }
+      comentar_story: { Args: { p_story: string; p_texto: string }; Returns: string }
+      comentarios_story: {
+        Args: { p_story: string }
+        Returns: { id: string; autor: string; texto: string; created_at: string; meu: boolean }[]
+      }
+      apagar_story: { Args: { p_story: string }; Returns: boolean }
+      ocultar_story: { Args: { p_story: string; p_motivo: string }; Returns: boolean }
+      ocultar_comentario_story: { Args: { p_comentario: string }; Returns: boolean }
       forum_aceitar_regras: { Args: never; Returns: undefined }
       forum_curtir: {
         Args: { p_curtir: boolean; p_resposta: string }

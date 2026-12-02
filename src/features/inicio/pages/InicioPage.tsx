@@ -10,6 +10,7 @@ import { useTrilha } from '@/features/trilha'
 import { ResumoDoDia, useHoje } from '@/features/checkin'
 import { AlertaDesafio, CartaoDesafioAtivo } from '@/features/desafios'
 import { CartaoMeuPlano } from '@/features/objetivo'
+import { BarraStories } from '@/features/stories'
 import { CartaoPontos } from '../components/CartaoPontos'
 import { ContinueAula } from '../components/Cartoes'
 import { ConsultaIndividual } from '../components/ConsultaIndividual'
@@ -57,6 +58,7 @@ export function InicioPage() {
   return (
     <section className="flex flex-col gap-5 lg:gap-7">
       <Topo nome={nome} dia={dia} />
+      {!semAcesso && trilha.isSuccess && <BarraStories />}
       {!semAcesso && <MensalidadeEmAberto />}
       {!semAcesso && <AlertaDesafio hoje={hoje} temaId={tema?.id ?? null} />}
       {semAcesso ? (
