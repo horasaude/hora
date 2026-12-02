@@ -9,14 +9,20 @@ export type StoryPainel = {
   criadoEm: string
   curtidas: number
   comentarios: number
+  denuncias: number
 }
 
 export type ComentarioPainel = { id: string; autor: string; texto: string; criadoEm: string }
 
 /** Stories no ar (24 h) com link assinado da foto. A equipe vê todos. */
 export async function listarStoriesPainel(): Promise<StoryPainel[]> {
-  const { data, error } = await supabase.rpc('stories_no_ar')
+  const [{ data, error }, den] = await Promise.all([
+    supabase.rpc('stories_no_ar'),
+    supabase.rpc('denuncias_stories'),
+  ])
   if (error) throw error
+  if (den.error) throw den.error
+  const porStory = new Map((den.data ?? []).map((d) => [d.story_id, d.denuncias]))
   const linhas = [...(data ?? [])].reverse()
   const links = await linksDasFotos(
     'stories',
@@ -30,6 +36,7 @@ export async function listarStoriesPainel(): Promise<StoryPainel[]> {
     criadoEm: l.created_at,
     curtidas: l.curtidas,
     comentarios: l.comentarios,
+    denuncias: porStory.get(l.id) ?? 0,
   }))
 }
 

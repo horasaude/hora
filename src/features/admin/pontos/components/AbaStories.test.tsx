@@ -39,6 +39,7 @@ describe('AbaStories', () => {
         criadoEm: '2026-12-02T12:00:00Z',
         curtidas: 1,
         comentarios: 1,
+        denuncias: 2,
       },
     ])
     api.listarComentariosPainel.mockResolvedValue([
@@ -47,6 +48,7 @@ describe('AbaStories', () => {
     api.ocultarStory.mockResolvedValue(undefined)
     api.ocultarComentario.mockResolvedValue(undefined)
     montar()
+    expect(await screen.findByText('2 denúncias')).toBeTruthy()
     fireEvent.click(await screen.findByText('Bia'))
     fireEvent.click(await screen.findByRole('button', { name: 'Ocultar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar' }))

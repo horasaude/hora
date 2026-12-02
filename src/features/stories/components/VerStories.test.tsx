@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
   apagarStory: vi.fn(),
   buscarComentarios: vi.fn(),
   comentarStory: vi.fn(),
+  denunciarStory: vi.fn(),
 }))
 vi.mock('../api/stories.api', () => api)
 
@@ -71,5 +72,15 @@ describe('VerStories', () => {
     abrir()
     fireEvent.click(screen.getByLabelText('Curtir'))
     expect(screen.getByLabelText('Tirar curtida').textContent).toContain('3')
+  })
+
+  it('denunciar pede confirmação e fecha', async () => {
+    api.denunciarStory.mockResolvedValue(undefined)
+    const aoFechar = abrir()
+    fireEvent.click(screen.getByRole('button', { name: 'Denunciar' }))
+    expect(screen.getByText(/Denunciar este story para a equipe/)).toBeTruthy()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Denunciar' }).at(-1) as HTMLElement)
+    await waitFor(() => expect(api.denunciarStory.mock.calls[0]?.[0]).toBe('2'))
+    await waitFor(() => expect(aoFechar).toHaveBeenCalled())
   })
 })

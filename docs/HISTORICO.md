@@ -2,6 +2,11 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Denunciar story
+
+- No story de outra aluna, botão Denunciar com confirmação; o story some para quem denunciou. Painel > Pontos > Stories mostra a etiqueta com o número de denúncias.
+- Migração 20261202170000_denunciar_story: story_denuncias, denunciar_story(), denuncias_stories() (só equipe), stories_no_ar() esconde o que ela denunciou.
+
 ## 2026-12-02 Balanço do dia (como o START 30)
 
 - Seu dia ganhou o Balanço do dia, que abre às 18h (Brasília, conferido no banco): sono da última noite, fome ao longo do dia e hábitos do dia com 2 pontos cada (regra balanco, até 5 por dia).

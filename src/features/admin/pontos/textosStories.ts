@@ -15,4 +15,5 @@ export const ts = {
   ocultarComentario: 'Ocultar',
   confirmarComentario: 'Confirmar',
   erro: 'Não deu para concluir. Tente de novo.',
+  denuncias: (n: number) => (n === 1 ? '1 denúncia' : `${n} denúncias`),
 }

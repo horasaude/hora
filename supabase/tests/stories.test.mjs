@@ -58,13 +58,19 @@ async function publicar(t) {
     `select public.publicar_story('${SEM}/1.webp', null)`,
     '42501',
   )
-  await esperaValor('sem acesso não vê stories', 'select count(*)::int from public.stories_no_ar()', 0)
+  await esperaValor(
+    'sem acesso não vê stories',
+    'select count(*)::int from public.stories_no_ar()',
+    0,
+  )
 }
 
 async function interagir(t) {
   const { esperaValor, esperaErro, db } = t
   await t.comoAluna(AMIGA)
-  const { rows } = await db.query('select id, autor from public.stories_no_ar() order by created_at limit 1')
+  const { rows } = await db.query(
+    'select id, autor from public.stories_no_ar() order by created_at limit 1',
+  )
   const s = rows[0].id
   await esperaValor('autor aparece pelo primeiro nome', `select '${rows[0].autor}'`, 'Maria')
   await esperaValor('a amiga vê os três', 'select count(*)::int from public.stories_no_ar()', 3)
@@ -73,7 +79,11 @@ async function interagir(t) {
   await esperaValor('curtir de novo desliga', `select public.curtir_story('${s}')`, false)
   await db.query(`select public.curtir_story('${s}')`)
   await db.query(`select public.comentar_story('${s}', '  Arrasou!  ')`)
-  await esperaErro('comentário vazio não entra', `select public.comentar_story('${s}', '   ')`, '23514')
+  await esperaErro(
+    'comentário vazio não entra',
+    `select public.comentar_story('${s}', '   ')`,
+    '23514',
+  )
   await esperaValor(
     'o story mostra visto, curtida e comentário',
     `select visto::text || curtidas || curti::text || comentarios from public.stories_no_ar() where id = '${s}'`,
@@ -85,6 +95,29 @@ async function interagir(t) {
     'Bia:Arrasou!',
   )
   await esperaValor('a amiga não apaga story alheio', `select public.apagar_story('${s}')`, false)
+  const { rows: ult } = await db.query(
+    'select id from public.stories_no_ar() order by created_at desc limit 1',
+  )
+  await esperaValor(
+    'a amiga denuncia um story',
+    `select public.denunciar_story('${ult[0].id}')`,
+    true,
+  )
+  await esperaValor(
+    'denunciar de novo não duplica',
+    `select public.denunciar_story('${ult[0].id}')`,
+    false,
+  )
+  await esperaValor(
+    'o denunciado some para quem denunciou',
+    'select count(*)::int from public.stories_no_ar()',
+    2,
+  )
+  await esperaValor(
+    'aluna não vê a contagem de denúncias',
+    'select count(*)::int from public.denuncias_stories()',
+    0,
+  )
   await esperaErro('aluna não oculta story', `select public.ocultar_story('${s}', null)`, '42501')
   return s
 }
@@ -92,13 +125,35 @@ async function interagir(t) {
 async function moderar(t, s) {
   const { esperaValor, esperaErro, db } = t
   await t.comoAdmin(ADMIN)
-  await esperaValor('a equipe oculta o story', `select public.ocultar_story('${s}', 'foto imprópria')`, true)
+  await esperaValor(
+    'a equipe vê a denúncia',
+    'select sum(denuncias)::int from public.denuncias_stories()',
+    1,
+  )
+  await esperaValor(
+    'a equipe oculta o story',
+    `select public.ocultar_story('${s}', 'foto imprópria')`,
+    true,
+  )
   await esperaValor('ocultar estorna os pontos', pontos(ALUNA), 10)
-  await esperaValor('ocultar de novo não estorna de novo', `select public.ocultar_story('${s}', null)`, false)
+  await esperaValor(
+    'ocultar de novo não estorna de novo',
+    `select public.ocultar_story('${s}', null)`,
+    false,
+  )
   await t.comoAluna(AMIGA)
-  await esperaValor('story oculto some da lista', 'select count(*)::int from public.stories_no_ar()', 2)
-  await esperaErro('não comenta em story oculto', `select public.comentar_story('${s}', 'oi')`, '42501')
+  await esperaValor(
+    'story oculto some da lista',
+    'select count(*)::int from public.stories_no_ar()',
+    1,
+  )
+  await esperaErro(
+    'não comenta em story oculto',
+    `select public.comentar_story('${s}', 'oi')`,
+    '42501',
+  )
   await t.comoAluna(ALUNA)
+  await esperaErro('não denuncia o próprio', `select public.denunciar_story('${s}')`, '42501')
   const { rows } = await db.query('select id from public.stories_no_ar() limit 1')
   await esperaValor('a dona apaga o dela', `select public.apagar_story('${rows[0].id}')`, true)
   await esperaErro(
@@ -109,7 +164,11 @@ async function moderar(t, s) {
   await t.comoDono()
   await db.exec(`update public.stories set created_at = now() - interval '25 hours'`)
   await t.comoAluna(AMIGA)
-  await esperaValor('depois de 24 h nada fica no ar', 'select count(*)::int from public.stories_no_ar()', 0)
+  await esperaValor(
+    'depois de 24 h nada fica no ar',
+    'select count(*)::int from public.stories_no_ar()',
+    0,
+  )
 }
 
 export async function testarStories() {

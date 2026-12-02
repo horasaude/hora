@@ -84,3 +84,9 @@ export async function apagarStory(id: string) {
   const { error } = await supabase.rpc('apagar_story', { p_story: id })
   if (error) throw error
 }
+
+/** Denuncia o story para a equipe; ele some para quem denunciou. */
+export async function denunciarStory(id: string) {
+  const { error } = await supabase.rpc('denunciar_story', { p_story: id })
+  if (error) throw error
+}

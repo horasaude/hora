@@ -32,6 +32,10 @@ export const textos = {
   confirmarApagar: 'Apagar este story? Ele sai do ar na hora.',
   sim: 'Apagar',
   nao: 'Manter',
+  denunciar: 'Denunciar',
+  confirmarDenuncia: 'Denunciar este story para a equipe? Ele some para você.',
+  simDenunciar: 'Denunciar',
+  naoDenunciar: 'Cancelar',
   fotoIndisponivel: 'Foto indisponível',
   ha: (min: number) => (min < 60 ? `há ${Math.max(1, min)} min` : `há ${Math.floor(min / 60)} h`),
 }

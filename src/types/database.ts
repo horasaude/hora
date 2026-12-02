@@ -3545,6 +3545,11 @@ export type Database = {
         Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }
         Returns: number
       }
+      denunciar_story: { Args: { p_story: string }; Returns: boolean }
+      denuncias_stories: {
+        Args: never
+        Returns: { denuncias: number; story_id: string }[]
+      }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string

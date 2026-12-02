@@ -9,40 +9,86 @@ type Props = { story: Story; setPausado: (p: boolean) => void; aoApagado: () => 
 const botao =
   'flex min-h-9 items-center gap-1.5 rounded-full bg-white/15 px-3.5 text-[13px] font-bold text-white backdrop-blur'
 
-type Confirmar = { apagando: boolean; aoManter: () => void; aoApagar: () => void }
+type Confirmar = {
+  texto: string
+  sim: string
+  nao: string
+  ocupado: boolean
+  aoManter: () => void
+  aoConfirmar: () => void
+}
 
-function ConfirmarApagar({ apagando, aoManter, aoApagar }: Confirmar) {
+function Confirmacao({ texto, sim, nao, ocupado, aoManter, aoConfirmar }: Confirmar) {
   return (
     <div
       role="alertdialog"
       className="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-3 text-[14px] text-tinta"
     >
-      <p className="w-full">{t.confirmarApagar}</p>
+      <p className="w-full">{texto}</p>
       <button
         type="button"
         onClick={aoManter}
         className="brilho brilho-cinza min-h-9 rounded-full px-4 text-[13px] font-bold"
       >
-        {t.nao}
+        {nao}
       </button>
       <button
         type="button"
-        disabled={apagando}
-        onClick={aoApagar}
+        disabled={ocupado}
+        onClick={aoConfirmar}
         className="brilho brilho-coral min-h-9 rounded-full px-4 text-[13px] font-bold"
       >
-        {t.sim}
+        {sim}
       </button>
     </div>
   )
 }
 
-/** Curtida e comentários contados na hora (a lista só recarrega ao fechar); a dona pode apagar o dela. */
+type Aba = 'comentarios' | 'apagar' | 'denunciar' | null
+type PropsPainel = {
+  aba: Aba
+  story: Story
+  acoes: ReturnType<typeof useAcoesStory>
+  fechar: () => void
+  aoApagado: () => void
+  aoComentar: () => void
+}
+
+/** O que abre embaixo: confirmar apagar, confirmar denúncia ou os comentários. */
+function Painel({ aba, story, acoes, fechar, aoApagado, aoComentar }: PropsPainel) {
+  if (aba === 'apagar')
+    return (
+      <Confirmacao
+        texto={t.confirmarApagar}
+        sim={t.sim}
+        nao={t.nao}
+        ocupado={acoes.apagar.isPending}
+        aoManter={fechar}
+        aoConfirmar={() => acoes.apagar.mutate(story.id, { onSuccess: aoApagado })}
+      />
+    )
+  if (aba === 'denunciar')
+    return (
+      <Confirmacao
+        texto={t.confirmarDenuncia}
+        sim={t.simDenunciar}
+        nao={t.naoDenunciar}
+        ocupado={acoes.denunciar.isPending}
+        aoManter={fechar}
+        aoConfirmar={() => acoes.denunciar.mutate(story.id, { onSuccess: aoApagado })}
+      />
+    )
+  if (aba === 'comentarios')
+    return <Comentarios id={story.id} aoFechar={fechar} aoComentar={aoComentar} />
+  return null
+}
+
+/** Curtida e comentários contados na hora (a lista só recarrega ao fechar); a dona pode apagar o dela; as outras podem denunciar. */
 export function AcoesStory({ story, setPausado, aoApagado }: Props) {
   const acoes = useAcoesStory()
   const [curti, setCurti] = useState<Record<string, boolean>>({})
   const [novos, setNovos] = useState<Record<string, number>>({})
-  const [aba, setAba] = useState<'comentarios' | 'apagar' | null>(null)
+  const [aba, setAba] = useState<Aba>(null)
   const ligado = curti[story.id] ?? story.curti
   const curtidas = story.curtidas + (ligado === story.curti ? 0 : ligado ? 1 : -1)
   const abrir = (qual: typeof aba) => {
@@ -74,26 +120,24 @@ export function AcoesStory({ story, setPausado, aoApagado }: Props) {
         <button type="button" onClick={() => abrir('comentarios')} className={botao}>
           {t.comentarios} {story.comentarios + (novos[story.id] ?? 0)}
         </button>
-        {story.minha && (
+        {story.minha ? (
           <button type="button" onClick={() => abrir('apagar')} className={`${botao} ml-auto`}>
             {t.apagar}
           </button>
+        ) : (
+          <button type="button" onClick={() => abrir('denunciar')} className={`${botao} ml-auto`}>
+            {t.denunciar}
+          </button>
         )}
       </div>
-      {aba === 'apagar' && (
-        <ConfirmarApagar
-          apagando={acoes.apagar.isPending}
-          aoManter={() => abrir(null)}
-          aoApagar={() => acoes.apagar.mutate(story.id, { onSuccess: aoApagado })}
-        />
-      )}
-      {aba === 'comentarios' && (
-        <Comentarios
-          id={story.id}
-          aoFechar={() => abrir(null)}
-          aoComentar={() => setNovos((n) => ({ ...n, [story.id]: (n[story.id] ?? 0) + 1 }))}
-        />
-      )}
+      <Painel
+        aba={aba}
+        story={story}
+        acoes={acoes}
+        fechar={() => abrir(null)}
+        aoApagado={aoApagado}
+        aoComentar={() => setNovos((n) => ({ ...n, [story.id]: (n[story.id] ?? 0) + 1 }))}
+      />
     </div>
   )
 }

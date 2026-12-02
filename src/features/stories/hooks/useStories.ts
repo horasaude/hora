@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { agruparStories } from '@/domain/stories'
 import {
   apagarStory,
+  denunciarStory,
   buscarComentarios,
   buscarStories,
   comentarStory,
@@ -42,6 +43,7 @@ export function useAcoesStory() {
     visto: useMutation({ mutationFn: marcarVisto }),
     curtir: useMutation({ mutationFn: curtirStory }),
     apagar: useMutation({ mutationFn: apagarStory, onSuccess: recarregar }),
+    denunciar: useMutation({ mutationFn: denunciarStory, onSuccess: recarregar }),
     recarregar,
   }
 }

@@ -8,3 +8,5 @@ Stories da comunidade no topo do Início, como no Instagram.
 - Equipe: `ocultar_story(id, motivo)` tira do ar e estorna os pontos; `ocultar_comentario_story(id)`. Falta a aba no painel.
 
 Arquivos: api/stories.api.ts, hooks/useStories.ts, components (BarraStories, Bolinha, PostarStory, VerStories, TelaStory, AcoesStory, Comentarios). Regra em src/domain/stories.ts. Banco em 20261202090000_stories.
+
+Denunciar: quem não é a dona vê Denunciar (AcoesStory, com confirmação); denunciar_story grava em story_denuncias e o story some para ela. A equipe vê a contagem em Pontos > Stories.
