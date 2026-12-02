@@ -63,7 +63,7 @@ export function calcularComposicao(e: EntradaComposicao): Composicao {
   const area = metros * metros
   const massaGorda = (e.peso * e.gorduraPct) / 100
   const massaMagra = e.peso - massaGorda
-  const agua = massaMagra * 0.723
+  const agua = massaMagra * 0.733
   const img = massaGorda / area
   const imm = massaMagra / area
   const ind = {
@@ -93,7 +93,7 @@ export function calcularComposicao(e: EntradaComposicao): Composicao {
     massaMagra: uma(massaMagra),
     aguaLitros: uma(agua),
     aguaPct: uma((agua / e.peso) * 100),
-    gastoRepouso: Math.round(500 + 22 * massaMagra),
+    gastoRepouso: Math.round(370 + 21.6 * massaMagra),
     ...ind,
     nota: Math.round(faixas.reduce((a, b) => a + b, 0) / faixas.length),
   }

@@ -16,7 +16,7 @@ export const pdf = {
   global: 'Análise global da composição corporal',
   massaGordaAjuda: 'Toda a massa de gordura do corpo.',
   massaMagraAjuda: 'Músculos, ossos, órgãos e água.',
-  aguaAjuda: 'Pela constante de 72,3% de água na massa magra.',
+  aguaAjuda: 'Pela constante de 73,3% de água na massa magra.',
   gastoAjuda: 'Calorias que o corpo gasta em repouso, pela massa magra.',
   imc: 'Índice de massa corporal (IMC)',
   gordura: 'Percentual de gordura',

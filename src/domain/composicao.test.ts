@@ -10,8 +10,8 @@ describe('calcularComposicao', () => {
   it('separa massa gorda, magra, água e gasto em repouso como o laudo de referência', () => {
     expect(c.massaGorda).toBe(21.8)
     expect(c.massaMagra).toBe(51)
-    expect(c.aguaLitros).toBe(36.8)
-    expect(c.gastoRepouso).toBe(1621)
+    expect(c.aguaLitros).toBe(37.4)
+    expect(c.gastoRepouso).toBe(1471)
   })
 
   it('calcula os índices iguais ao laudo de referência', () => {

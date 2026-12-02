@@ -6,13 +6,12 @@ import { entregarArquivo, pdfDeFolhas } from '@/lib/pdfDeFolhas'
 import type { Avaliacao } from '../../api/avaliacao.api'
 import { pdf } from '../../textosPdf'
 import { composicaoDe } from '../formato'
-import { PaginaComposicao } from './PaginaComposicao'
-import { PaginaHistorico } from './PaginaHistorico'
+import { PaginaAnalise } from './PaginaAnalise'
 import { PaginaMedidas } from './PaginaMedidas'
 
 type Props = { atual: Avaliacao; lista: Avaliacao[]; aoTerminar: () => void }
 
-/** Monta as 3 folhas fora da tela e gera o PDF de verdade; quando pronto, Salvar (toque novo, vale no iPhone). */
+/** Monta as 2 folhas fora da tela e gera o PDF de verdade; quando pronto, Salvar (toque novo, vale no iPhone). */
 function useGerar(folhas: React.RefObject<HTMLDivElement | null>) {
   const [arquivo, setArquivo] = useState<Blob | null>(null)
   const [erro, setErro] = useState(false)
@@ -43,9 +42,8 @@ export function LaudoPdf({ atual, lista, aoTerminar }: Props) {
     <>
       {createPortal(
         <div ref={folhas} aria-hidden className="laudo-captura laudo-pdf font-sistema">
-          <PaginaComposicao nome={nome} a={atual} c={c} />
+          <PaginaAnalise nome={nome} a={atual} c={c} lista={ate} />
           <PaginaMedidas nome={nome} a={atual} c={c} />
-          <PaginaHistorico nome={nome} lista={ate} />
         </div>,
         document.body,
       )}
@@ -67,7 +65,7 @@ export function LaudoPdf({ atual, lista, aoTerminar }: Props) {
         }
       >
         {!arquivo && !erro && (
-          <p className="text-sm text-suave">{pdf.folha(Math.min(feitas + 1, 3), 3)}</p>
+          <p className="text-sm text-suave">{pdf.folha(Math.min(feitas + 1, 2), 2)}</p>
         )}
         <AvisoErro texto={erro ? pdf.erroGerar : null} />
       </Janela>

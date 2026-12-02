@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Laudo no formato da bioimpedância
+
+- PDF da avaliação agora tem 2 folhas: a 1ª no formato InBody (composição com faixas, barras músculo-gordura e obesidade, bonequinhos de massa magra e gordura por região, histórico, nota, controle de peso e dados adicionais); a 2ª continua com as medidas.
+- src/domain/analiseCorporal.ts calibrado com uma bioimpedância de referência: água, proteína, minerais, músculo esquelético e regiões são estimados pela massa magra.
+- Gasto em repouso trocado para Katch-McArdle (370 + 21,6 x massa magra) e água para 73,3% da massa magra, como o InBody.
+
 ## 2026-12-02 · main · PDF da avaliação corporal gera arquivo de verdade
 
 - Baixar PDF usava a impressão do navegador, que não abre no iPhone com o app instalado na tela inicial (e o botão ficava travado sem o afterprint). Agora as 3 folhas são montadas fora da tela, viram JPEG e entram num PDF A4 (jspdf + html2canvas-pro, carregadas só no clique; html-to-image travava no iPhone porque embutia as fontes do Google em cada folha). Janela "PDF pronto" com Salvar: no celular abre o compartilhar (Salvar em Arquivos, WhatsApp), no computador baixa.
