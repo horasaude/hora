@@ -2,6 +2,10 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Conferência dos stories no painel
+
+- Pontos > aba Stories: stories no ar em grade; abrir mostra foto, legenda e comentários; Ocultar story (com motivo) estorna os pontos pelo ocultar_story; cada comentário tem Ocultar. Sem migração nova.
+
 ## 2026-12-02 Laudo no formato da bioimpedância
 
 - PDF da avaliação agora tem 2 folhas: a 1ª no formato InBody (composição com faixas, barras músculo-gordura e obesidade, bonequinhos de massa magra e gordura por região, histórico, nota, controle de peso e dados adicionais); a 2ª continua com as medidas.

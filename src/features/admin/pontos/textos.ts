@@ -35,6 +35,7 @@ export const t = {
     regras: 'Regras',
     historico: 'Histórico',
     fotos: 'Fotos de treino',
+    stories: 'Stories',
     indicacoes: 'Indicações',
   },
   limite: (tipo: string, qtd: number | null, acao: string) =>
