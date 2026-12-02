@@ -14,6 +14,53 @@ export type Database = {
   }
   public: {
     Tables: {
+      sorteios: {
+        Row: {
+          conta_desde: string | null
+          created_at: string
+          detalhe: string | null
+          ganhadora_id: string | null
+          id: string
+          pontos_minimos: number
+          premio: string
+          sorteado_em: string | null
+          sorteia_em: string
+          titulo: string
+        }
+        Insert: {
+          conta_desde?: string | null
+          created_at?: string
+          detalhe?: string | null
+          ganhadora_id?: string | null
+          id?: string
+          pontos_minimos?: number
+          premio: string
+          sorteado_em?: string | null
+          sorteia_em: string
+          titulo: string
+        }
+        Update: {
+          conta_desde?: string | null
+          created_at?: string
+          detalhe?: string | null
+          ganhadora_id?: string | null
+          id?: string
+          pontos_minimos?: number
+          premio?: string
+          sorteado_em?: string | null
+          sorteia_em?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sorteios_ganhadora_id_fkey'
+            columns: ['ganhadora_id']
+            isOneToOne: false
+            referencedRelation: 'perfis'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       balanco_habitos: {
         Row: { ativo: boolean; created_at: string; id: string; nome: string; ordem: number }
         Insert: { ativo?: boolean; created_at?: string; id?: string; nome: string; ordem?: number }
@@ -3557,6 +3604,21 @@ export type Database = {
         Args: { p_perfil: string }
         Returns: { avatar_path: string | null; bio: string | null; nome: string }[]
       }
+      meus_sorteios: {
+        Args: never
+        Returns: {
+          detalhe: string | null
+          ganhadora: string | null
+          ganhei: boolean
+          id: string
+          participo: boolean
+          premio: string | null
+          sorteado: boolean
+          sorteia_em: string
+          titulo: string
+        }[]
+      }
+      sortear_vencidos: { Args: never; Returns: number }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string

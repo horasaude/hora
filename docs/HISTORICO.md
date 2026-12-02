@@ -2,6 +2,11 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Sorteio com prêmio surpresa
+
+- Painel > Pontos > Sorteios: a equipe cria o sorteio com nome, prêmio, voucher, data e hora, pontos mínimos e desde quando contar.
+- Na data, o banco sorteia sozinho entre as alunas com acesso e os pontos mínimos (sortear_vencidos, chamado ao abrir o Início ou o painel). Início mostra o cartão; só a ganhadora vê o prêmio. Migração 20261202190000_sorteios.
+
 ## 2026-12-02 Perfil com bio
 
 - Minha conta > Editar apelido, foto e bio: frase de até 120 letras para a turma.

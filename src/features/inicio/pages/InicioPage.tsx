@@ -10,6 +10,7 @@ import { useTrilha } from '@/features/trilha'
 import { ResumoDoDia, useHoje } from '@/features/checkin'
 import { AlertaDesafio, CartaoDesafioAtivo } from '@/features/desafios'
 import { CartaoMeuPlano } from '@/features/objetivo'
+import { CartaoSorteio } from '@/features/sorteios'
 import { BarraStories } from '@/features/stories'
 import { CartaoPontos } from '../components/CartaoPontos'
 import { ContinueAula } from '../components/Cartoes'
@@ -78,6 +79,7 @@ export function InicioPage() {
           </div>
           <div className="flex min-w-0 flex-col gap-5">
             <CartaoDesafioAtivo hoje={hoje} temaId={tema?.id ?? null} />
+            <CartaoSorteio />
             <ProximaLive />
             <ChamadaIndicar />
             <ConsultaIndividual />

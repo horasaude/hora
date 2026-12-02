@@ -40,6 +40,7 @@ export const t = {
     fotos: 'Fotos de treino',
     stories: 'Stories',
     balanco: 'Balanço do dia',
+    sorteios: 'Sorteios',
     indicacoes: 'Indicações',
   },
   limite: (tipo: string, qtd: number | null, acao: string) =>
