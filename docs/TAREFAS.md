@@ -116,7 +116,8 @@ Venda inicial por links do Mercado Pago; o checkout integrado da Sprint 2 substi
 - [x] Fase 2, parte 1: Meu plano no Início, escolha do objetivo, Sua trilha e Biblioteca, todos os temas abertos
 - [x] Fase 2, parte 2: grupo do WhatsApp em Lives e Fórum (link colado no painel em Configurações > Comunidade), 01/12
 - [x] Entrar com código no WhatsApp (falta ligar no Supabase e conectar o número na Evolution)
-- [ ] Desafio estilo START 30: selo de verificado pela localização, stories no app e no Instagram, treino só vale com metade das séries
+- [x] Selo de verificado no treino pela localização
+- [ ] Desafio estilo START 30: stories no app e no Instagram, treino só vale com metade das séries
 - [ ] (antigo) app abre na trilha do objetivo (Meu plano, Seu dia, avaliação), aulas viram biblioteca, grupo do WhatsApp, loja continua; alunas atuais escolhem o objetivo; fim do plano oferece continuar
 - [x] Fase 3: painel das 4 trilhas (caneta e manter usam Emagrecimento até ter tema próprio), 01/12
 - [x] Meu plano completo: tempo até a meta, fases e alimentação, treino e aulas, 01/12

@@ -8,6 +8,12 @@ Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquiv
 - Painel > Configurações > Comunidade: a equipe cola o link de convite do grupo do WhatsApp; Lives e Fórum mostram "Entrar no grupo" para quem tem acesso. Sem link, o cartão não aparece.
 - Migração 20261201170000_grupo_whatsapp: tabela de uma linha (RLS: aluna com acesso e admin leem, só admin edita; só aceita link chat.whatsapp.com). Regra no front: src/domain/grupoWhatsApp.ts.
 
+## 2026-12-01 · main · Selo de verificado no treino
+
+- Check-in de treino pede a localização junto com o envio da foto; com ela, o treino ganha o selo azul "Verificado" (Seu dia, fim do treino e aba Fotos de treino do painel). Sem localização o treino conta igual, sem selo; se ela bloqueou a localização, a janela da foto avisa.
+- Não guarda onde a aluna está: só a hora do selo e a precisão em metros.
+- Migração 20261201180000_treino_verificado: checkins.verificado_em e precisao_m; verificar_treino(precisao) só para o treino de hoje dela, até 15 minutos depois do check-in, uma vez.
+
 ## 2026-12-01 · main · Entrar com código no WhatsApp
 
 - /entrar abre na entrada sem senha: a aluna digita o celular, recebe o código no WhatsApp do ORA e entra. E-mail e senha continuam em "Entrar com e-mail e senha" (profissionais e quem preferir).

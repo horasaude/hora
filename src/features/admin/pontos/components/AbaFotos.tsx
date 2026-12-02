@@ -27,6 +27,7 @@ function Miniatura({ foto, abrir }: { foto: Foto; abrir: () => void }) {
         )}
         <span className="absolute top-2 left-2 flex flex-wrap gap-1">
           {foto.invalidado_em && <EtiquetaBrilho tom="coral">{f.invalidada}</EtiquetaBrilho>}
+          {foto.verificado_em && <EtiquetaBrilho tom="verde">{f.verificada}</EtiquetaBrilho>}
           {foto.denuncias_checkin.length > 0 && (
             <EtiquetaBrilho tom="dourado">
               {f.denunciada(foto.denuncias_checkin.length)}

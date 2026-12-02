@@ -6,6 +6,7 @@ import { IconeCamera, IconeDieta, IconePrato, IconeSono } from './IconesHabito'
 import { JanelaFoto } from './JanelaFoto'
 import { LinhaAgua } from './LinhaAgua'
 import { LinhaHabito } from './LinhaHabito'
+import { SeloVerificado } from './SeloVerificado'
 
 const t = textos.seuDia
 /** Ação de pontos de cada hábito (regras do painel). */
@@ -69,7 +70,9 @@ export function ListaHabitos() {
       ganho={m.ganho?.tipo === tipo ? m.ganho : null}
       desligado={meus.isPending || m.fazer.isPending}
       aoTocar={() => m.tocar(tipo)}
-    />
+    >
+      {tipo === 'treino' && meus.data?.treinoVerificado && <SeloVerificado />}
+    </LinhaHabito>
   )
   return (
     <>

@@ -3,6 +3,7 @@ import { BotaoBrilho, EtiquetaBrilho, IconeCheck, PontosGanhos } from '@/compone
 import { useFazerCheckin, useMeusCheckins } from '../hooks/useCheckin'
 import { textos } from '../textos'
 import { JanelaFoto } from './JanelaFoto'
+import { SeloVerificado } from './SeloVerificado'
 
 /** "Registrar com foto" no fim do treino: o mesmo check-in de Treino da Início (uma vez por dia, mesma regra). */
 export function RegistrarTreino({ rotulo }: { rotulo: string }) {
@@ -12,11 +13,12 @@ export function RegistrarTreino({ rotulo }: { rotulo: string }) {
   const [ganho, setGanho] = useState({ pontos: 0, chave: 0 })
   if (meus.data?.hoje.includes('treino'))
     return (
-      <span className="relative">
+      <span className="relative inline-flex flex-col items-start">
         <EtiquetaBrilho tom="verde">
           <IconeCheck className="mr-1 size-3" />
           {textos.treinoFeito}
         </EtiquetaBrilho>
+        {meus.data.treinoVerificado && <SeloVerificado />}
         <PontosGanhos pontos={ganho.pontos} chave={ganho.chave} />
       </span>
     )

@@ -42,6 +42,8 @@ export const textos = {
   erro: 'Não deu certo agora. Tente de novo.',
   refeicaoFeita: 'Refeição registrada hoje',
   treinoFeito: 'Treino registrado hoje',
+  verificado: 'Verificado',
+  semLocalizacao: 'Sem acesso à localização: o treino sai sem o selo de verificado.',
   carregando: 'Carregando seus check-ins',
   foto: {
     treino: 'Foto do treino',

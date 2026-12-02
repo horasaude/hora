@@ -8,13 +8,15 @@ export type MeusCheckins = {
   refeicoesHoje: string[]
   dias: string[]
   porDia: Record<string, Habito[]>
+  /** O treino de hoje saiu com a localização ligada (selo de verificado). */
+  treinoVerificado: boolean
 }
 
 /** Check-ins válidos desde a data (AAAA-MM-DD): os hábitos de hoje e os dias com algum check-in. */
 export async function buscarMeusCheckins(desde: string, hoje: string): Promise<MeusCheckins> {
   const { data, error } = await supabase
     .from('checkins')
-    .select('tipo, dia, refeicao')
+    .select('tipo, dia, refeicao, verificado_em')
     .gte('dia', desde)
     .is('invalidado_em', null)
   if (error) throw error
@@ -23,6 +25,9 @@ export async function buscarMeusCheckins(desde: string, hoje: string): Promise<M
     hoje: linhas.filter((l) => l.dia === hoje).map((l) => l.tipo as Habito),
     refeicoesHoje: linhas.filter((l) => l.dia === hoje && l.refeicao).map((l) => l.refeicao ?? ''),
     dias: [...new Set(linhas.map((l) => l.dia))],
+    treinoVerificado: linhas.some(
+      (l) => l.dia === hoje && l.tipo === 'treino' && !!l.verificado_em,
+    ),
     porDia: linhas.reduce<Record<string, Habito[]>>((acc, l) => {
       acc[l.dia] = [...(acc[l.dia] ?? []), l.tipo as Habito]
       return acc
@@ -50,6 +55,13 @@ export async function fazerCheckin(d: NovoCheckin): Promise<number> {
   })
   if (error) throw error
   return data?.[0]?.pontos ?? 0
+}
+
+/** Selo do treino de hoje: só vale até 15 minutos depois do check-in (regra no banco). */
+export async function verificarTreino(precisao: number): Promise<boolean> {
+  const { data, error } = await supabase.rpc('verificar_treino', { p_precisao: precisao })
+  if (error) throw error
+  return data === true
 }
 
 const ACOES_DA_SEMANA = ['sono', 'agua', 'dieta', 'treino_foto', 'venci']

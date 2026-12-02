@@ -93,6 +93,7 @@ export const t = {
   },
   fotos: {
     vazio: 'Nenhuma foto de treino ainda.',
+    verificada: 'Verificado',
     invalidar: 'Invalidar foto',
     confirmar: 'Invalidar e estornar os pontos?',
     invalidada: 'Invalidada',

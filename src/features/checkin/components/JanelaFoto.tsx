@@ -3,6 +3,7 @@ import { AvisoErro, EscolherFoto, Janela, RodapeSalvar } from '@/components/ui'
 import type { NovoCheckin } from '../api/checkin.api'
 import { esquemaRefeicao, esquemaTreino } from '../schemas/treino.schema'
 import { textos } from '../textos'
+import { AvisoLocalizacao } from './AvisoLocalizacao'
 import { CamposRefeicao } from './CamposRefeicao'
 import { CamposTreino } from './CamposTreino'
 
@@ -85,6 +86,7 @@ export function JanelaFoto({ tipo, enviando, enviadas = [], erro, aoFechar, aoSa
             aoEscolher={setArquivo}
           />
           <p className="text-[13px] text-suave">{t.privado}</p>
+          {tipo === 'treino' && <AvisoLocalizacao />}
         </div>
         {tipo === 'refeicao' && (
           <CamposRefeicao refeicao={refeicao} setRefeicao={setRefeicao} enviadas={enviadas} />

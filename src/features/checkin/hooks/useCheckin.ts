@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { diasSeguidos, semanaDeSegunda, somarDias, ultimosSeteDias } from '@/domain/engajamento'
 import { diaEmBrasilia } from '@/lib/datas'
+import { pedirPrecisao } from '@/lib/localizacao'
 import {
   buscarAguaHoje,
   buscarMeusCheckins,
@@ -9,6 +10,7 @@ import {
   meusPontosDoDia,
   pontosDaSemana,
   registrarAgua,
+  verificarTreino,
   type NovoCheckin,
 } from '../api/checkin.api'
 
@@ -45,11 +47,20 @@ const ATUALIZAR = [
   'agua',
 ]
 
+/** Treino: pede a localização junto com o envio; com ela, o check-in ganha o selo de verificado. */
+async function fazerComSelo(d: NovoCheckin): Promise<number> {
+  const precisao = d.tipo === 'treino' ? pedirPrecisao() : Promise.resolve(null)
+  const pontos = await fazerCheckin(d)
+  const p = await precisao
+  if (p !== null) await verificarTreino(Math.min(p, 500)).catch(() => false)
+  return pontos
+}
+
 /** Faz o check-in e atualiza check-ins, ranking e pontos. */
 export function useFazerCheckin() {
   const cliente = useQueryClient()
   return useMutation({
-    mutationFn: (d: NovoCheckin) => fazerCheckin(d),
+    mutationFn: fazerComSelo,
     onSuccess: () => {
       for (const chave of ATUALIZAR) {
         cliente.invalidateQueries({ queryKey: [chave] })

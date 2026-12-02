@@ -18,3 +18,7 @@ Check-in da semana da aluna (cartão do Início), como a planilha da Laís: Sono
 
 Pontos: o banco (fazer_checkin) valida foto, tipo e acesso, grava e chama conceder_pontos com o valor da regra do painel; devolve os pontos ganhos (0 se já tinha). Fotos no espaço privado checkins, na pasta da aluna; só ela e as profissionais veem.
 Exporta (index.ts): CheckinHoje (prop semAgua), useSequencia, useHoje, RegistrarRefeicao, RegistrarTreino, PontosDoDia, Notificacoes, DiaPage, ResumoDoDia.
+
+## Selo de verificado
+
+useFazerCheckin pede a localização (src/lib/localizacao.ts) junto com o treino; depois do check-in chama verificar_treino com a precisão. components/SeloVerificado.tsx aparece na linha do Treino (Seu dia) e no RegistrarTreino; AvisoLocalizacao.tsx avisa na janela da foto quando a localização está bloqueada. A posição não é guardada.

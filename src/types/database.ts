@@ -571,6 +571,8 @@ export type Database = {
           dia: string
           duracao_minutos: number | null
           foto_apagada_em: string | null
+          precisao_m: number | null
+          verificado_em: string | null
           foto_path: string | null
           id: string
           invalidado_em: string | null
@@ -586,6 +588,8 @@ export type Database = {
           dia?: string
           duracao_minutos?: number | null
           foto_apagada_em?: string | null
+          precisao_m?: number | null
+          verificado_em?: string | null
           foto_path?: string | null
           id?: string
           invalidado_em?: string | null
@@ -601,6 +605,8 @@ export type Database = {
           dia?: string
           duracao_minutos?: number | null
           foto_apagada_em?: string | null
+          precisao_m?: number | null
+          verificado_em?: string | null
           foto_path?: string | null
           id?: string
           invalidado_em?: string | null
@@ -3129,6 +3135,7 @@ export type Database = {
           pontos: number
         }[]
       }
+      verificar_treino: { Args: { p_precisao: number }; Returns: boolean }
       forum_aceitar_regras: { Args: never; Returns: undefined }
       forum_curtir: {
         Args: { p_curtir: boolean; p_resposta: string }
