@@ -1,19 +1,48 @@
-// PDF de verdade a partir de folhas HTML (uma por página A4): foto de cada folha em JPEG dentro do PDF.
+// PDF de verdade a partir de folhas HTML (uma por página A4): cada folha vira JPEG (html2canvas-pro,
+// que desenha direto no canvas e funciona no Safari do iPhone) e entra no PDF (jspdf).
 // As bibliotecas só carregam no clique, para não pesar o app.
 
 const A4 = { largura: 210, altura: 297 }
+const LIMITE_MS = 45_000
 
-/** Cada elemento vira uma página A4 (largura cheia; a altura segue a proporção, até a folha). */
-export async function pdfDeFolhas(folhas: HTMLElement[]): Promise<Blob> {
-  const [{ jsPDF }, { toJpeg }] = await Promise.all([import('jspdf'), import('html-to-image')])
+function comLimite<T>(p: Promise<T>): Promise<T> {
+  return Promise.race([
+    p,
+    new Promise<T>((_, falha) => setTimeout(() => falha(new Error('demorou demais')), LIMITE_MS)),
+  ])
+}
+
+async function gerar(folhas: HTMLElement[], aoAvancar?: (feitas: number) => void): Promise<Blob> {
+  const [{ jsPDF }, { default: html2canvas }] = await Promise.all([
+    import('jspdf'),
+    import('html2canvas-pro'),
+  ])
   const doc = new jsPDF({ unit: 'mm', format: 'a4' })
   for (const [i, folha] of folhas.entries()) {
-    const jpg = await toJpeg(folha, { pixelRatio: 2, quality: 0.9, backgroundColor: '#ffffff' })
-    const altura = Math.min(A4.altura, (folha.offsetHeight / folha.offsetWidth) * A4.largura)
+    const canvas = await html2canvas(folha, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false,
+      windowWidth: folha.offsetWidth,
+      onclone: (_doc, el) => {
+        const caixa = el.closest<HTMLElement>('.laudo-captura')
+        if (caixa) caixa.style.left = '0'
+      },
+    })
+    const altura = Math.min(A4.altura, (canvas.height / canvas.width) * A4.largura)
     if (i > 0) doc.addPage()
-    doc.addImage(jpg, 'JPEG', 0, 0, A4.largura, altura)
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, A4.largura, altura)
+    canvas.width = 0
+    canvas.height = 0
+    aoAvancar?.(i + 1)
   }
   return doc.output('blob')
+}
+
+/** Cada elemento vira uma página A4 (largura cheia; a altura segue a proporção, até a folha). */
+export function pdfDeFolhas(folhas: HTMLElement[], aoAvancar?: (feitas: number) => void) {
+  return comLimite(gerar(folhas, aoAvancar))
 }
 
 /** Entrega o arquivo: no celular abre o compartilhar (Salvar em Arquivos, WhatsApp); no computador baixa. */

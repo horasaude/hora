@@ -91,31 +91,31 @@ Componentes do estilo (toda tela nova usa estes): BotaoBrilho, LinkBrilho, Etiqu
 
 ## Utilitários (src/lib)
 
-| Arquivo        | Faz                                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------------- |
-| ics.ts         | arquivo .ics de agenda com alarme 1 h antes                                                                    |
-| fotos.ts       | sobe foto comprimida na pasta da usuária (checkins, evolucao) e lê por link assinado                           |
-| arteStory.ts   | arte 1080x1920 do story (canvas), compartilhar pelo celular (Web Share) ou baixar no computador                |
-| pdfDeFolhas.ts | PDF A4 de folhas HTML (jspdf + html-to-image, carregados no clique) e entregarArquivo (compartilhar ou baixar) |
-| imagem.ts      | comprime foto no navegador (lado maior 1200 px, WebP)                                                          |
-| supabase.ts    | cliente Supabase tipado                                                                                        |
-| pwa.ts         | registra o service worker (/app/)                                                                              |
-| pwaAntigo.ts   | remove o service worker antigo de escopo /                                                                     |
-| env.ts         | valida variáveis de ambiente                                                                                   |
-| datas.ts       | dia e datas no fuso de Brasília                                                                                |
-| moeda.ts       | centavos para reais                                                                                            |
-| telefone.ts    | máscara de telefone e só dígitos                                                                               |
-| localizacao.ts | precisão da posição atual (sem guardar onde a pessoa está) e se a localização está bloqueada                   |
-| utm.ts         | lê UTMs da URL e guarda na sessão                                                                              |
-| whatsapp.ts    | link wa.me a partir do número com DDD; link só com a mensagem pronta                                           |
-| cpf.ts         | máscara de CPF enquanto digita                                                                                 |
-| video.ts       | link de prévia (YouTube, Vimeo, Google Drive)                                                                  |
-| datas.ts (+)   | campo datetime-local em Brasília e data/hora curta                                                             |
-| navegacao.ts   | sai do site (link de pagamento)                                                                                |
-| youtube.ts     | API de iframe do YouTube: carrega o script e liga o player a um iframe (enablejsapi, origin)                   |
-| html.ts        | limpa HTML do editor (com links: true, mantém link http(s)); textoParaHtml para texto antigo                   |
-| queryClient.ts | configuração do TanStack Query                                                                                 |
-| pedido.ts      | situação do pedido pelo id (situacao_pedido: status, plano e valor, sem dado pessoal)                          |
+| Arquivo        | Faz                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| ics.ts         | arquivo .ics de agenda com alarme 1 h antes                                                                      |
+| fotos.ts       | sobe foto comprimida na pasta da usuária (checkins, evolucao) e lê por link assinado                             |
+| arteStory.ts   | arte 1080x1920 do story (canvas), compartilhar pelo celular (Web Share) ou baixar no computador                  |
+| pdfDeFolhas.ts | PDF A4 de folhas HTML (jspdf + html2canvas-pro, carregados no clique) e entregarArquivo (compartilhar ou baixar) |
+| imagem.ts      | comprime foto no navegador (lado maior 1200 px, WebP)                                                            |
+| supabase.ts    | cliente Supabase tipado                                                                                          |
+| pwa.ts         | registra o service worker (/app/)                                                                                |
+| pwaAntigo.ts   | remove o service worker antigo de escopo /                                                                       |
+| env.ts         | valida variáveis de ambiente                                                                                     |
+| datas.ts       | dia e datas no fuso de Brasília                                                                                  |
+| moeda.ts       | centavos para reais                                                                                              |
+| telefone.ts    | máscara de telefone e só dígitos                                                                                 |
+| localizacao.ts | precisão da posição atual (sem guardar onde a pessoa está) e se a localização está bloqueada                     |
+| utm.ts         | lê UTMs da URL e guarda na sessão                                                                                |
+| whatsapp.ts    | link wa.me a partir do número com DDD; link só com a mensagem pronta                                             |
+| cpf.ts         | máscara de CPF enquanto digita                                                                                   |
+| video.ts       | link de prévia (YouTube, Vimeo, Google Drive)                                                                    |
+| datas.ts (+)   | campo datetime-local em Brasília e data/hora curta                                                               |
+| navegacao.ts   | sai do site (link de pagamento)                                                                                  |
+| youtube.ts     | API de iframe do YouTube: carrega o script e liga o player a um iframe (enablejsapi, origin)                     |
+| html.ts        | limpa HTML do editor (com links: true, mantém link http(s)); textoParaHtml para texto antigo                     |
+| queryClient.ts | configuração do TanStack Query                                                                                   |
+| pedido.ts      | situação do pedido pelo id (situacao_pedido: status, plano e valor, sem dado pessoal)                            |
 
 ## Componentes compartilhados (src/components)
 

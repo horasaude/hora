@@ -3,6 +3,8 @@
 export const pdf = {
   baixar: 'Baixar PDF',
   gerando: 'Gerando o PDF...',
+  folha: (n: number, total: number) =>
+    `Montando a folha ${n} de ${total}. Pode levar alguns segundos.`,
   pronto: 'PDF pronto',
   salvar: 'Salvar PDF',
   fechar: 'Fechar',

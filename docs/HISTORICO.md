@@ -4,8 +4,8 @@ Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquiv
 
 ## 2026-12-02 · main · PDF da avaliação corporal gera arquivo de verdade
 
-- Baixar PDF usava a impressão do navegador, que não abre no iPhone com o app instalado na tela inicial (e o botão ficava travado sem o afterprint). Agora as 3 folhas são montadas fora da tela, viram JPEG e entram num PDF A4 (jspdf + html-to-image, carregadas só no clique). Janela "PDF pronto" com Salvar: no celular abre o compartilhar (Salvar em Arquivos, WhatsApp), no computador baixa.
-- Bibliotecas novas: jspdf e html-to-image (justificativa: imprimir não funciona no app instalado do iPhone). Arquivo de ~60 KB por folha simples.
+- Baixar PDF usava a impressão do navegador, que não abre no iPhone com o app instalado na tela inicial (e o botão ficava travado sem o afterprint). Agora as 3 folhas são montadas fora da tela, viram JPEG e entram num PDF A4 (jspdf + html2canvas-pro, carregadas só no clique; html-to-image travava no iPhone porque embutia as fontes do Google em cada folha). Janela "PDF pronto" com Salvar: no celular abre o compartilhar (Salvar em Arquivos, WhatsApp), no computador baixa.
+- Bibliotecas novas: jspdf e html2canvas-pro (justificativa: imprimir não funciona no app instalado do iPhone). Laudo de 3 folhas: ~750 KB, ~1 s no computador; limite de 45 s com aviso de erro e progresso por folha.
 - Arquivos: src/lib/pdfDeFolhas.ts, avaliacao-corporal/components/pdf/LaudoPdf.tsx, textosPdf.ts, .laudo-captura em index.css.
 
 ## 2026-12-02 · main · Treino de musculação só pontua com metade das séries
