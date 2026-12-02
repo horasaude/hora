@@ -3136,6 +3136,7 @@ export type Database = {
         }[]
       }
       verificar_treino: { Args: { p_precisao: number }; Returns: boolean }
+      compartilhei_no_instagram: { Args: never; Returns: number }
       publicar_story: { Args: { p_foto: string; p_legenda: string }; Returns: Json }
       stories_no_ar: {
         Args: never

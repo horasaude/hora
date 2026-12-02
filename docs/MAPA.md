@@ -91,29 +91,30 @@ Componentes do estilo (toda tela nova usa estes): BotaoBrilho, LinkBrilho, Etiqu
 
 ## Utilitários (src/lib)
 
-| Arquivo        | Faz                                                                                          |
-| -------------- | -------------------------------------------------------------------------------------------- |
-| ics.ts         | arquivo .ics de agenda com alarme 1 h antes                                                  |
-| fotos.ts       | sobe foto comprimida na pasta da usuária (checkins, evolucao) e lê por link assinado         |
-| imagem.ts      | comprime foto no navegador (lado maior 1200 px, WebP)                                        |
-| supabase.ts    | cliente Supabase tipado                                                                      |
-| pwa.ts         | registra o service worker (/app/)                                                            |
-| pwaAntigo.ts   | remove o service worker antigo de escopo /                                                   |
-| env.ts         | valida variáveis de ambiente                                                                 |
-| datas.ts       | dia e datas no fuso de Brasília                                                              |
-| moeda.ts       | centavos para reais                                                                          |
-| telefone.ts    | máscara de telefone e só dígitos                                                             |
-| localizacao.ts | precisão da posição atual (sem guardar onde a pessoa está) e se a localização está bloqueada |
-| utm.ts         | lê UTMs da URL e guarda na sessão                                                            |
-| whatsapp.ts    | link wa.me a partir do número com DDD; link só com a mensagem pronta                         |
-| cpf.ts         | máscara de CPF enquanto digita                                                               |
-| video.ts       | link de prévia (YouTube, Vimeo, Google Drive)                                                |
-| datas.ts (+)   | campo datetime-local em Brasília e data/hora curta                                           |
-| navegacao.ts   | sai do site (link de pagamento)                                                              |
-| youtube.ts     | API de iframe do YouTube: carrega o script e liga o player a um iframe (enablejsapi, origin) |
-| html.ts        | limpa HTML do editor (com links: true, mantém link http(s)); textoParaHtml para texto antigo |
-| queryClient.ts | configuração do TanStack Query                                                               |
-| pedido.ts      | situação do pedido pelo id (situacao_pedido: status, plano e valor, sem dado pessoal)        |
+| Arquivo        | Faz                                                                                             |
+| -------------- | ----------------------------------------------------------------------------------------------- |
+| ics.ts         | arquivo .ics de agenda com alarme 1 h antes                                                     |
+| fotos.ts       | sobe foto comprimida na pasta da usuária (checkins, evolucao) e lê por link assinado            |
+| arteStory.ts   | arte 1080x1920 do story (canvas), compartilhar pelo celular (Web Share) ou baixar no computador |
+| imagem.ts      | comprime foto no navegador (lado maior 1200 px, WebP)                                           |
+| supabase.ts    | cliente Supabase tipado                                                                         |
+| pwa.ts         | registra o service worker (/app/)                                                               |
+| pwaAntigo.ts   | remove o service worker antigo de escopo /                                                      |
+| env.ts         | valida variáveis de ambiente                                                                    |
+| datas.ts       | dia e datas no fuso de Brasília                                                                 |
+| moeda.ts       | centavos para reais                                                                             |
+| telefone.ts    | máscara de telefone e só dígitos                                                                |
+| localizacao.ts | precisão da posição atual (sem guardar onde a pessoa está) e se a localização está bloqueada    |
+| utm.ts         | lê UTMs da URL e guarda na sessão                                                               |
+| whatsapp.ts    | link wa.me a partir do número com DDD; link só com a mensagem pronta                            |
+| cpf.ts         | máscara de CPF enquanto digita                                                                  |
+| video.ts       | link de prévia (YouTube, Vimeo, Google Drive)                                                   |
+| datas.ts (+)   | campo datetime-local em Brasília e data/hora curta                                              |
+| navegacao.ts   | sai do site (link de pagamento)                                                                 |
+| youtube.ts     | API de iframe do YouTube: carrega o script e liga o player a um iframe (enablejsapi, origin)    |
+| html.ts        | limpa HTML do editor (com links: true, mantém link http(s)); textoParaHtml para texto antigo    |
+| queryClient.ts | configuração do TanStack Query                                                                  |
+| pedido.ts      | situação do pedido pelo id (situacao_pedido: status, plano e valor, sem dado pessoal)           |
 
 ## Componentes compartilhados (src/components)
 
@@ -144,6 +145,7 @@ Componentes do estilo (toda tela nova usa estes): BotaoBrilho, LinkBrilho, Etiqu
 | celular_e164(), ligar_telefone(), gatilho pedidos_telefone_aprovado                                                                                                                                                                                                | celular da aluna em auth.users.phone para entrar com código no WhatsApp; não toma número de outra conta                                                                                     | 20261201160000_entrar_whatsapp                                              |
 | checkins.verificado_em e precisao_m, verificar_treino()                                                                                                                                                                                                            | selo de verificado do treino pela localização; só o de hoje, até 15 min depois, sem guardar a posição                                                                                       | 20261201180000_treino_verificado                                            |
 | stories, story_vistos, story_curtidas, story_comentarios, bucket stories; publicar_story(), stories_no_ar(), marcar_story_visto(), curtir_story(), comentar_story(), comentarios_story(), apagar_story(), ocultar_story(), ocultar_comentario_story()              | stories de 24 h (3 por dia, 5 pontos cada pela regra story); só por funções; admin oculta e estorna                                                                                         | 20261202090000_stories                                                      |
+| compartilhei_no_instagram(); regra story_instagram                                                                                                                                                                                                                 | ponto extra (10, 1 por dia) ao compartilhar a arte do treino; exige treino válido hoje                                                                                                      | 20261202110000_story_instagram                                              |
 | meu_plano() com objetivo_em, etapas, cardápios e rotina do tema                                                                                                                                                                                                    | página Meu plano completo; só com acesso ativo                                                                                                                                              | 20261201150000_plano_detalhado                                              |
 | grupo_whatsapp (linha única)                                                                                                                                                                                                                                       | link do grupo da comunidade; aluna com acesso e admin leem, só admin edita; só convite chat.whatsapp.com                                                                                    | 20261201170000_grupo_whatsapp                                               |
 | aulas                                                                                                                                                                                                                                                              | tabela (RLS: aluna lê publicadas com dia_liberacao <= dia_de_acesso); duracao_minutos, profissional                                                                                         | 20261006120000_conteudo, 20261007090000_trilha_aluna                        |

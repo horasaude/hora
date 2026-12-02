@@ -6,6 +6,7 @@ import { IconeCamera, IconeDieta, IconePrato, IconeSono } from './IconesHabito'
 import { JanelaFoto } from './JanelaFoto'
 import { LinhaAgua } from './LinhaAgua'
 import { LinhaHabito } from './LinhaHabito'
+import { CompartilharTreino } from './CompartilharTreino'
 import { SeloVerificado } from './SeloVerificado'
 
 const t = textos.seuDia
@@ -72,6 +73,7 @@ export function ListaHabitos() {
       aoTocar={() => m.tocar(tipo)}
     >
       {tipo === 'treino' && meus.data?.treinoVerificado && <SeloVerificado />}
+      {tipo === 'treino' && hoje.includes('treino') && <CompartilharTreino />}
     </LinhaHabito>
   )
   return (

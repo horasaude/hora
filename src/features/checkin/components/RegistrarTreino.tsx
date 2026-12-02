@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BotaoBrilho, EtiquetaBrilho, IconeCheck, PontosGanhos } from '@/components/ui'
 import { useFazerCheckin, useMeusCheckins } from '../hooks/useCheckin'
 import { textos } from '../textos'
+import { CompartilharTreino } from './CompartilharTreino'
 import { JanelaFoto } from './JanelaFoto'
 import { SeloVerificado } from './SeloVerificado'
 
@@ -19,6 +20,7 @@ export function RegistrarTreino({ rotulo }: { rotulo: string }) {
           {textos.treinoFeito}
         </EtiquetaBrilho>
         {meus.data.treinoVerificado && <SeloVerificado />}
+        <CompartilharTreino />
         <PontosGanhos pontos={ganho.pontos} chave={ganho.chave} />
       </span>
     )

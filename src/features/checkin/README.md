@@ -22,3 +22,5 @@ Exporta (index.ts): CheckinHoje (prop semAgua), useSequencia, useHoje, Registrar
 ## Selo de verificado
 
 useFazerCheckin pede a localização (src/lib/localizacao.ts) junto com o treino; depois do check-in chama verificar_treino com a precisão. components/SeloVerificado.tsx aparece na linha do Treino (Seu dia) e no RegistrarTreino; AvisoLocalizacao.tsx avisa na janela da foto quando a localização está bloqueada. A posição não é guardada.
+
+- Story no Instagram: CompartilharTreino (treino feito) monta a arte (src/lib/arteStory.ts) e abre o compartilhar; compartilhou = compartilhei_no_instagram() (10 pontos, 1 por dia). Cancelou não ganha; computador baixa a arte.

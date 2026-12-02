@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 · main · Treino no story do Instagram
+
+- Treino feito (Início e fim do treino): botão "Postar no story do Instagram". Monta no celular uma arte 1080x1920 (fundo verde ORA, logo, foto do treino, "Treino feito", dias seguidos e data) e abre o compartilhar do aparelho; ao compartilhar, ganha os pontos da regra story_instagram (10, 1 por dia, editável). Cancelar não dá ponto; no computador a arte é baixada, sem ponto.
+- Não há como confirmar que foi mesmo para o Instagram: vale o compartilhar concluído; a equipe estorna se precisar.
+- Migração 20261202110000_story_instagram (sem cifrão, para colar no editor): regra e compartilhei_no_instagram() (exige treino válido hoje). Arte em src/lib/arteStory.ts.
+
 ## 2026-12-02 · main · Stories da comunidade no app
 
 - Início: barra de bolinhas no topo. A aluna posta até 3 stories por dia (foto da câmera ou galeria e legenda de até 150 letras), que ficam 24 h no ar para quem tem acesso. Cada story vale 5 pontos (regra "Story no app", 3 por dia, editável no painel de pontos).
