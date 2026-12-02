@@ -2,7 +2,6 @@ import { EtiquetaBrilho, Vazio } from '@/components/ui'
 import { AcessoPausado } from '@/features/auth'
 import { useMeuPlano } from '@/features/objetivo'
 import type { TemaTrilha } from '@/domain/trilha'
-import { ComeceAqui } from '../components/ComeceAqui'
 import { EstadoAluna } from '../components/EstadoAluna'
 import { ListaTemas } from '../components/ListaTemas'
 import { useTrilha } from '../hooks/useTrilha'
@@ -21,7 +20,7 @@ function Grupo({ titulo, temas, dia }: { titulo: string; temas: TemaTrilha[]; di
   )
 }
 
-/** Comece por aqui: dia da aluna, passos iniciais, a trilha do objetivo e a biblioteca com os outros temas. */
+/** Aulas e conteúdo: dia da aluna, a trilha do objetivo e a biblioteca com os outros temas. */
 export function TrilhaPage() {
   const trilha = useTrilha()
   const temaObjetivo = useMeuPlano().data?.tema?.id
@@ -41,7 +40,6 @@ export function TrilhaPage() {
         </div>
         <p className="text-[15px] text-suave">{t.linha}</p>
       </header>
-      <ComeceAqui />
       {dados.temas.length === 0 ? (
         <Vazio>{t.vazio}</Vazio>
       ) : (

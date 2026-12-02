@@ -27,9 +27,10 @@ export const SECOES: Secao[] = [
     nome: t.nav.comece,
     icone: 'trilha',
     telas: [
+      { para: '/app/comece', nome: t.nav.comecePorAqui, cor: 'bg-[#7fb89e]' },
       {
         para: '/app/trilha',
-        nome: t.nav.comecePorAqui,
+        nome: t.nav.aulasConteudo,
         cor: 'bg-terracota',
         tambem: ['/app/aula', '/app/cardapios', '/app/treinos', '/app/desafios'],
       },
@@ -79,7 +80,8 @@ export type ItemMenu = { para: string; nome: string; cor: string; fim?: boolean;
 /** Menu lateral do computador: lista simples, na ordem pedida, com a bolinha de cor de cada item. */
 export const MENU_LATERAL: ItemMenu[] = [
   { para: '/app', nome: t.nav.inicio, cor: '#7FB89E', fim: true },
-  { para: '/app/trilha', nome: t.nav.comecePorAqui, cor: '#F2643A' },
+  { para: '/app/comece', nome: t.nav.comecePorAqui, cor: '#4FA37E' },
+  { para: '/app/trilha', nome: t.nav.aulasConteudo, cor: '#F2643A' },
   { para: '/app/lives', nome: t.nav.lives, cor: '#E9B949', live: true },
   { para: '/app/forum', nome: t.nav.forum, cor: '#D98BA8' },
   { para: '/app/ranking', nome: t.nav.ranking, cor: '#6E9BC9' },

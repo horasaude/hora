@@ -18,7 +18,7 @@ describe('navegação da aluna', () => {
     expect(telaAtiva('/app/perfil')?.nome).toBe('Minha evolução')
     expect(telaAtiva('/app/perfil/conta')?.nome).toBe('Minha conta')
     expect(telaAtiva('/app/perfil/indique')?.nome).toBe('Minha evolução')
-    expect(telaAtiva('/app/trilha/aula/1')?.nome).toBe('Comece por aqui')
+    expect(telaAtiva('/app/trilha/aula/1')?.nome).toBe('Aulas e conteúdo')
   })
   it('o painel não é tela da aluna', () => {
     expect(secaoAtiva('/app/admin/conteudo')).toBeNull()
@@ -30,6 +30,7 @@ describe('menu lateral da aluna', () => {
     expect(MENU_LATERAL.map((i) => i.nome)).toEqual([
       'Início',
       'Comece por aqui',
+      'Aulas e conteúdo',
       'Lives',
       'Fórum',
       'Ranking',

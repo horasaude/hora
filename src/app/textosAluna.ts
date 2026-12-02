@@ -10,8 +10,9 @@ export const textosAluna = {
   nav: {
     inicio: 'Início',
     trilhas: 'Trilhas',
-    comece: 'Comece aqui',
+    comece: 'Aulas',
     comecePorAqui: 'Comece por aqui',
+    aulasConteudo: 'Aulas e conteúdo',
     temas: 'Temas',
     desafioDoMes: 'Desafio do mês',
     comunidade: 'Comunidade',

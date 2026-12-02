@@ -30,9 +30,9 @@ async function equipe(t) {
   )
   await t.comoAluna(ADMIN)
   await esperaValor(
-    'ficha lista anamnese, 5 passos do Comece e treino',
+    'ficha lista anamnese, 4 passos do Comece (avaliação primeiro) e treino',
     `select count(*)::int from public.pendencias_aluna('${ALUNA}')`,
-    7,
+    6,
   )
   await esperaValor(
     'anamnese ainda não começada',

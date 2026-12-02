@@ -10,8 +10,8 @@ import { PassosComece } from './PassosComece'
 
 const t = textos.comece
 
-/** Bloco fixo no topo até completar os 5 passos; completo, vira um link pequeno que reabre. */
-export function ComeceAqui() {
+/** Vídeo, texto e os passos iniciais; completo, vira um link pequeno que reabre (fixo: sempre aberto). */
+export function ComeceAqui({ fixo = false }: { fixo?: boolean }) {
   const comece = useComeceAqui()
   const previa = usePrevia()
   const [aberto, setAberto] = useState(false)
@@ -19,7 +19,7 @@ export function ComeceAqui() {
   const { video_url, texto } = comece.data
   const feitos = previa ? [] : comece.data.feitos
   const completo = feitos.length === ITENS_COMECE.length
-  if (completo && !aberto)
+  if (completo && !aberto && !fixo)
     return (
       <button
         type="button"
@@ -35,7 +35,7 @@ export function ComeceAqui() {
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[19px] font-bold text-verde-escuro">{t.titulo}</h2>
-          {completo && (
+          {completo && !fixo && (
             <button
               type="button"
               onClick={() => setAberto(false)}

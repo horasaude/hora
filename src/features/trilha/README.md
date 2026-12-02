@@ -10,13 +10,13 @@ Fluxo: dias 1 a 7 preparação (uma aula por dia) e "Comece por aqui"; no dia 8 
 
 | Arquivo                         | Faz                                                                                                                                                                                  |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| pages/TrilhaPage.tsx            | "Comece por aqui" com a etiqueta "Dia N", uma linha curta, primeiros passos (ComeceAqui) e a lista de temas                                                                          |
+| pages/TrilhaPage.tsx            | "Aulas e conteúdo" com a etiqueta "Dia N", uma linha curta e a lista de temas (ComecePage em /app/comece tem os passos)                                                              |
 | pages/AulaPage.tsx              | Voltar, vídeo, cabeçalho, Concluir e Próxima lado a lado, dica do check automático (YouTube), descrição, materiais e dúvidas; no computador as aulas ficam à direita                 |
 | components/ListaTemas.tsx       | Cartões dos temas: capa 16:9 com o nome, cadeado se fechado e faixa com "X de Y aulas · N dias" e Aberto, ou "Abre em N dias"/"Abre no dia N" e Em breve                             |
 | components/AbasTema.tsx         | Abas coloridas do tema com ícone (abasDoTema.ts: ids e cores); no celular rolam para o lado                                                                                          |
 | components/TopoVoltar.tsx       | Botão redondo de voltar com o título do tema (TopoVoltar) ou o texto "Voltar para o tema" (LinkVoltar); ícones em IconesTrilha.tsx                                                   |
 | components/CabecalhoAula.tsx    | Etiqueta verde "Tema · Aula N", título e "Com a profissional · N min"                                                                                                                |
-| components/ComeceAqui.tsx       | Vídeo e texto do painel e os 5 passos (PassosComece, JanelasComece); completo, vira link pequeno                                                                                     |
+| components/ComeceAqui.tsx       | Vídeo e texto do painel e os 4 passos (avaliação corporal primeiro) (PassosComece, JanelasComece); completo, vira link pequeno                                                       |
 | components/EscolhaTema.tsx      | 5 cartões com ícone, cor e frase do painel; confirmar no segundo passo                                                                                                               |
 | components/EscolhaAoAbrir.tsx   | Modal do dia 8 sem tema (fechar adia só nesta visita)                                                                                                                                |
 | components/MeuTema.tsx          | Perfil > Meu tema: trocar com aviso de que a etapa recomeça no novo tema                                                                                                             |

@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BotaoBrilho, IconeCheck } from '@/components/ui'
-import { JanelaMedida } from '@/features/evolucao'
-import { useHoje } from '@/features/checkin'
 import { ITENS_COMECE, type ItemComece } from '../api/comece.api'
 import { useMarcarComece } from '../hooks/useTrilha'
 import { textos } from '../textos'
@@ -22,21 +20,19 @@ function Marca({ feito }: { feito: boolean }) {
 
 /** Checklist do Comece por aqui: cada passo com a sua ação; feito fica verde. */
 export function PassosComece({ feitos, soVer = false }: { feitos: ItemComece[]; soVer?: boolean }) {
-  const hoje = useHoje()
   const navegar = useNavigate()
   const marcar = useMarcarComece()
-  const [janela, setJanela] = useState<'medida' | 'regras' | 'app' | null>(null)
+  const [janela, setJanela] = useState<'regras' | 'app' | null>(null)
   const fechar = (item?: ItemComece) => {
     setJanela(null)
     if (item) marcar.mutate(item)
   }
   const acao: Record<ItemComece, () => void> = {
+    avaliacao: () => navegar('/app/perfil/avaliacao'),
     perfil: () => {
       marcar.mutate('perfil')
       navegar('/app/perfil')
     },
-    medidas: () => setJanela('medida'),
-    foto: () => setJanela('medida'),
     regras: () => setJanela('regras'),
     app: () => setJanela('app'),
   }
@@ -57,11 +53,6 @@ export function PassosComece({ feitos, soVer = false }: { feitos: ItemComece[]; 
               </span>
               {!feito && !soVer && (
                 <span className="flex gap-1.5">
-                  {item === 'foto' && (
-                    <BotaoBrilho tom="cinza" tamanho="sm" onClick={() => marcar.mutate('foto')}>
-                      {t.pular}
-                    </BotaoBrilho>
-                  )}
                   <BotaoBrilho tom="escuro" tamanho="sm" onClick={acao[item]}>
                     {t.itens[item].acao}
                   </BotaoBrilho>
@@ -71,7 +62,6 @@ export function PassosComece({ feitos, soVer = false }: { feitos: ItemComece[]; 
           )
         })}
       </ul>
-      {janela === 'medida' && <JanelaMedida hoje={hoje} aoFechar={() => fechar()} />}
       {janela === 'regras' && <JanelaRegras aoFechar={() => fechar('regras')} />}
       {janela === 'app' && <JanelaApp aoFechar={() => fechar('app')} />}
     </>

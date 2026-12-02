@@ -1,22 +1,21 @@
 import { supabase } from '@/lib/supabase'
 
-export const ITENS_COMECE = ['perfil', 'medidas', 'foto', 'regras', 'app'] as const
+export const ITENS_COMECE = ['avaliacao', 'perfil', 'regras', 'app'] as const
 export type ItemComece = (typeof ITENS_COMECE)[number]
 
 export type ComeceAqui = { video_url: string | null; texto: string; feitos: ItemComece[] }
 
-/** Vídeo e texto do painel e os passos que ela já fez (medidas contam se já houver registro). */
+/** Vídeo e texto do painel e os passos que ela já fez (a avaliação conta quando há uma pronta). */
 export async function buscarComeceAqui(): Promise<ComeceAqui> {
-  const [conteudo, feitos, medidas] = await Promise.all([
+  const [conteudo, feitos, avaliacoes] = await Promise.all([
     supabase.from('comece_aqui').select('video_url, texto').maybeSingle(),
     supabase.from('comece_aqui_feitos').select('item'),
-    supabase.from('medidas').select('id, foto_path'),
+    supabase.from('avaliacoes_corporais').select('id').eq('status', 'pronta').limit(1),
   ])
   if (conteudo.error) throw conteudo.error
   if (feitos.error) throw feitos.error
   const lista = new Set((feitos.data ?? []).map((f) => f.item as ItemComece))
-  if ((medidas.data ?? []).length > 0) lista.add('medidas')
-  if ((medidas.data ?? []).some((m) => m.foto_path)) lista.add('foto')
+  if ((avaliacoes.data ?? []).length > 0) lista.add('avaliacao')
   return {
     video_url: conteudo.data?.video_url ?? null,
     texto: conteudo.data?.texto ?? '',

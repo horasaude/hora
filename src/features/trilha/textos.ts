@@ -23,15 +23,13 @@ export const textos = {
     recolher: 'Recolher',
     feito: 'Feito',
     marcar: 'Marcar como feito',
-    pular: 'Pular',
     entendi: 'Entendi',
     pronto: 'Pronto',
     fechar: 'Fechar',
     erro: 'Não deu certo agora. Tente de novo.',
     itens: {
+      avaliacao: { nome: 'Fazer a avaliação corporal', acao: 'Fazer' },
       perfil: { nome: 'Completar o perfil', acao: 'Abrir perfil' },
-      medidas: { nome: 'Registrar as medidas iniciais', acao: 'Registrar' },
-      foto: { nome: 'Foto inicial (opcional)', acao: 'Adicionar' },
       regras: { nome: 'Ler as regras de pontuação', acao: 'Ler' },
       app: { nome: 'Instalar o app no celular', acao: 'Ver como' },
     },
@@ -56,8 +54,13 @@ export const textos = {
       ],
     },
   },
-  sequencia: {
+  pagComece: {
     titulo: 'Comece por aqui',
+    linha: 'Primeiro a sua avaliação corporal. Ela é o seu ponto de partida.',
+    aulas: 'Ir para as aulas',
+  },
+  sequencia: {
+    titulo: 'Aulas e conteúdo',
     linha: 'Sua trilha vem primeiro. As outras aulas ficam abertas na biblioteca.',
     suaTrilha: 'Sua trilha',
     biblioteca: 'Biblioteca',

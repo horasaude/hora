@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Comece por aqui com a avaliação corporal
+
+- Página nova Comece por aqui (/app/comece): vídeo e texto do painel e os passos, com a avaliação corporal em primeiro (feito quando há avaliação pronta), depois perfil, regras e app. Saíram os passos de medidas e foto (a avaliação já pede peso e fotos).
+- A antiga Comece por aqui (/app/trilha) virou Aulas e conteúdo. Menu lateral: Início, Comece por aqui, Aulas e conteúdo. Barra de baixo: ícone Aulas com as duas abas.
+- Migração 20261202220000_comece_avaliacao: pendencias_de com os 4 passos novos, apontando para /app/comece.
+
 ## 2026-12-02 Termo de responsabilidade
 
 - Primeiro acesso ganhou o passo 4, Termo de responsabilidade (5 itens, aceite obrigatório). Quem já tinha entrado vê só o termo, uma vez, antes de abrir o app.
