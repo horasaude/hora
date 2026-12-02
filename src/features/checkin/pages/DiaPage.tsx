@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Carregando, ErroCarregar } from '@/components/ui'
 import { BalancoDoDia } from '../components/BalancoDoDia'
 import { CheckinHoje } from '../components/CheckinHoje'
+import { DiasAnteriores } from '../components/DiasAnteriores'
 import { ListaHabitos } from '../components/ListaHabitos'
 import { VenciODia } from '../components/VenciODia'
 import { useMeusCheckins, usePontosDoDia } from '../hooks/useCheckin'
@@ -49,9 +50,12 @@ export function DiaPage() {
             <BalancoDoDia />
             <VenciODia />
           </div>
-          <section aria-label={t.semana}>
-            <CheckinHoje semAgua />
-          </section>
+          <div className="flex flex-col gap-6">
+            <section aria-label={t.semana}>
+              <CheckinHoje semAgua />
+            </section>
+            <DiasAnteriores />
+          </div>
         </div>
       )}
     </section>

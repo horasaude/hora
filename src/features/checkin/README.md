@@ -28,3 +28,7 @@ useFazerCheckin pede a localização (src/lib/localizacao.ts) junto com o treino
 ## Balanço do dia
 
 components/BalancoDoDia.tsx (em Seu dia), hooks/useBalanco.ts, api/balanco.api.ts, textosBalanco.ts: abre às 18h; sono, fome e hábitos (salvar_balanco dá 2 pontos por hábito, uma vez por hábito por dia). Hábitos editados no painel (admin/pontos, aba Balanço do dia).
+
+## Esqueceu de marcar?
+
+components/DiasAnteriores.tsx (em Seu dia), textosAtrasados.ts: escolhe ontem, anteontem ou há 3 dias e marca Sono, Água ou Dieta (registrar_dia_atrasado). Pontos no dia marcado; fecha Venci o dia daquele dia se os 4 estiverem feitos.

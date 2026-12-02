@@ -3619,6 +3619,7 @@ export type Database = {
         }[]
       }
       sortear_vencidos: { Args: never; Returns: number }
+      registrar_dia_atrasado: { Args: { p_dia: string; p_tipo: string }; Returns: number }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string

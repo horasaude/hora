@@ -164,3 +164,16 @@ export async function salvarPreferenciasPush(
   const { error } = await supabase.from('push_inscricoes').update(campos).eq('endpoint', endpoint)
   if (error) throw error
 }
+
+/** Marca Sono, Água ou Dieta de até 3 dias atrás; devolve os pontos ganhos (0 se já estava). */
+export async function registrarDiaAtrasado(d: {
+  dia: string
+  tipo: 'sono' | 'agua' | 'dieta'
+}): Promise<number> {
+  const { data, error } = await supabase.rpc('registrar_dia_atrasado', {
+    p_dia: d.dia,
+    p_tipo: d.tipo,
+  })
+  if (error) throw error
+  return data ?? 0
+}

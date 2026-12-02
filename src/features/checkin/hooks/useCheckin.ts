@@ -10,6 +10,7 @@ import {
   meusPontosDoDia,
   pontosDaSemana,
   registrarAgua,
+  registrarDiaAtrasado,
   verificarTreino,
   type NovoCheckin,
 } from '../api/checkin.api'
@@ -94,3 +95,14 @@ export function useRegistrarAgua() {
 
 export const usePontosDoDia = () =>
   useQuery({ queryKey: ['pontos-do-dia'], queryFn: meusPontosDoDia })
+
+/** Marca um hábito de até 3 dias atrás e atualiza quadro, pontos e ranking. */
+export function useRegistrarDiaAtrasado() {
+  const cliente = useQueryClient()
+  return useMutation({
+    mutationFn: registrarDiaAtrasado,
+    onSuccess: () => {
+      for (const chave of ATUALIZAR) cliente.invalidateQueries({ queryKey: [chave] })
+    },
+  })
+}
