@@ -66,8 +66,8 @@ export function InicioPage() {
           padrao={<Cartao className="text-sm text-tinta">{textos.semAcesso}</Cartao>}
         />
       ) : (
-        <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-7">
-          <div className="flex flex-col gap-5">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-7">
+          <div className="flex min-w-0 flex-col gap-5">
             <CartaoMeuPlano />
             <CartaoPontos />
             <PedidoDaEquipe />
@@ -76,7 +76,7 @@ export function InicioPage() {
             <ResumoDoDia />
             <Continue />
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5">
             <CartaoDesafioAtivo hoje={hoje} temaId={tema?.id ?? null} />
             <ProximaLive />
             <ChamadaIndicar />

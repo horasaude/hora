@@ -37,9 +37,9 @@ export function LinkBrilho({
 export function EtiquetaBrilho({ tom, children }: { tom: TomBrilho; children: ReactNode }) {
   return (
     <span
-      className={`brilho ${classeTom(tom)} inline-flex items-center rounded-full px-2.5 py-[3px] text-[11px] leading-tight font-bold whitespace-nowrap`}
+      className={`brilho ${classeTom(tom)} inline-flex max-w-full items-center rounded-full px-2.5 py-[3px] text-[11px] leading-tight font-bold whitespace-nowrap`}
     >
-      {children}
+      <span className="min-w-0 truncate">{children}</span>
     </span>
   )
 }

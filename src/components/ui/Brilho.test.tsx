@@ -23,6 +23,6 @@ describe('componentes do estilo brilho', () => {
     )
     expect(screen.getByRole('button', { name: 'Treino' })).toHaveClass('brilho', 'brilho-coral')
     expect(screen.getByRole('button', { name: 'Treino' })).toHaveAttribute('type', 'button')
-    expect(screen.getByText('Rascunho')).toHaveClass('brilho', 'brilho-cinza')
+    expect(screen.getByText('Rascunho').parentElement).toHaveClass('brilho', 'brilho-cinza')
   })
 })
