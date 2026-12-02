@@ -2,6 +2,12 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Proteções do treino (como o START 30)
+
+- Progresso do treino guardado no aparelho: sair e voltar continua de onde parou no mesmo dia.
+- Desfazer só a última série; cancelar o início sem querer; no fim mostra quanto durou e avisa se foi rápido demais (menos da metade do previsto).
+- Treino finalizado não se refaz no mesmo dia; dá para retomar uma vez (retomar_treino e gatilho treinos_feitos_protege, migração 20261202150000; treinos_feitos.iniciado_em e retomado_em).
+
 ## 2026-12-02 Conferência dos stories no painel
 
 - Pontos > aba Stories: stories no ar em grade; abrir mostra foto, legenda e comentários; Ocultar story (com motivo) estorna os pontos pelo ocultar_story; cada comentário tem Ocultar. Sem migração nova.

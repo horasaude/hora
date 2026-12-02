@@ -1,85 +1,50 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { AvisoErro, Voltar } from '@/components/ui'
-import { letraCombinado, parceiros } from '@/domain/combinados'
-import { seriesDoItem } from '@/domain/series'
-import { contarSeries, progressoDoTreino } from '@/domain/treinos'
+import { Voltar } from '@/components/ui'
+import type { ProgressoTreino } from '@/domain/execucaoTreino'
 import type { TreinoCompleto } from '../api/treinos.api'
-import { Concluido } from '../components/Concluido'
-import { Navegacao, Topo } from '../components/ControlesTreino'
-import { Descanso } from '../components/Descanso'
 import { Estado } from '../components/Estado'
-import { PassoExercicio, PassoTexto } from '../components/PassoExercicio'
-import { useExecucao } from '../hooks/useExecucao'
+import { Execucao } from '../components/Execucao'
+import { TreinoFinalizado } from '../components/TreinoFinalizado'
+import { useFeitoHoje, useRetomar } from '../hooks/useFeitoHoje'
 import { useVoltarTreinos } from '../hooks/useLinkTreino'
-import { useRegistrarFeito, useTreino } from '../hooks/useTreinos'
+import { useTreino } from '../hooks/useTreinos'
 import { usePreviaTreinos } from '../previa'
+import { hoje, lerProgresso } from '../progressoLocal'
 import { textos } from '../textos'
 
-const t = textos.execucao
-
-/** Letra no bi-set e os nomes dos parceiros (null quando o exercício está sozinho). */
-function combinadoDe(treino: TreinoCompleto, i: number) {
-  const letra = letraCombinado(treino.itens, i)
-  if (!letra) return null
-  return {
-    letra,
-    com: parceiros(treino.itens, i).map((j) => treino.itens[j]?.exercicio.nome ?? ''),
-  }
-}
-
-function Passo({ x, treino }: { x: ReturnType<typeof useExecucao>; treino: TreinoCompleto }) {
-  const p = x.passo
-  if (!p) return null
-  if (p.tipo !== 'exercicio') return <PassoTexto titulo={t[p.tipo]} texto={p.texto} />
-  return (
-    <PassoExercicio
-      item={p.item}
-      aerobico={treino.categoria === 'aerobico'}
-      combinado={combinadoDe(treino, p.indice)}
-      feitas={x.marcadas[String(p.indice)] ?? 0}
-      aoTocar={(s) =>
-        x.tocarSerie(
-          p.indice,
-          s,
-          seriesDoItem(p.item)[s]?.descanso_segundos ?? p.item.descanso_segundos,
-        )
-      }
-    />
-  )
-}
-
-function Execucao({ treino, voltar }: { treino: TreinoCompleto; voltar: string }) {
-  const previa = usePreviaTreinos()
-  const x = useExecucao(treino)
-  const registrar = useRegistrarFeito()
-  const [som, setSom] = useState(true)
-  const porItem = treino.itens.map((i) => seriesDoItem(i).length)
-  const series = progressoDoTreino(x.marcadas, porItem)
-  const pct = Math.max(series, Math.round((x.atual / Math.max(1, x.passos.length)) * 100))
-  if (x.concluido)
+/** Antes de começar: treino já finalizado hoje abre a tela de Retomar; senão continua de onde parou. */
+function Portao({ treino, voltar }: { treino: TreinoCompleto; voltar: string }) {
+  const previa = Boolean(usePreviaTreinos())
+  const feito = useFeitoHoje(treino.id, !previa)
+  const retomar = useRetomar(treino.id)
+  const [retomado, setRetomado] = useState<ProgressoTreino | null>(null)
+  const [salvo] = useState(() => (previa ? null : lerProgresso(treino.id)))
+  if (!previa && feito.isPending) return <Estado tipo="carregando" />
+  if (!previa && feito.isError) return <Estado tipo="erro" tentar={() => feito.refetch()} />
+  if (!previa && feito.data?.concluido && !retomado)
     return (
-      <Concluido voltar={voltar} previa={Boolean(previa)} {...contarSeries(x.marcadas, porItem)} />
-    )
-  const concluir = () =>
-    previa
-      ? x.concluir()
-      : registrar.mutate({ treino: treino.id, series: x.marcadas }, { onSuccess: x.concluir })
-  return (
-    <div className="flex flex-col gap-5">
-      <Topo
+      <TreinoFinalizado
         voltar={voltar}
-        passo={t.passo(x.atual + 1, x.passos.length)}
-        pct={pct}
-        nome={treino.nome}
+        retomado={feito.data.retomado}
+        ocupado={retomar.isPending}
+        erro={retomar.isError}
+        retomar={() =>
+          retomar.mutate(undefined, {
+            onSuccess: (marcadas) =>
+              setRetomado({ dia: hoje(), inicio: Date.now(), atual: 0, marcadas }),
+          })
+        }
       />
-      <Passo x={x} treino={treino} />
-      {x.descanso && (
-        <Descanso d={x.descanso} som={som} aoMudarSom={setSom} aoFechar={x.fecharDescanso} />
-      )}
-      <AvisoErro texto={registrar.isError ? t.erroSalvar : null} />
-      <Navegacao x={x} concluir={concluir} ocupado={registrar.isPending} />
-    </div>
+    )
+  return (
+    <Execucao
+      key={retomado ? 'retomado' : 'novo'}
+      treino={treino}
+      voltar={voltar}
+      previa={previa}
+      inicial={retomado ?? salvo}
+    />
   )
 }
 
@@ -102,7 +67,7 @@ export function ExecucaoPage() {
       ) : !treino.data ? (
         <Estado tipo="vazio" texto={textos.semRotina} />
       ) : (
-        <Execucao treino={treino.data} voltar={voltar} />
+        <Portao treino={treino.data} voltar={voltar} />
       )}
     </div>
   )

@@ -66,8 +66,8 @@ export function useFeitosDoMes() {
 export function useRegistrarFeito() {
   const cliente = useQueryClient()
   return useMutation({
-    mutationFn: (d: { treino: string; series: Record<string, number> }) =>
-      registrarFeito(d.treino, d.series),
+    mutationFn: (d: { treino: string; series: Record<string, number>; inicio: number }) =>
+      registrarFeito(d.treino, d.series, d.inicio),
     onSuccess: () => cliente.invalidateQueries({ queryKey: ['treinos-feitos'] }),
   })
 }

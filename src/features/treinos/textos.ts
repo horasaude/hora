@@ -64,6 +64,14 @@ export const textos = {
     som: 'Aviso sonoro',
     semVideo: 'Vídeo de demonstração em breve',
     erroSalvar: 'Não foi possível registrar o treino. Tente de novo.',
+    cancelar: 'Iniciei sem querer: cancelar o início',
+  },
+  finalizado: {
+    titulo: 'Esse treino já foi finalizado hoje',
+    retomar: 'Retomar treino',
+    texto: 'Ele continua de onde parou. Dá para retomar uma vez só.',
+    jaRetomado: 'Esse treino já foi retomado uma vez hoje.',
+    erro: 'Não deu para retomar. Tente de novo.',
   },
   concluido: {
     titulo: 'Treino concluído',
@@ -72,6 +80,9 @@ export const textos = {
     fechar: 'Fechar',
     series: (f: number, t: number) => `Você fez ${f} de ${t} séries.`,
     semPontos: 'Sem pontos: menos da metade das séries.',
+    durou: (m: number) => `O treino durou ${m} min.`,
+    rapido: (m: number) =>
+      `Esse treino foi bem mais rápido que o esperado (cerca de ${m} min). Faça as séries com calma.`,
   },
   ficha: {
     descanso: (s: number) => `descanso ${s} s`,

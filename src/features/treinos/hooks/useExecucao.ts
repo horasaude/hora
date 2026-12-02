@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { iniciarDescanso, type Descanso } from '@/domain/cronometro'
+import { duracaoMinutos, tocarNaSerie, type ProgressoTreino } from '@/domain/execucaoTreino'
 import type { SeriesMarcadas } from '@/domain/treinos'
 import type { ExercicioDoTreino, TreinoCompleto } from '../api/treinos.api'
+import { apagarProgresso, hoje, salvarProgresso } from '../progressoLocal'
 
 export type Passo =
   | { tipo: 'orientacoes' | 'aquecimento' | 'alongamento'; texto: string }
@@ -17,22 +19,38 @@ export function montarPassos(t: TreinoCompleto): Passo[] {
   return passos
 }
 
-/** Estado do treino em execução: passo atual, séries marcadas e o descanso aberto. */
-export function useExecucao(treino: TreinoCompleto) {
-  const [passos] = useState(() => montarPassos(treino))
-  const [atual, setAtual] = useState(() => {
-    const pedido = Number(new URLSearchParams(window.location.search).get('passo'))
-    return Number.isInteger(pedido) && pedido > 0 ? Math.min(pedido, passos.length - 1) : 0
-  })
-  const [marcadas, setMarcadas] = useState<SeriesMarcadas>({})
-  const [descanso, setDescanso] = useState<Descanso | null>(null)
-  const [concluido, setConcluido] = useState(false)
+function passoPedido(total: number): number | null {
+  const pedido = Number(new URLSearchParams(window.location.search).get('passo'))
+  return Number.isInteger(pedido) && pedido > 0 ? Math.min(pedido, total - 1) : null
+}
 
-  /** Toca na bolinha: marca até ela (ou desmarca a última) e abre o descanso ao marcar. */
+/**
+ * Estado do treino em execução: passo atual, séries marcadas, início e o descanso aberto.
+ * Com `guardar`, o progresso fica no aparelho e continua de onde parou no mesmo dia.
+ */
+export function useExecucao(
+  treino: TreinoCompleto,
+  inicial: ProgressoTreino | null,
+  guardar: boolean,
+) {
+  const [passos] = useState(() => montarPassos(treino))
+  const [atual, setAtual] = useState(() => passoPedido(passos.length) ?? inicial?.atual ?? 0)
+  const [marcadas, setMarcadas] = useState<SeriesMarcadas>(() => inicial?.marcadas ?? {})
+  const [inicio] = useState(() => inicial?.inicio ?? Date.now())
+  const [descanso, setDescanso] = useState<Descanso | null>(null)
+  const [fim, setFim] = useState<number | null>(null)
+  const concluido = fim !== null
+
+  useEffect(() => {
+    if (guardar && !concluido) salvarProgresso(treino.id, { dia: hoje(), inicio, atual, marcadas })
+  }, [guardar, concluido, treino.id, inicio, atual, marcadas])
+
+  /** Toca na bolinha: marca até ela ou desfaz só a última feita; abre o descanso ao marcar. */
   const tocarSerie = (indice: number, serie: number, descansoSegundos: number) => {
     const chave = String(indice)
     const feitas = marcadas[chave] ?? 0
-    const novo = serie < feitas ? serie : serie + 1
+    const novo = tocarNaSerie(feitas, serie)
+    if (novo === null) return
     setMarcadas({ ...marcadas, [chave]: novo })
     if (novo > feitas) setDescanso(iniciarDescanso(descansoSegundos, Date.now()))
   }
@@ -45,6 +63,8 @@ export function useExecucao(treino: TreinoCompleto) {
     atual,
     passo: passos[atual],
     marcadas,
+    inicio,
+    nadaFeito: Object.values(marcadas).every((n) => !n),
     descanso,
     fecharDescanso: () => setDescanso(null),
     tocarSerie,
@@ -52,6 +72,11 @@ export function useExecucao(treino: TreinoCompleto) {
     proximo: () => ir(1),
     ultimo: atual === passos.length - 1,
     concluido,
-    concluir: () => setConcluido(true),
+    minutos: fim === null ? 0 : duracaoMinutos(inicio, fim),
+    concluir: () => {
+      apagarProgresso(treino.id)
+      setFim(Date.now())
+    },
+    cancelar: () => apagarProgresso(treino.id),
   }
 }

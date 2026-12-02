@@ -46,14 +46,39 @@ export async function listarFeitos(desde: string): Promise<Feito[]> {
 export async function registrarFeito(
   treino: string,
   series: Record<string, number>,
+  inicio: number,
 ): Promise<void> {
-  const { error } = await supabase
-    .from('treinos_feitos')
-    .upsert(
-      { treino_id: treino, series, concluido_em: new Date().toISOString() },
-      { onConflict: 'perfil_id,treino_id,data' },
-    )
+  const { error } = await supabase.from('treinos_feitos').upsert(
+    {
+      treino_id: treino,
+      series,
+      iniciado_em: new Date(inicio).toISOString(),
+      concluido_em: new Date().toISOString(),
+    },
+    { onConflict: 'perfil_id,treino_id,data' },
+  )
   if (error) throw error
+}
+
+export type FeitoHoje = { concluido: boolean; retomado: boolean }
+
+/** Situação do treino hoje: já finalizado e se já foi retomado (null se ainda não registrou). */
+export async function buscarFeitoHoje(treino: string, dia: string): Promise<FeitoHoje | null> {
+  const { data, error } = await supabase
+    .from('treinos_feitos')
+    .select('concluido_em, retomado_em')
+    .eq('treino_id', treino)
+    .eq('data', dia)
+    .maybeSingle()
+  if (error) throw error
+  return data && { concluido: data.concluido_em !== null, retomado: data.retomado_em !== null }
+}
+
+/** Retoma o treino finalizado hoje (uma vez só, regra no banco); devolve as séries feitas. */
+export async function retomarTreino(treino: string): Promise<Record<string, number>> {
+  const { data, error } = await supabase.rpc('retomar_treino', { p_treino: treino })
+  if (error) throw error
+  return (data ?? {}) as Record<string, number>
 }
 
 export async function salvarPreferencias(d: {

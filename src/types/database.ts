@@ -2956,7 +2956,9 @@ export type Database = {
           created_at: string
           data: string
           id: string
+          iniciado_em: string | null
           perfil_id: string
+          retomado_em: string | null
           series: Json
           treino_id: string
         }
@@ -2965,7 +2967,9 @@ export type Database = {
           created_at?: string
           data?: string
           id?: string
+          iniciado_em?: string | null
           perfil_id?: string
+          retomado_em?: string | null
           series?: Json
           treino_id: string
         }
@@ -2974,7 +2978,9 @@ export type Database = {
           created_at?: string
           data?: string
           id?: string
+          iniciado_em?: string | null
           perfil_id?: string
+          retomado_em?: string | null
           series?: Json
           treino_id?: string
         }
@@ -3501,6 +3507,7 @@ export type Database = {
       }
       remover_profissional: { Args: { p_perfil: string }; Returns: undefined }
       resumo_treinos: { Args: never; Returns: Json }
+      retomar_treino: { Args: { p_treino: string }; Returns: Json }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }
         Returns: string
