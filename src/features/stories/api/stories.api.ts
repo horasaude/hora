@@ -90,3 +90,17 @@ export async function denunciarStory(id: string) {
   const { error } = await supabase.rpc('denunciar_story', { p_story: id })
   if (error) throw error
 }
+
+export type PerfilTurma = { nome: string; foto: string | null; bio: string | null }
+
+/** Nome, foto e bio de uma colega (para quem tem acesso). */
+export async function buscarPerfilTurma(perfil: string): Promise<PerfilTurma | null> {
+  const { data, error } = await supabase.rpc('perfil_da_turma', { p_perfil: perfil })
+  if (error) throw error
+  const p = data?.[0]
+  if (!p) return null
+  const foto = p.avatar_path
+    ? ((await linksDasFotos('avatares', [p.avatar_path])).get(p.avatar_path) ?? null)
+    : null
+  return { nome: p.nome, foto, bio: p.bio }
+}

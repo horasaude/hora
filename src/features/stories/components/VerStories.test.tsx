@@ -12,6 +12,7 @@ const api = vi.hoisted(() => ({
   buscarComentarios: vi.fn(),
   comentarStory: vi.fn(),
   denunciarStory: vi.fn(),
+  buscarPerfilTurma: vi.fn(),
 }))
 vi.mock('../api/stories.api', () => api)
 
@@ -82,5 +83,13 @@ describe('VerStories', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Denunciar' }).at(-1) as HTMLElement)
     await waitFor(() => expect(api.denunciarStory.mock.calls[0]?.[0]).toBe('2'))
     await waitFor(() => expect(aoFechar).toHaveBeenCalled())
+  })
+
+  it('tocar no nome abre o perfil da colega com a bio', async () => {
+    api.buscarPerfilTurma.mockResolvedValue({ nome: 'Ana', foto: null, bio: 'Mãe de 2' })
+    abrir()
+    fireEvent.click(screen.getByRole('button', { name: 'Ver o perfil de Ana' }))
+    expect(await screen.findByText('Mãe de 2')).toBeTruthy()
+    expect(api.buscarPerfilTurma.mock.calls[0]?.[0]).toBe('ana')
   })
 })

@@ -18,15 +18,19 @@ export async function linkAvatar(caminho: string | null): Promise<string | null>
   return (await linksDasFotos('avatares', [caminho])).get(caminho) ?? null
 }
 
-export type EdicaoPerfil = { apelido: string; arquivo?: File | null }
+export type EdicaoPerfil = { apelido: string; bio: string; arquivo?: File | null }
 
-/** Grava apelido e, se veio, a foto nova (comprimida) na pasta dela. */
+/** Grava apelido, bio e, se veio, a foto nova (comprimida) na pasta dela. */
 export async function salvarPerfil(d: EdicaoPerfil): Promise<void> {
   const id = await minhaPasta()
   const avatar_path = d.arquivo ? await subirFoto('avatares', 'avatar', d.arquivo) : undefined
   const { error } = await supabase
     .from('perfis')
-    .update({ apelido: d.apelido, ...(avatar_path ? { avatar_path } : {}) })
+    .update({
+      apelido: d.apelido,
+      bio: d.bio.trim() || null,
+      ...(avatar_path ? { avatar_path } : {}),
+    })
     .eq('id', id)
   if (error) throw error
 }

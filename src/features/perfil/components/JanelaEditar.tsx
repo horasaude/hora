@@ -12,20 +12,53 @@ const t = textos.config
 const mensagemDoErro = (houve: boolean, erro: unknown) =>
   houve ? (apelidoEmUso(erro) ? textos.apelidoEmUso : textos.erroSalvar) : null
 
-type Props = { nome: string; apelido: string; avatar: string | null; aoFechar: () => void }
+type Props = {
+  nome: string
+  apelido: string
+  bio: string
+  avatar: string | null
+  aoFechar: () => void
+}
 
-/** Editar apelido e foto de perfil (foto comprimida; aparece no pódio do ranking para quem tem acesso). */
-export function JanelaEditar({ nome, apelido, avatar, aoFechar }: Props) {
+function Campo(p: {
+  id: string
+  rotulo: string
+  valor: string
+  max: number
+  dica?: string
+  largo?: boolean
+  aoMudar: (v: string) => void
+}) {
+  return (
+    <div className={`flex flex-col gap-1 text-sm ${p.largo ? 'sm:col-span-2' : ''}`}>
+      <label htmlFor={p.id} className="font-bold">
+        {p.rotulo}
+      </label>
+      <input
+        id={p.id}
+        value={p.valor}
+        maxLength={p.max}
+        placeholder={p.dica}
+        onChange={(e) => p.aoMudar(e.target.value)}
+        className="min-h-11 rounded-xl border border-linha bg-white px-4 focus:border-ora focus:outline-none"
+      />
+    </div>
+  )
+}
+
+/** Editar apelido, bio (a turma vê ao tocar no nome) e foto de perfil (foto comprimida; aparece no pódio do ranking para quem tem acesso). */
+export function JanelaEditar({ nome, apelido, bio, avatar, aoFechar }: Props) {
   const id = useId()
   const salvar = useSalvarPerfil()
   const [valor, setValor] = useState(apelido)
+  const [textoBio, setTextoBio] = useState(bio)
   const [arquivo, setArquivo] = useState<File | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
   const enviar = () => {
     const r = esquemaApelido.safeParse(valor)
     if (!r.success) return setAviso(r.error.issues[0]?.message ?? textos.erroSalvar)
     setAviso(null)
-    salvar.mutate({ apelido: r.data, arquivo }, { onSuccess: aoFechar })
+    salvar.mutate({ apelido: r.data, bio: textoBio, arquivo }, { onSuccess: aoFechar })
   }
   return (
     <Janela
@@ -41,18 +74,7 @@ export function JanelaEditar({ nome, apelido, avatar, aoFechar }: Props) {
       }
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-1 text-sm">
-          <label htmlFor={`${id}-apelido`} className="font-bold">
-            {t.apelido}
-          </label>
-          <input
-            id={`${id}-apelido`}
-            value={valor}
-            maxLength={20}
-            onChange={(e) => setValor(e.target.value)}
-            className="min-h-11 rounded-xl border border-linha bg-white px-4 focus:border-ora focus:outline-none"
-          />
-        </div>
+        <Campo id={`${id}-apelido`} rotulo={t.apelido} valor={valor} max={20} aoMudar={setValor} />
         <div className="flex items-center gap-3 text-sm">
           <Avatar nome={nome} caminho={avatar} tamanho="size-14" />
           <div className="flex flex-col gap-1">
@@ -67,6 +89,15 @@ export function JanelaEditar({ nome, apelido, avatar, aoFechar }: Props) {
             {arquivo && <span className="text-[13px] text-suave">{arquivo.name}</span>}
           </div>
         </div>
+        <Campo
+          id={`${id}-bio`}
+          rotulo={t.bio}
+          valor={textoBio}
+          max={120}
+          dica={t.bioDica}
+          largo
+          aoMudar={setTextoBio}
+        />
       </div>
       <AvisoErro texto={aviso ?? mensagemDoErro(salvar.isError, salvar.error)} />
     </Janela>

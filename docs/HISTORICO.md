@@ -2,6 +2,11 @@
 
 Entradas mais novas no topo. Cada entrada: data, branch, o que foi feito, arquivos principais, pendências.
 
+## 2026-12-02 Perfil com bio
+
+- Minha conta > Editar apelido, foto e bio: frase de até 120 letras para a turma.
+- No story, tocar no nome da colega abre o cartão com foto, nome e bio (perfil_da_turma, só para quem tem acesso). Migração 20261202180000_perfil_bio.
+
 ## 2026-12-02 Denunciar story
 
 - No story de outra aluna, botão Denunciar com confirmação; o story some para quem denunciou. Painel > Pontos > Stories mostra a etiqueta com o número de denúncias.

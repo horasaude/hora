@@ -86,8 +86,10 @@ export const textos = {
   },
   config: {
     titulo: 'Configurações',
-    editar: 'Editar apelido e foto',
-    janela: 'Apelido e foto',
+    editar: 'Editar apelido, foto e bio',
+    janela: 'Apelido, foto e bio',
+    bio: 'Bio para a turma',
+    bioDica: 'Ex.: Nutricionista e mãe de 2',
     apelido: 'Apelido no ranking',
     foto: 'Foto de perfil',
     escolherFoto: 'Escolher foto',

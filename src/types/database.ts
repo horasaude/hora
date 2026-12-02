@@ -2372,6 +2372,7 @@ export type Database = {
       }
       perfis: {
         Row: {
+          bio: string | null
           desenvolvedora: boolean
           acesso_fim_em: string | null
           acesso_inicio_em: string | null
@@ -2399,6 +2400,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          bio?: string | null
           desenvolvedora?: boolean
           acesso_fim_em?: string | null
           acesso_inicio_em?: string | null
@@ -2426,6 +2428,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          bio?: string | null
           desenvolvedora?: boolean
           acesso_fim_em?: string | null
           acesso_inicio_em?: string | null
@@ -3549,6 +3552,10 @@ export type Database = {
       denuncias_stories: {
         Args: never
         Returns: { denuncias: number; story_id: string }[]
+      }
+      perfil_da_turma: {
+        Args: { p_perfil: string }
+        Returns: { avatar_path: string | null; bio: string | null; nome: string }[]
       }
       salvar_alimento: {
         Args: { p_alimento: Json; p_medidas: Json }

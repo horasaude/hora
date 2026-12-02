@@ -85,6 +85,7 @@ export function Configuracoes() {
         <JanelaEditar
           nome={p.nome || p.apelido || ''}
           apelido={p.apelido ?? ''}
+          bio={p.bio ?? ''}
           avatar={p.avatar_path}
           aoFechar={() => setJanela(null)}
         />
