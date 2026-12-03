@@ -10,7 +10,8 @@ type Props = {
   porDia: Record<string, Habito[]>
   carregando: boolean
   ganho: Ganho | null
-  aoTocar: (tipo: Habito, comFoto: boolean) => void
+  /** Sem aoTocar, a grade é só para ver a semana. */
+  aoTocar?: (tipo: Habito, comFoto: boolean) => void
 }
 
 function Celula({
@@ -129,7 +130,7 @@ export function GradeSemana({ dias, hoje, porDia, carregando, ganho, aoTocar }: 
                     <Celula
                       feito={(porDia[d] ?? []).includes(h.id)}
                       ehHoje={d === hoje}
-                      automatico={h.auto}
+                      automatico={h.auto || !aoTocar}
                       futuro={d > hoje}
                       rotulo={textos.dia(
                         h.nome,
@@ -137,7 +138,7 @@ export function GradeSemana({ dias, hoje, porDia, carregando, ganho, aoTocar }: 
                         (porDia[d] ?? []).includes(h.id),
                       )}
                       desligado={carregando}
-                      aoTocar={() => aoTocar(h.id, h.foto)}
+                      aoTocar={() => aoTocar?.(h.id, h.foto)}
                     />
                   </span>
                   {d === hoje && ganho?.tipo === h.id && (

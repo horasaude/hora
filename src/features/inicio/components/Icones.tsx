@@ -11,9 +11,10 @@ const traco = {
   'aria-hidden': true,
 }
 
-export const IconeSino = ({ className = 'size-5' }: P) => (
+export const IconeConta = ({ className = 'size-5' }: P) => (
   <svg {...traco} className={className}>
-    <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16ZM10 20.5a2.2 2.2 0 0 0 4 0" />
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5 20c.9-3.6 3.7-5.6 7-5.6s6.1 2 7 5.6" />
   </svg>
 )
 

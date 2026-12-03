@@ -12,7 +12,7 @@ export const textosAluna = {
     trilhas: 'Trilhas',
     comece: 'Aulas',
     comecePorAqui: 'Comece por aqui',
-    aulasConteudo: 'Aulas e conteúdo',
+    aulasConteudo: 'Aulas e materiais',
     temas: 'Temas',
     desafioDoMes: 'Desafio do mês',
     comunidade: 'Comunidade',

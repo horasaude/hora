@@ -39,7 +39,7 @@ export const textos = {
   secoes: { evolucao: 'Minha evolução', antesDepois: 'Antes e depois' },
   menu: {
     rotulo: 'Mais opções',
-    avaliacoes: 'Avaliações',
+    avaliacoes: 'Questionário Anamnese',
     indique: 'Indique e ganhe',
     medidas: 'Minhas medidas',
     instalar: 'Instalar o app',

@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { JanelaMinhasMedidas } from '@/features/evolucao'
 import { textos } from '../textos'
-import { IconeCelular, IconePrancheta, IconePresente, IconeRegua, IconeSeta } from './IconesPerfil'
+import { IconeCelular, IconePrancheta, IconePresente, IconeSeta } from './IconesPerfil'
 import { JanelaInstalar } from './JanelaInstalar'
 
 const t = textos.menu
@@ -23,7 +22,7 @@ function Conteudo({ icone, cor, nome }: { icone: ReactNode; cor: string; nome: s
 
 /** Menu do perfil: Avaliações, Indique e ganhe, Minhas medidas, Instalar o app e Minha conta. */
 export function MenuPerfil() {
-  const [janela, setJanela] = useState<'medidas' | 'instalar' | null>(null)
+  const [janela, setJanela] = useState<'instalar' | null>(null)
   const fechar = () => setJanela(null)
   return (
     <nav aria-label={t.rotulo}>
@@ -47,15 +46,6 @@ export function MenuPerfil() {
           </Link>
         </li>
         <li>
-          <button type="button" className={item} onClick={() => setJanela('medidas')}>
-            <Conteudo
-              icone={<IconeRegua />}
-              cor="bg-ora-suave text-verde-escuro"
-              nome={t.medidas}
-            />
-          </button>
-        </li>
-        <li>
           <button type="button" className={item} onClick={() => setJanela('instalar')}>
             <Conteudo
               icone={<IconeCelular />}
@@ -65,7 +55,6 @@ export function MenuPerfil() {
           </button>
         </li>
       </ul>
-      {janela === 'medidas' && <JanelaMinhasMedidas aoFechar={fechar} />}
       {janela === 'instalar' && <JanelaInstalar aoFechar={fechar} />}
     </nav>
   )

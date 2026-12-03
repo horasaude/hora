@@ -109,7 +109,7 @@ export const textos = {
     titulo: 'Sua curva de peso',
     vazio: 'Registre seu peso para começar a ver sua curva.',
     balanca: 'Tenha uma balança em casa e se pese uma vez por semana, no mesmo horário, em jejum.',
-    pesei: 'Me pesei hoje',
+    pesei: 'Fazer avaliação corporal',
   },
   grupo: {
     titulo: 'Grupo do WhatsApp',

@@ -1,4 +1,3 @@
-import { LinkBrilho } from '@/components/ui'
 import { ComeceAqui } from '../components/ComeceAqui'
 import { textos } from '../textos'
 
@@ -15,9 +14,6 @@ export function ComecePage() {
         <p className="text-[15px] text-suave">{t.linha}</p>
       </header>
       <ComeceAqui fixo />
-      <LinkBrilho to="/app/trilha" tom="cinza" className="self-start">
-        {t.aulas}
-      </LinkBrilho>
     </section>
   )
 }

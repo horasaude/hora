@@ -33,7 +33,7 @@ function Topo({ numero }: { numero: number | null }) {
   )
 }
 
-/** Check-in da semana como a planilha da Laís: seis hábitos de segunda a domingo; marca só hoje. semAgua: na tela Seu dia, onde a Água já está na lista. */
+/** Check-in da semana como a planilha da Laís: seis hábitos de segunda a domingo; marca só hoje. semAgua: na tela Seu dia, onde a Água e os hábitos já estão na lista e a grade fica só para ver. */
 export function CheckinHoje({ semAgua = false }: { semAgua?: boolean }) {
   const meus = useMeusCheckins()
   const fazer = useFazerCheckin()
@@ -69,7 +69,7 @@ export function CheckinHoje({ semAgua = false }: { semAgua?: boolean }) {
           porDia={meus.data?.porDia ?? {}}
           carregando={meus.isPending}
           ganho={ganho}
-          aoTocar={tocar}
+          aoTocar={semAgua ? undefined : tocar}
         />
       )}
       <LegendaHabitos />

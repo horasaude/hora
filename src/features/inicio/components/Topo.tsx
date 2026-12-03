@@ -3,7 +3,7 @@ import { Retrato } from '@/components/ui'
 import { useMeuPerfil } from '@/features/auth'
 import { useLugarNoPodio, useRetratos } from '@/features/ranking'
 import { textos } from '../textos'
-import { IconeSino } from './Icones'
+import { IconeConta } from './Icones'
 
 /** Foto de perfil (ou a inicial), com a coroinha se ela estiver no pódio do mês. */
 function FotoComCoroa({ nome }: { nome: string }) {
@@ -36,7 +36,7 @@ export function Topo({ nome, dia }: { nome: string; dia: number | null }) {
         aria-label={textos.topo.sino}
         className="grid size-10 shrink-0 place-items-center rounded-full border border-linha bg-white text-verde-escuro shadow-painel transition hover:bg-areia"
       >
-        <IconeSino />
+        <IconeConta />
       </Link>
     </header>
   )

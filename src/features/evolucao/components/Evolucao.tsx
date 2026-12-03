@@ -1,20 +1,16 @@
 import { useState } from 'react'
-import { Abas, BotaoBrilho, Carregando, Cartao, ErroCarregar } from '@/components/ui'
-import { useHoje } from '@/features/checkin'
+import { Abas, Carregando, Cartao, ErroCarregar, LinkBrilho } from '@/components/ui'
 import { CAMPOS_MEDIDA, type CampoMedida } from '../api/medidas.api'
 import { useMedidas } from '../hooks/useMedidas'
 import { textos } from '../textos'
 import { GraficoLinha } from './GraficoLinha'
-import { JanelaMedida } from './JanelaMedida'
 import { ListaMedidas } from './ListaMedidas'
 
 const t = textos.evolucao
 
-/** Minha evolução: gráfico por medida, lista dos registros (comLista) e o botão de registrar. */
+/** Minha evolução: gráfico por medida, lista dos registros (comLista) e o atalho para a avaliação corporal. */
 export function Evolucao({ comLista = true }: { comLista?: boolean }) {
-  const hoje = useHoje()
   const medidas = useMedidas()
-  const [abrir, setAbrir] = useState(false)
   const [escolhido, setEscolhido] = useState<CampoMedida | null>(null)
   const lista = medidas.data ?? []
   const comDados = CAMPOS_MEDIDA.filter((c) => lista.some((m) => m[c] !== null))
@@ -31,9 +27,9 @@ export function Evolucao({ comLista = true }: { comLista?: boolean }) {
           <h2 className="text-[19px] font-bold text-verde-escuro">{t.titulo}</h2>
           <p className="text-[13px] text-suave">{t.privado}</p>
         </div>
-        <BotaoBrilho tom="escuro" onClick={() => setAbrir(true)}>
+        <LinkBrilho tom="escuro" to="/app/perfil/avaliacao">
           {t.novo}
-        </BotaoBrilho>
+        </LinkBrilho>
       </div>
       {medidas.isPending ? (
         <Carregando texto={textos.carregando} />
@@ -67,7 +63,6 @@ export function Evolucao({ comLista = true }: { comLista?: boolean }) {
           {comLista && <ListaMedidas medidas={lista} />}
         </>
       )}
-      {abrir && <JanelaMedida hoje={hoje} aoFechar={() => setAbrir(false)} />}
     </Cartao>
   )
 }

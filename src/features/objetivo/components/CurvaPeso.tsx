@@ -1,8 +1,6 @@
-import { useState } from 'react'
-import { BotaoBrilho, Cartao } from '@/components/ui'
+import { Cartao, LinkBrilho } from '@/components/ui'
 import { useAvaliacoes } from '@/features/avaliacao-corporal'
-import { GraficoLinha, JanelaMedida, useMedidas } from '@/features/evolucao'
-import { diaEmBrasilia } from '@/lib/datas'
+import { GraficoLinha, useMedidas } from '@/features/evolucao'
 import { useMeuPlano } from '../hooks/useMeuPlano'
 import { textos } from '../textos'
 
@@ -21,12 +19,10 @@ function usePesos() {
     .map(([dia, valor]) => ({ dia, valor }))
 }
 
-/** Início, só no emagrecimento: curva do peso e o convite para se pesar em casa. */
+/** Início, só no emagrecimento: curva do peso e o convite para a avaliação corporal. */
 export function CurvaPeso() {
   const plano = useMeuPlano()
   const pesos = usePesos()
-  const [aberta, setAberta] = useState(false)
-  const [hoje] = useState(() => diaEmBrasilia(new Date()))
   const objetivo = plano.data?.plano.objetivo
   if (objetivo !== 'caneta' && objetivo !== 'sem_caneta') return null
   return (
@@ -37,11 +33,9 @@ export function CurvaPeso() {
       ) : (
         <p className="text-sm text-tinta">{t.vazio}</p>
       )}
-      <p className="text-[13px] text-suave">{t.balanca}</p>
-      <BotaoBrilho tom="verde" onClick={() => setAberta(true)} className="self-start">
+      <LinkBrilho tom="verde" to="/app/perfil/avaliacao" className="self-start">
         {t.pesei}
-      </BotaoBrilho>
-      {aberta && <JanelaMedida hoje={hoje} aoFechar={() => setAberta(false)} />}
+      </LinkBrilho>
     </Cartao>
   )
 }

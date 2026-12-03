@@ -1,10 +1,8 @@
-import { useState } from 'react'
-import { useHoje } from '@/features/checkin'
+import { useNavigate } from 'react-router-dom'
 import { diaMesDeData } from '@/lib/datas'
 import type { Medida } from '../api/medidas.api'
 import { useMedidas } from '../hooks/useMedidas'
 import { textos } from '../textos'
-import { JanelaMedida } from './JanelaMedida'
 
 const t = textos.antesDepois
 const quadro =
@@ -41,22 +39,17 @@ function Adicionar({ aoClicar }: { aoClicar: () => void }) {
 
 /** Antes e depois: a foto mais antiga das medidas e a mais nova; o que faltar vira "Adicionar foto". */
 export function AntesEDepois() {
-  const hoje = useHoje()
+  const navegar = useNavigate()
   const medidas = useMedidas()
-  const [abrir, setAbrir] = useState(false)
+  const avaliar = () => void navegar('/app/perfil/avaliacao')
   if (medidas.isError) return null
   const comFoto = (medidas.data ?? []).filter((m) => m.foto)
   const antes = comFoto.at(-1)
   const depois = comFoto.length > 1 ? comFoto[0] : undefined
   return (
     <div className="grid grid-cols-2 gap-2" aria-busy={medidas.isPending}>
-      {antes ? <Foto m={antes} rotulo={t.antes} /> : <Adicionar aoClicar={() => setAbrir(true)} />}
-      {depois ? (
-        <Foto m={depois} rotulo={t.agora} />
-      ) : (
-        <Adicionar aoClicar={() => setAbrir(true)} />
-      )}
-      {abrir && <JanelaMedida hoje={hoje} aoFechar={() => setAbrir(false)} />}
+      {antes ? <Foto m={antes} rotulo={t.antes} /> : <Adicionar aoClicar={avaliar} />}
+      {depois ? <Foto m={depois} rotulo={t.agora} /> : <Adicionar aoClicar={avaliar} />}
     </div>
   )
 }

@@ -14,7 +14,7 @@ export const textos = {
   evolucao: {
     titulo: 'Minha evolução',
     privado: 'Só você e as profissionais veem.',
-    novo: 'Registrar medidas',
+    novo: 'Fazer avaliação corporal',
     janela: 'Novo registro',
     vazio: 'Registre suas medidas para acompanhar a sua evolução.',
     grafico: (campo: string) => `Evolução de ${campo}`,

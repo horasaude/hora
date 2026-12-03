@@ -26,6 +26,7 @@ export const SECOES: Secao[] = [
         exata: true,
         tambem: ['/app/dia', '/app/meu-plano'],
       },
+      { para: '/app/comece', nome: t.nav.comecePorAqui, cor: 'bg-[#7fb89e]' },
     ],
   },
   {
@@ -33,7 +34,6 @@ export const SECOES: Secao[] = [
     nome: t.nav.comece,
     icone: 'trilha',
     telas: [
-      { para: '/app/comece', nome: t.nav.comecePorAqui, cor: 'bg-[#7fb89e]' },
       {
         para: '/app/trilha',
         nome: t.nav.aulasConteudo,

@@ -1,7 +1,7 @@
 // Textos das Avaliações (anamnese) da aluna. Os componentes só leem daqui.
 
 export const textos = {
-  titulo: 'Avaliações',
+  titulo: 'Questionário Anamnese',
   estados: {
     carregando: 'Carregando',
     erro: 'Não foi possível carregar.',
@@ -29,7 +29,7 @@ export const textos = {
   falta: 'Responda esta pergunta para continuar.',
   erroSalvar: 'Não foi possível salvar. Tente de novo.',
   enviada: 'Respostas enviadas. A equipe já pode ver.',
-  sair: 'Voltar para Avaliações',
+  sair: 'Voltar para o Questionário Anamnese',
   avisoTitulo: 'Responda sua anamnese',
   aviso: 'Para a equipe montar treinos seguros para você.',
   privado: 'Só a equipe ORA vê suas respostas.',

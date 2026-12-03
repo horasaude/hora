@@ -4,7 +4,7 @@ export const textos = {
   topo: {
     dia: (n: number) => `Dia ${n} da sua jornada`,
     oi: (nome: string) => (nome ? `Oi, ${nome}` : 'Oi'),
-    sino: 'Notificações',
+    sino: 'Minha conta',
   },
   pontos: {
     rotulo: 'pontos no mês',
