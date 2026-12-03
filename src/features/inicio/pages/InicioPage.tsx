@@ -14,6 +14,7 @@ import { CartaoSorteio } from '@/features/sorteios'
 import { BarraStories } from '@/features/stories'
 import { CartaoPontos } from '../components/CartaoPontos'
 import { ContinueAula } from '../components/Cartoes'
+import { CartaoAntesDepois } from '@/features/antes-depois'
 import { ConsultaIndividual } from '../components/ConsultaIndividual'
 import { ProximaLive } from '../components/ProximaLive'
 import { Topo } from '../components/Topo'
@@ -70,6 +71,7 @@ export function InicioPage() {
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-7">
           <div className="flex min-w-0 flex-col gap-5">
             <LembreteAvaliacao />
+            <CartaoAntesDepois />
             <CartaoMeuPlano />
             <CurvaPeso />
             <CartaoPontos />

@@ -67,6 +67,20 @@ export type Database = {
         Update: { ativo?: boolean; created_at?: string; id?: string; nome?: string; ordem?: number }
         Relationships: []
       }
+      antes_depois: {
+        Row: { id: string; perfil_id: string; antes_frente: string; antes_lado: string; depois_frente: string; depois_lado: string; autoriza_uso: boolean; status: string; motivo: string | null; decidido_por: string | null; decidido_em: string | null; created_at: string }
+        Insert: { id?: string; perfil_id: string; antes_frente?: string; antes_lado?: string; depois_frente?: string; depois_lado?: string; autoriza_uso?: boolean; status?: string; motivo?: string | null; decidido_por?: string | null; decidido_em?: string | null; created_at: string }
+        Update: { id?: string; perfil_id?: string; antes_frente?: string; antes_lado?: string; depois_frente?: string; depois_lado?: string; autoriza_uso?: boolean; status?: string; motivo?: string | null; decidido_por?: string | null; decidido_em?: string | null; created_at: string }
+        Relationships: [
+          {
+            foreignKeyName: 'antes_depois_perfil_id_fkey'
+            columns: ['perfil_id']
+            isOneToOne: false
+            referencedRelation: 'perfis'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       suplementacoes: {
         Row: { atualizado_em: string; dia: string; itens: string[]; perfil_id: string }
         Insert: { atualizado_em?: string; dia?: string; itens?: string[]; perfil_id: string }
@@ -3611,6 +3625,21 @@ export type Database = {
         Returns: { intervalo: number; proxima: string; ultima: string }[]
       }
       definir_evento: { Args: { p_evento: string | null; p_data: string | null }; Returns: undefined }
+      minha_oferta_antes_depois: { Args: never; Returns: { disponivel: boolean; status: string | null }[] }
+      enviar_antes_depois: {
+        Args: {
+          p_antes_frente: string
+          p_antes_lado: string
+          p_depois_frente: string
+          p_depois_lado: string
+          p_autoriza: boolean
+        }
+        Returns: string
+      }
+      decidir_antes_depois: {
+        Args: { p_id: string; p_aprovar: boolean; p_motivo: string | null }
+        Returns: boolean
+      }
       salvar_suplementacao: { Args: { p_itens: string[] }; Returns: number }
       salvar_balanco: {
         Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }

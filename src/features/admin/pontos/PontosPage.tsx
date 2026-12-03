@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { Quadro } from '../components/Quadro'
+import { AbaAntesDepois } from './components/AbaAntesDepois'
 import { AbaBalanco } from './components/AbaBalanco'
 import { AbaFotos } from './components/AbaFotos'
 import { AbaHistorico } from './components/AbaHistorico'
@@ -17,6 +18,7 @@ const ABAS = [
   'stories',
   'balanco',
   'sorteios',
+  'antes_depois',
   'indicacoes',
 ] as const
 type Aba = (typeof ABAS)[number]
@@ -27,10 +29,11 @@ const CONTEUDO: Record<Aba, () => React.ReactNode> = {
   stories: () => <AbaStories />,
   balanco: () => <AbaBalanco />,
   sorteios: () => <AbaSorteios />,
+  antes_depois: () => <AbaAntesDepois />,
   indicacoes: () => <AbaIndicacoes />,
 }
 
-/** Pontos e indicações: resumo do mês e as abas Regras, Histórico, Fotos de treino, Stories, Balanço, Sorteios e Indicações. */
+/** Pontos e indicações: resumo do mês e as abas Regras, Histórico, Fotos de treino, Stories, Balanço, Sorteios, Antes e depois e Indicações. */
 export function PontosPage() {
   const [busca, setBusca] = useSearchParams()
   const aba: Aba = ABAS.find((a) => a === busca.get('aba')) ?? 'regras'
