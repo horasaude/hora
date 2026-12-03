@@ -20,23 +20,6 @@ function frasePeso(p: MeuPlano) {
   return { frase, pct: kg.pct }
 }
 
-/** Quanto falta da meta, em %, em número grande; manter não tem distância. */
-function FaltaMeta({ p }: { p: MeuPlano }) {
-  const kg = progressoKg(p)
-  if (!kg || kg.sentido === 'manter') return null
-  const falta = 100 - kg.pct
-  return (
-    <div className="flex items-baseline gap-2 rounded-2xl bg-areia px-4 py-3">
-      <span className="text-[34px] leading-none font-bold text-verde-escuro">
-        {falta === 0 ? '100%' : `${falta}%`}
-      </span>
-      <span className="text-sm font-semibold text-tinta">
-        {falta === 0 ? t.metaBatida : t.faltaMeta}
-      </span>
-    </div>
-  )
-}
-
 /** Sem objetivo: chamada para escolher; a janela abre sozinha uma vez por visita. */
 function SemObjetivo() {
   const [aberta, setAberta] = useState(() => sessionStorage.getItem(ADIADO) !== '1')
@@ -94,7 +77,6 @@ export function CartaoMeuPlano() {
       {p.pesoInicial !== null && p.pesoMeta !== null && p.objetivo !== 'manter' && (
         <p className="text-sm text-suave">{t.meta(p.pesoInicial, p.pesoMeta)}</p>
       )}
-      <FaltaMeta p={p} />
       {pct === null ? (
         <p className="text-sm text-tinta">{frase}</p>
       ) : (

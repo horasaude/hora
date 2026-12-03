@@ -13,7 +13,7 @@ export const textos = {
   vazioTema: 'O desafio deste tema aparece aqui em breve.',
   vazioEncerrados: 'Os desafios de que você participar aparecem aqui quando terminarem.',
   naoEncontrado: 'Este desafio não está disponível.',
-  voltar: 'Voltar para os desafios',
+  voltar: 'Voltar',
   participando: 'Participando',
   entrar: 'Entrar',
   entrarNoDesafio: 'Entrar no desafio',

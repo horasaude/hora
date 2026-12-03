@@ -19,7 +19,13 @@ export const SECOES: Secao[] = [
     nome: t.nav.inicio,
     icone: 'inicio',
     telas: [
-      { para: '/app', nome: t.nav.inicio, cor: 'bg-salvia', exata: true, tambem: ['/app/dia'] },
+      {
+        para: '/app',
+        nome: t.nav.inicio,
+        cor: 'bg-salvia',
+        exata: true,
+        tambem: ['/app/dia', '/app/meu-plano'],
+      },
     ],
   },
   {
@@ -63,7 +69,7 @@ export const SECOES: Secao[] = [
         nome: t.nav.evolucao,
         cor: 'bg-[#b9a2c4]',
         exata: true,
-        tambem: ['/app/perfil/indique'],
+        tambem: ['/app/perfil/indique', '/app/avaliacoes'],
       },
       { para: '/app/perfil/avaliacao', nome: t.nav.avaliacao, cor: 'bg-[#a8c3b4]' },
       { para: '/app/perfil/conta', nome: t.nav.conta, cor: 'bg-[#8fa7c0]' },

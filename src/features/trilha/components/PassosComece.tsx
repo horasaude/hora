@@ -31,7 +31,7 @@ export function PassosComece({ feitos, soVer = false }: { feitos: ItemComece[]; 
     avaliacao: () => navegar('/app/perfil/avaliacao'),
     perfil: () => {
       marcar.mutate('perfil')
-      navegar('/app/perfil')
+      navegar('/app/perfil/conta')
     },
     regras: () => setJanela('regras'),
     app: () => setJanela('app'),

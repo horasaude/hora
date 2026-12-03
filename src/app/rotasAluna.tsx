@@ -105,4 +105,5 @@ export const rotasAluna: RouteObject[] = [
     path: 'perfil/conta',
     lazy: async () => ({ Component: (await import('@/features/perfil')).ContaPage }),
   },
+  { path: '*', element: <Navigate to="/app" replace /> },
 ]

@@ -2,14 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { JanelaMinhasMedidas } from '@/features/evolucao'
 import { textos } from '../textos'
-import {
-  IconeCelular,
-  IconeEngrenagem,
-  IconePrancheta,
-  IconePresente,
-  IconeRegua,
-  IconeSeta,
-} from './IconesPerfil'
+import { IconeCelular, IconePrancheta, IconePresente, IconeRegua, IconeSeta } from './IconesPerfil'
 import { JanelaInstalar } from './JanelaInstalar'
 
 const t = textos.menu
@@ -70,11 +63,6 @@ export function MenuPerfil() {
               nome={t.instalar}
             />
           </button>
-        </li>
-        <li>
-          <Link to="/app/perfil/conta" className={item}>
-            <Conteudo icone={<IconeEngrenagem />} cor="bg-trilho text-suave" nome={t.conta} />
-          </Link>
         </li>
       </ul>
       {janela === 'medidas' && <JanelaMinhasMedidas aoFechar={fechar} />}

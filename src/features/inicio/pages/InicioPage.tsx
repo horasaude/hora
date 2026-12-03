@@ -8,7 +8,7 @@ import { AvisoRespondida } from '@/features/forum'
 import { ChamadaIndicar } from '@/features/perfil'
 import { useTrilha } from '@/features/trilha'
 import { ResumoDoDia, useHoje } from '@/features/checkin'
-import { AlertaDesafio, CartaoDesafioAtivo } from '@/features/desafios'
+import { CartaoDesafioAtivo } from '@/features/desafios'
 import { CartaoMeuPlano, CurvaPeso, LembreteAvaliacao } from '@/features/objetivo'
 import { CartaoSorteio } from '@/features/sorteios'
 import { BarraStories } from '@/features/stories'
@@ -62,7 +62,6 @@ export function InicioPage() {
       <Topo nome={nome} dia={dia} />
       {!semAcesso && trilha.isSuccess && <BarraStories />}
       {!semAcesso && <MensalidadeEmAberto />}
-      {!semAcesso && <AlertaDesafio hoje={hoje} temaId={tema?.id ?? null} />}
       {semAcesso ? (
         <AcessoPausado
           padrao={<Cartao className="text-sm text-tinta">{textos.semAcesso}</Cartao>}
