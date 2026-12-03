@@ -1,114 +1,75 @@
-// Arte 1080x1920 para o story do Instagram, desenhada no navegador (canvas): foto em cima e moldura embaixo
-// com o desenho das atividades feitas, o texto e a logo.
+// Arte 1080x1920 para o story do Instagram, desenhada no navegador (canvas): a foto do treino na tela toda,
+// a logo do ORA em cima e, embaixo, direto sobre a foto (sem caixa nem moldura), o que ela fez hoje.
 
-const LARGURA = 1080
-const ALTURA = 1920
-const FUNDO = '#2c4c44'
-const CREME = '#f7f4ee'
+import {
+  alturaFeitos,
+  ALTURA,
+  BRANCO,
+  carregar,
+  desenhos,
+  feitos,
+  fundo,
+  LARGURA,
+  logo as desenharLogo,
+  MARGEM,
+  VERDE,
+} from './arteStoryPartes'
 
 export type Arte = {
   foto: Blob
-  titulo: string
+  logo: string
+  /** Etiqueta pequena, ex.: "TREINO CONCLUÍDO". */
+  etiqueta: string
   /** Nomes das atividades do dia, ex.: "Musculação + Yoga". */
-  atividades: string
+  titulo: string
   /** Caminhos SVG (viewBox 48) dos desenhos das atividades. */
   desenhos: string[]
-  detalhe: string
+  /** Hábitos feitos hoje, ex.: ["Treino", "Água", "Sono"]. */
+  feitos: string[]
   rodape: string
-  logo: string
 }
 
-function carregar(src: string): Promise<HTMLImageElement> {
-  return new Promise((ok, falha) => {
-    const img = new Image()
-    img.onload = () => ok(img)
-    img.onerror = () => falha(new Error('imagem não carregou'))
-    img.src = src
-  })
-}
-
-/** Desenha a imagem cobrindo o retângulo (corta o que sobra, como object-fit: cover). */
-function cobrir(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  x: number,
-  y: number,
-  l: number,
-  a: number,
-) {
-  const escala = Math.max(l / img.width, a / img.height)
-  const lw = l / escala
-  const ah = a / escala
-  ctx.drawImage(img, (img.width - lw) / 2, (img.height - ah) / 2, lw, ah, x, y, l, a)
-}
-
-const FAIXA = 1380
-const VERDE_CLARO = '#3d6359'
-
-/** Foto ocupa a parte de cima inteira; a moldura verde fica embaixo. */
-function foto(ctx: CanvasRenderingContext2D, img: HTMLImageElement) {
-  cobrir(ctx, img, 0, 0, LARGURA, FAIXA + 60)
-  ctx.fillStyle = FUNDO
-  ctx.beginPath()
-  ctx.roundRect(0, FAIXA, LARGURA, ALTURA - FAIXA, [56, 56, 0, 0])
-  ctx.fill()
-}
-
-/** Desenho de cada atividade (traço creme) dentro de um círculo, centralizados na moldura. */
-async function desenhos(ctx: CanvasRenderingContext2D, lista: string[]) {
-  if (!lista.length) return
-  const vao = 28
-  const d = Math.min(150, (LARGURA - 160 - vao * (lista.length - 1)) / lista.length)
-  let x = (LARGURA - (d * lista.length + vao * (lista.length - 1))) / 2
-  const y = FAIXA + 50
-  for (const caminho of lista) {
-    ctx.fillStyle = VERDE_CLARO
-    ctx.beginPath()
-    ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2)
-    ctx.fill()
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="${caminho}" fill="none" stroke="${CREME}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-    const img = await carregar(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`)
-    ctx.drawImage(img, x + d * 0.18, y + d * 0.18, d * 0.64, d * 0.64)
-    x += d + vao
-  }
-}
-
-function textos(ctx: CanvasRenderingContext2D, a: Arte, logo: HTMLImageElement) {
-  const topo = a.desenhos.length ? FAIXA + 300 : FAIXA + 160
-  ctx.fillStyle = CREME
-  ctx.textAlign = 'center'
-  ctx.font = 'bold 84px Arial, sans-serif'
-  ctx.fillText(a.titulo, LARGURA / 2, topo)
-  ctx.font = '44px Arial, sans-serif'
-  ctx.fillText(a.atividades, LARGURA / 2, topo + 70, LARGURA - 120)
-  ctx.globalAlpha = 0.8
-  ctx.font = '38px Arial, sans-serif'
-  ctx.fillText(a.detalhe, LARGURA / 2, topo + 128)
-  ctx.globalAlpha = 1
-  const alturaLogo = 64
-  const larguraLogo = (logo.width / logo.height) * alturaLogo
-  ctx.drawImage(logo, (LARGURA - larguraLogo) / 2, ALTURA - 150, larguraLogo, alturaLogo)
+/** Rodapé de baixo para cima: site, hábitos, desenhos, título e etiqueta. */
+async function rodape(ctx: CanvasRenderingContext2D, a: Arte) {
+  ctx.textAlign = 'left'
   ctx.globalAlpha = 0.7
-  ctx.font = '30px Arial, sans-serif'
-  ctx.fillText(a.rodape, LARGURA / 2, ALTURA - 40)
+  ctx.fillStyle = BRANCO
+  ctx.font = '26px Arial, sans-serif'
+  ctx.fillText(a.rodape, MARGEM, ALTURA - 70)
   ctx.globalAlpha = 1
+  let y = ALTURA - 150
+  if (a.feitos.length) {
+    const extra = alturaFeitos(ctx, a.feitos)
+    feitos(ctx, a.feitos, y - extra)
+    y -= 70 + extra
+  }
+  if (a.desenhos.length) {
+    await desenhos(ctx, a.desenhos, y - 88)
+    y -= 120
+  }
+  ctx.fillStyle = BRANCO
+  ctx.font = 'bold 64px Arial, sans-serif'
+  ctx.fillText(a.titulo, MARGEM, y, LARGURA - MARGEM * 2)
+  ctx.fillStyle = VERDE
+  ctx.font = 'bold 28px Arial, sans-serif'
+  ctx.letterSpacing = '5px'
+  ctx.fillText(a.etiqueta, MARGEM, y - 84)
+  ctx.letterSpacing = '0px'
 }
 
 /** Monta a arte e devolve um PNG pronto para compartilhar. */
 export async function montarArte(a: Arte): Promise<Blob> {
   const url = URL.createObjectURL(a.foto)
   try {
-    const [img, logo] = await Promise.all([carregar(url), carregar(a.logo)])
+    const [img, marca] = await Promise.all([carregar(url), carregar(a.logo)])
     const canvas = document.createElement('canvas')
     canvas.width = LARGURA
     canvas.height = ALTURA
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('sem canvas')
-    ctx.fillStyle = FUNDO
-    ctx.fillRect(0, 0, LARGURA, ALTURA)
-    foto(ctx, img)
-    await desenhos(ctx, a.desenhos)
-    textos(ctx, a, logo)
+    fundo(ctx, img)
+    desenharLogo(ctx, marca)
+    await rodape(ctx, a)
     return await new Promise<Blob>((ok, falha) =>
       canvas.toBlob((b) => (b ? ok(b) : falha(new Error('sem imagem'))), 'image/png'),
     )

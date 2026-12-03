@@ -7,17 +7,30 @@ import {
   jaCompartilheiHoje,
 } from '../api/compartilhar.api'
 import { textos } from '../textos'
-import { useHoje, useSequencia } from './useCheckin'
+import { useHoje, useMeusCheckins } from './useCheckin'
+import { useSuplementacao } from './useSuplementacao'
 
 const t = textos.instagram
 const NOME = 'treino-ora.png'
 
 export type Resultado = { pontos: number; baixou: boolean }
 
+const HABITOS = ['dieta', 'treino', 'agua', 'sono'] as const
+
+/** Hábitos feitos hoje, na ordem do Seu dia, para o rodapé da arte. */
+function useFeitosHoje(hoje: string) {
+  const feitosHoje = useMeusCheckins().data?.hoje ?? []
+  const suple = (useSuplementacao(hoje).data ?? []).length > 0
+  return [
+    ...HABITOS.filter((h) => feitosHoje.includes(h)).map((h) => textos.seuDia.curtos[h]),
+    ...(suple ? [textos.seuDia.curtos.suplementacao] : []),
+  ]
+}
+
 /** Monta a arte com a foto do treino de hoje, abre o compartilhar e, se ela compartilhou, pede os pontos ao banco. */
 export function useCompartilharTreino() {
   const hoje = useHoje()
-  const { seguidos } = useSequencia()
+  const feitos = useFeitosHoje(hoje)
   const cliente = useQueryClient()
   const feito = useQuery({
     queryKey: ['instagram-hoje', hoje],
@@ -28,15 +41,14 @@ export function useCompartilharTreino() {
       const treino = await fotoDoTreinoDeHoje(hoje)
       if (!treino) throw new Error('sem foto')
       const feitas = atividadesDe(treino.atividades)
-      const [a, m, d] = hoje.split('-')
       const arte = await montarArte({
+        feitos,
         foto: treino.foto,
-        titulo: t.titulo,
-        atividades: feitas.map((x) => x.nome).join(' + '),
-        desenhos: feitas.map((x) => x.desenho),
-        detalhe: t.detalhe(seguidos, `${d}/${m}/${a}`),
-        rodape: t.rodape,
         logo: '/logo-ora-clara.svg',
+        etiqueta: t.etiqueta,
+        titulo: feitas.length ? feitas.map((x) => x.nome).join(' + ') : t.titulo,
+        desenhos: feitas.map((x) => x.desenho),
+        rodape: t.rodape,
       })
       const r = await compartilharArte(arte, NOME)
       if (r === 'sem-suporte') {

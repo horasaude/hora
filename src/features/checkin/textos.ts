@@ -46,7 +46,7 @@ export const textos = {
     feito: 'Story de hoje compartilhado',
     erro: 'Não deu para montar a arte. Tente de novo.',
     titulo: 'Treino feito',
-    detalhe: (dias: number, data: string) => (dias > 1 ? `${dias} dias seguidos · ${data}` : data),
+    etiqueta: 'TREINO CONCLUÍDO',
     rodape: 'comunidadeora.com.br',
   },
   verificado: 'Verificado',

@@ -18,8 +18,9 @@ vi.mock('../api/compartilhar.api', () => api)
 vi.mock('@/lib/arteStory', () => arte)
 vi.mock('./useCheckin', () => ({
   useHoje: () => '2026-12-02',
-  useSequencia: () => ({ seguidos: 4 }),
+  useMeusCheckins: () => ({ data: { hoje: ['treino', 'agua'] } }),
 }))
+vi.mock('./useSuplementacao', () => ({ useSuplementacao: () => ({ data: ['creatina'] }) }))
 
 const envolver = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
@@ -44,12 +45,13 @@ describe('compartilhar o treino no story', () => {
     arte.montarArte.mockResolvedValue(new Blob(['arte']))
   })
 
-  it('compartilhou: pede os pontos ao banco e põe a sequência na arte', async () => {
+  it('compartilhou: pede os pontos ao banco e põe os hábitos feitos na arte', async () => {
     arte.compartilharArte.mockResolvedValue('compartilhou')
     expect(await rodar()).toEqual({ pontos: 10, baixou: false })
-    expect(arte.montarArte.mock.calls[0]?.[0].detalhe).toBe('4 dias seguidos · 02/12/2026')
-    expect(arte.montarArte.mock.calls[0]?.[0].atividades).toBe('Musculação + Yoga')
-    expect(arte.montarArte.mock.calls[0]?.[0].desenhos).toHaveLength(2)
+    const a = arte.montarArte.mock.calls[0]?.[0]
+    expect(a.titulo).toBe('Musculação + Yoga')
+    expect(a.desenhos).toHaveLength(2)
+    expect(a.feitos).toEqual(['Treino', 'Água', 'Suplementação'])
   })
 
   it('cancelou: não ganha ponto', async () => {
