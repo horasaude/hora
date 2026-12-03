@@ -3282,6 +3282,35 @@ export type Database = {
       apagar_story: { Args: { p_story: string }; Returns: boolean }
       ocultar_story: { Args: { p_story: string; p_motivo: string }; Returns: boolean }
       ocultar_comentario_story: { Args: { p_comentario: string }; Returns: boolean }
+      publicar_conquista: {
+        Args: { p_tipo: string; p_texto: string; p_foto: string | null }
+        Returns: string
+      }
+      mural: {
+        Args: { p_antes: string | null; p_minhas: boolean }
+        Returns: {
+          id: string
+          perfil_id: string
+          autor: string
+          tipo: string
+          texto: string
+          foto_path: string | null
+          created_at: string
+          curtidas: number
+          curti: boolean
+          comentarios: number
+          minha: boolean
+        }[]
+      }
+      curtir_conquista: { Args: { p_id: string }; Returns: boolean }
+      comentar_conquista: { Args: { p_id: string; p_texto: string }; Returns: string }
+      comentarios_conquista: {
+        Args: { p_id: string }
+        Returns: { id: string; autor: string; texto: string; created_at: string; meu: boolean }[]
+      }
+      apagar_conquista: { Args: { p_id: string }; Returns: boolean }
+      ocultar_conquista: { Args: { p_id: string }; Returns: boolean }
+      ocultar_comentario_conquista: { Args: { p_comentario: string }; Returns: boolean }
       forum_aceitar_regras: { Args: never; Returns: undefined }
       forum_curtir: {
         Args: { p_curtir: boolean; p_resposta: string }

@@ -43,6 +43,7 @@ export const SECOES: Secao[] = [
     telas: [
       { para: '/app/lives', nome: t.nav.lives, cor: 'bg-dourado', dourada: true },
       { para: '/app/forum', nome: t.nav.forum, cor: 'bg-[#e0a48f]' },
+      { para: '/app/mural', nome: t.nav.mural, cor: 'bg-[#e8c27a]' },
       { para: '/app/ranking', nome: t.nav.ranking, cor: 'bg-[#8fa7c0]' },
     ],
   },
@@ -84,6 +85,7 @@ export const MENU_LATERAL: ItemMenu[] = [
   { para: '/app/trilha', nome: t.nav.aulasConteudo, cor: '#F2643A' },
   { para: '/app/lives', nome: t.nav.lives, cor: '#E9B949', live: true },
   { para: '/app/forum', nome: t.nav.forum, cor: '#D98BA8' },
+  { para: '/app/mural', nome: t.nav.mural, cor: '#E8C27A' },
   { para: '/app/ranking', nome: t.nav.ranking, cor: '#6E9BC9' },
   { para: '/app/loja', nome: t.nav.loja, cor: '#D9B56A' },
   { para: '/app/perfil', nome: t.nav.evolucao, cor: '#B9A2C4', fim: true },

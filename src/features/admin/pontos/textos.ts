@@ -41,6 +41,7 @@ export const t = {
     fotos: 'Fotos de treino',
     stories: 'Stories',
     balanco: 'Balanço do dia',
+    mural: 'Mural',
     sorteios: 'Sorteios',
     antes_depois: 'Antes e depois',
     indicacoes: 'Indicações',

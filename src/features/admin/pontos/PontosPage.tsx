@@ -5,6 +5,7 @@ import { AbaBalanco } from './components/AbaBalanco'
 import { AbaFotos } from './components/AbaFotos'
 import { AbaHistorico } from './components/AbaHistorico'
 import { AbaIndicacoes } from './components/AbaIndicacoes'
+import { AbaMural } from './components/AbaMural'
 import { AbaRegras } from './components/AbaRegras'
 import { AbaSorteios } from './components/AbaSorteios'
 import { AbaStories } from './components/AbaStories'
@@ -16,6 +17,7 @@ const ABAS = [
   'historico',
   'fotos',
   'stories',
+  'mural',
   'balanco',
   'sorteios',
   'antes_depois',
@@ -27,13 +29,14 @@ const CONTEUDO: Record<Aba, () => React.ReactNode> = {
   historico: () => <AbaHistorico />,
   fotos: () => <AbaFotos />,
   stories: () => <AbaStories />,
+  mural: () => <AbaMural />,
   balanco: () => <AbaBalanco />,
   sorteios: () => <AbaSorteios />,
   antes_depois: () => <AbaAntesDepois />,
   indicacoes: () => <AbaIndicacoes />,
 }
 
-/** Pontos e indicações: resumo do mês e as abas Regras, Histórico, Fotos de treino, Stories, Balanço, Sorteios, Antes e depois e Indicações. */
+/** Pontos e indicações: resumo do mês e as abas Regras, Histórico, Fotos de treino, Stories, Mural, Balanço, Sorteios, Antes e depois e Indicações. */
 export function PontosPage() {
   const [busca, setBusca] = useSearchParams()
   const aba: Aba = ABAS.find((a) => a === busca.get('aba')) ?? 'regras'

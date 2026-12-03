@@ -27,6 +27,7 @@ export const textosAluna = {
     desafios: 'Desafios',
     ranking: 'Ranking',
     forum: 'Fórum',
+    mural: 'Mural de conquistas',
     loja: 'Loja',
     perfil: 'Perfil',
   },

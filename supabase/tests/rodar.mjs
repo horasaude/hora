@@ -47,6 +47,7 @@ import { testarSuplementacao } from './suplementacao.test.mjs'
 import { testarReavaliacao } from './reavaliacao.test.mjs'
 import { testarEventoMeta } from './evento_meta.test.mjs'
 import { testarAntesDepois } from './antes_depois.test.mjs'
+import { testarMural } from './mural.test.mjs'
 import { testarPerfilBio } from './perfil_bio.test.mjs'
 import { testarSorteios } from './sorteios.test.mjs'
 import { testarDiasAtrasados } from './dias_atrasados.test.mjs'
@@ -89,6 +90,7 @@ const suites = [
   testarReavaliacao,
   testarEventoMeta,
   testarAntesDepois,
+  testarMural,
   testarPerfilBio,
   testarSorteios,
   testarDiasAtrasados,

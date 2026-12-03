@@ -79,6 +79,10 @@ export const rotasAluna: RouteObject[] = [
     path: 'ranking',
     lazy: async () => ({ Component: (await import('@/features/ranking')).RankingPage }),
   },
+  {
+    path: 'mural',
+    lazy: async () => ({ Component: (await import('@/features/mural')).MuralPage }),
+  },
   { path: 'forum', lazy: async () => ({ Component: (await forum()).ForumPage }) },
   { path: 'loja', lazy: async () => ({ Component: (await loja()).LojaPage }) },
   { path: 'loja/:produtoId', lazy: async () => ({ Component: (await loja()).ProdutoPage }) },

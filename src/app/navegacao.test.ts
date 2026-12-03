@@ -33,6 +33,7 @@ describe('menu lateral da aluna', () => {
       'Aulas e conteúdo',
       'Lives',
       'Fórum',
+      'Mural de conquistas',
       'Ranking',
       'Loja',
       'Minha evolução',
