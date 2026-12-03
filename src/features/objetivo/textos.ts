@@ -35,6 +35,11 @@ export const textos = {
   pagina: {
     titulo: 'Meu plano',
     voltar: 'Voltar ao início',
+    inicio: 'Seu início',
+    atual: 'Seu momento atual',
+    meta: 'Sua meta',
+    daMeta: 'da meta',
+    percentual: (pct: number) => `${pct}% do caminho até a meta`,
     chega: (meses: number) => `Você chega lá em cerca de ${meses} meses`,
     manter: (meses: number) => `Seu plano para manter o peso: ${meses} meses`,
     previsao: (data: string) => `Previsão: ${data}`,
