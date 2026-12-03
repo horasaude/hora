@@ -36,6 +36,12 @@ export const IconeTreino = (p: P) => (
     <path d="M6.5 8v8M4 10v4M17.5 8v8M20 10v4M6.5 12h11" />
   </svg>
 )
+export const IconeSuplemento = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-40 12 12.5)" />
+    <path d="M9.5 15.5l5-5" />
+  </svg>
+)
 export const IconeCamera = (p: P) => (
   <svg {...base} {...p}>
     <path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z" />

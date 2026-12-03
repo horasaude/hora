@@ -124,6 +124,8 @@ export const textos = {
     hoje: (n: number) => `${n.toLocaleString('pt-BR')} pts hoje`,
     pontos: (n: number) => (n === 1 ? '1 ponto' : `${n} pontos`),
     curtos: { sono: 'Sono', agua: 'Água', dieta: 'Dieta', treino: 'Treino' },
+    suplementacao: 'Suple\u00admentação',
+    suplementacaoLeitor: 'Suplementação: agende uma consulta individual',
     sono: { nome: 'Dormi bem', sub: '7 horas ou mais' },
     agua: { nome: 'Água', copo: 'Copo de 250 ml' },
     dieta: { nome: 'Segui o cardápio', sub: '' },

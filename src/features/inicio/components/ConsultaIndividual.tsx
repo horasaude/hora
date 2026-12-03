@@ -7,7 +7,10 @@ const t = textos.consulta
 /** Consulta individual: cada profissional com o botão que abre o WhatsApp dela com a mensagem pronta. */
 export function ConsultaIndividual() {
   return (
-    <section className="flex flex-col gap-3 rounded-[22px] bg-white p-4 shadow-cartao lg:p-5">
+    <section
+      id="consulta"
+      className="flex scroll-mt-20 flex-col gap-3 rounded-[22px] bg-white p-4 shadow-cartao lg:p-5"
+    >
       <h2 className="text-base font-bold text-verde-escuro">{t.titulo}</h2>
       <ul className="flex flex-col divide-y divide-linha">
         {t.profissionais.map((p) => (
@@ -26,6 +29,16 @@ export function ConsultaIndividual() {
               )}
               <span>
                 <span className="block text-[15px] font-semibold text-tinta">{p.nome}</span>
+                {p.instagram && (
+                  <a
+                    href={`https://www.instagram.com/${p.instagram}/`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block text-[13px] font-bold text-[#167a50] hover:underline"
+                  >
+                    @{p.instagram}
+                  </a>
+                )}
                 <span className="text-sm text-suave">{p.area}</span>
               </span>
             </span>

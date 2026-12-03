@@ -1,17 +1,33 @@
 import { Link } from 'react-router-dom'
 import { useMeusCheckins } from '../hooks/useCheckin'
 import { textos } from '../textos'
-import { IconeAgua, IconeDieta, IconeSono, IconeTreino } from './IconesHabito'
+import { IconeAgua, IconeDieta, IconeSono, IconeSuplemento, IconeTreino } from './IconesHabito'
 
 const t = textos.seuDia
 const QUATRO = [
-  { id: 'sono', Icone: IconeSono },
-  { id: 'agua', Icone: IconeAgua },
   { id: 'dieta', Icone: IconeDieta },
   { id: 'treino', Icone: IconeTreino },
+  { id: 'agua', Icone: IconeAgua },
+  { id: 'sono', Icone: IconeSono },
 ] as const
+const CARTAO =
+  'flex flex-col items-center gap-1.5 rounded-2xl border border-linha bg-white px-1 py-2.5 text-center text-[12px] leading-tight font-bold text-tinta'
 
-/** Início: "Seu dia" com as 4 bolinhas de hoje (Sono, Água, Dieta, Treino) e o Ver tudo. */
+/** Quinto cartão: suplementação é individual, então leva para a consulta com as profissionais. */
+function Suplementacao() {
+  return (
+    <a href="#consulta" className={CARTAO} aria-label={t.suplementacaoLeitor}>
+      <span className="grid size-9 place-items-center rounded-full bg-[#e9dcc0] text-[#8a6a2a]">
+        <IconeSuplemento className="size-5" />
+      </span>
+      <span aria-hidden className="break-words">
+        {t.suplementacao}
+      </span>
+    </a>
+  )
+}
+
+/** Início: "Seu dia" com as 4 bolinhas de hoje (Dieta, Treino, Água, Sono), Suplementação e o Ver tudo. */
 export function ResumoDoDia() {
   const meus = useMeusCheckins()
   const hoje = meus.data?.hoje ?? []
@@ -23,14 +39,11 @@ export function ResumoDoDia() {
           {t.verTudo}
         </Link>
       </div>
-      <Link to="/app/dia" aria-busy={meus.isPending} className="grid grid-cols-4 gap-2">
+      <div aria-busy={meus.isPending} className="grid grid-cols-5 gap-1.5 sm:gap-2">
         {QUATRO.map(({ id, Icone }) => {
           const feito = hoje.includes(id)
           return (
-            <span
-              key={id}
-              className="flex flex-col items-center gap-1.5 rounded-2xl border border-linha bg-white px-1 py-2.5 text-[12px] font-bold text-tinta"
-            >
+            <Link key={id} to="/app/dia" className={CARTAO}>
               <span
                 className={`relative grid size-9 place-items-center rounded-full transition ${feito ? 'bg-verde-vivo text-white' : 'bg-trilho text-suave'}`}
               >
@@ -38,10 +51,11 @@ export function ResumoDoDia() {
               </span>
               <span aria-hidden>{t.curtos[id]}</span>
               <span className="sr-only">{t.mini(t.curtos[id], feito)}</span>
-            </span>
+            </Link>
           )
         })}
-      </Link>
+        <Suplementacao />
+      </div>
     </section>
   )
 }
