@@ -3600,6 +3600,10 @@ export type Database = {
       remover_profissional: { Args: { p_perfil: string }; Returns: undefined }
       resumo_treinos: { Args: never; Returns: Json }
       retomar_treino: { Args: { p_treino: string }; Returns: Json }
+      minha_reavaliacao: {
+        Args: never
+        Returns: { intervalo: number; proxima: string; ultima: string }[]
+      }
       salvar_suplementacao: { Args: { p_itens: string[] }; Returns: number }
       salvar_balanco: {
         Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }

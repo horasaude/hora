@@ -10,6 +10,7 @@ export function useRegistrarMedida() {
     onSuccess: () => {
       cliente.invalidateQueries({ queryKey: ['medidas'] })
       cliente.invalidateQueries({ queryKey: ['comece-aqui'] })
+      cliente.invalidateQueries({ queryKey: ['meu-plano'] })
     },
   })
 }

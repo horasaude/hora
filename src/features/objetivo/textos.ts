@@ -75,6 +75,18 @@ export const textos = {
     erroMeta: 'A meta precisa ir na direção do seu objetivo.',
     falha: 'Não conseguimos salvar. Tente de novo.',
   },
+  reavaliacao: {
+    titulo: 'Hora de refazer sua avaliação corporal',
+    texto: (passaram: number, intervalo: number) =>
+      `Já faz ${passaram} dias. Refazer a cada ${intervalo} dias mostra sua evolução.`,
+    fazer: 'Fazer',
+  },
+  curva: {
+    titulo: 'Sua curva de peso',
+    vazio: 'Registre seu peso para começar a ver sua curva.',
+    balanca: 'Tenha uma balança em casa e se pese uma vez por semana, no mesmo horário, em jejum.',
+    pesei: 'Me pesei hoje',
+  },
   grupo: {
     titulo: 'Grupo do WhatsApp',
     texto: 'Fique por dentro dos avisos e converse com as outras alunas.',
