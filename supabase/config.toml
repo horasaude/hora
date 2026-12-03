@@ -464,3 +464,6 @@ verify_jwt = false
 
 [functions.enviar-codigo]
 verify_jwt = false
+
+[functions.lembrete-meta]
+verify_jwt = false

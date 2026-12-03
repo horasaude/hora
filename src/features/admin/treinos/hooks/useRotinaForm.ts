@@ -29,7 +29,7 @@ function inicial(r: Rotina | undefined, temaPadrao: string): DadosRotina {
     nome: r?.nome ?? '',
     tema_id: r?.tema_id ?? temaPadrao,
     nivel: r?.nivel ?? 'iniciante',
-    local: r?.local ?? 'casa',
+    local: r?.local ?? 'academia',
     descricao: r?.descricao ?? '',
     tipo: numerica ? 'numerico' : 'semana',
     objetivo: r?.objetivo ?? '',

@@ -79,7 +79,8 @@ export function TreinosPage({ embutido = false }: { embutido?: boolean }) {
     )
   const nivel =
     prefs.data.treino_nivel ?? (previa || perfil.data?.papel === 'admin' ? 'iniciante' : '')
-  const local = prefs.data.treino_local ?? (previa || perfil.data?.papel === 'admin' ? 'casa' : '')
+  const local =
+    prefs.data.treino_local || previa || perfil.data?.papel === 'admin' ? 'academia' : ''
   return (
     <section className="flex flex-col gap-6 font-sistema">
       {!embutido && (

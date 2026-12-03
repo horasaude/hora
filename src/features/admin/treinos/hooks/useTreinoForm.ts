@@ -31,7 +31,7 @@ const inicial = (x?: Treino, tema?: string, categoria?: string): EntradaTreino =
   nome: x?.nome ?? '',
   tema_id: x?.tema_id ?? tema ?? '',
   nivel: x?.nivel ?? 'iniciante',
-  local: x?.local ?? 'casa',
+  local: x?.local ?? 'academia',
   duracao: x?.duracao_minutos ? String(x.duracao_minutos) : '',
   descricao: x?.descricao ?? '',
   aquecimento: x?.aquecimento ?? '',

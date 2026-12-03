@@ -2425,6 +2425,8 @@ export type Database = {
       }
       perfis: {
         Row: {
+          meta_evento: string | null
+          meta_evento_data: string | null
           termo_responsabilidade_em: string | null
           bio: string | null
           desenvolvedora: boolean
@@ -2454,6 +2456,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          meta_evento?: string | null
+          meta_evento_data?: string | null
           termo_responsabilidade_em?: string | null
           bio?: string | null
           desenvolvedora?: boolean
@@ -2483,6 +2487,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          meta_evento?: string | null
+          meta_evento_data?: string | null
           termo_responsabilidade_em?: string | null
           bio?: string | null
           desenvolvedora?: boolean
@@ -3604,6 +3610,7 @@ export type Database = {
         Args: never
         Returns: { intervalo: number; proxima: string; ultima: string }[]
       }
+      definir_evento: { Args: { p_evento: string | null; p_data: string | null }; Returns: undefined }
       salvar_suplementacao: { Args: { p_itens: string[] }; Returns: number }
       salvar_balanco: {
         Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }

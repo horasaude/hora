@@ -75,6 +75,30 @@ export const textos = {
     erroMeta: 'A meta precisa ir na direção do seu objetivo.',
     falha: 'Não conseguimos salvar. Tente de novo.',
   },
+  evento: {
+    rumo: 'Rumo a',
+    nomes: {
+      viagem: 'Praia ou viagem',
+      casamento: 'Casamento',
+      aniversario: 'Aniversário',
+      reencontro: 'Reencontro com amigos',
+      trabalho: 'Evento de trabalho',
+      outro: 'Data especial',
+    },
+    faltam: (d: number) => (d === 0 ? 'É hoje!' : d === 1 ? 'Falta 1 dia' : `Faltam ${d} dias`),
+    constancia: (n: number) =>
+      n > 1
+        ? `Constância é o que te leva lá: você está há ${n} dias seguidos. Não quebre hoje.`
+        : 'Constância é o que te leva lá. Faça seu check-in hoje e comece sua sequência.',
+    marcar: 'Marcar minha data especial',
+    trocar: 'Trocar',
+    janela: 'Sua data especial',
+    qual: 'Para quando é a sua meta?',
+    quando: 'Quando é?',
+    salvar: 'Salvar',
+    remover: 'Remover',
+    erro: 'Não deu certo. Confira a data e tente de novo.',
+  },
   reavaliacao: {
     titulo: 'Hora de refazer sua avaliação corporal',
     texto: (passaram: number, intervalo: number) =>

@@ -1,6 +1,7 @@
 import { previsaoDoPlano } from '@/domain/fasesDoPlano'
 import { progressoKg, type MeuPlano } from '@/domain/meuPlano'
 import { textos } from '../textos'
+import { EventoMeta } from './EventoMeta'
 
 const t = textos.pagina
 const mesAno = (d: Date) => d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
@@ -82,6 +83,7 @@ export function PrevisaoPlano({ plano, desde, mesesManter }: Props) {
           {!manter && progresso && plano.pesoAtual !== null && <Circulo pct={progresso.pct} />}
         </div>
       )}
+      <EventoMeta />
       {prev ? (
         <div className="flex flex-col gap-1 border-t border-linha pt-3">
           <p className="text-[17px] leading-snug font-bold text-verde-escuro">
