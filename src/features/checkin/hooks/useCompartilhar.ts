@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { atividadesDe } from '@/lib/atividades'
 import { baixarArte, compartilharArte, montarArte } from '@/lib/arteStory'
 import {
   compartilheiNoInstagram,
@@ -24,12 +25,15 @@ export function useCompartilharTreino() {
   })
   const compartilhar = useMutation({
     mutationFn: async (): Promise<Resultado> => {
-      const foto = await fotoDoTreinoDeHoje(hoje)
-      if (!foto) throw new Error('sem foto')
+      const treino = await fotoDoTreinoDeHoje(hoje)
+      if (!treino) throw new Error('sem foto')
+      const feitas = atividadesDe(treino.atividades)
       const [a, m, d] = hoje.split('-')
       const arte = await montarArte({
-        foto,
+        foto: treino.foto,
         titulo: t.titulo,
+        atividades: feitas.map((x) => x.nome).join(' + '),
+        desenhos: feitas.map((x) => x.desenho),
         detalhe: t.detalhe(seguidos, `${d}/${m}/${a}`),
         rodape: t.rodape,
         logo: '/logo-ora-clara.svg',

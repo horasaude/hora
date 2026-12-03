@@ -32,8 +32,8 @@ async function checkins(t) {
   const { esperaValor, esperaErro } = t
   await t.comoAluna(ALUNA)
   await esperaValor(
-    'treino com foto e tipo dá 10 pontos',
-    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'corrida', 45)`,
+    'treino com foto e mais de uma atividade dá 10 pontos',
+    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'corrida,beach_tennis', 45)`,
     10,
   )
   await esperaValor(
@@ -43,8 +43,13 @@ async function checkins(t) {
   )
   await esperaErro(
     'tipo de treino fora da lista é recusado',
-    `select public.fazer_checkin('treino', '${ALUNA}/t2.webp', 'yoga')`,
+    `select public.fazer_checkin('treino', '${ALUNA}/t2.webp', 'yoga,natacao')`,
     '22023',
+  )
+  await esperaValor(
+    'as atividades ficam guardadas juntas',
+    `select tipo_treino from public.checkins where tipo = 'treino'`,
+    'corrida,beach_tennis',
   )
   await esperaErro(
     'refeição sem foto é recusada',

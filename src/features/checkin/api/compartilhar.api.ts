@@ -1,11 +1,13 @@
 import { linksDasFotos } from '@/lib/fotos'
 import { supabase } from '@/lib/supabase'
 
-/** Foto do treino de hoje (válido), baixada pelo link assinado para entrar na arte. */
-export async function fotoDoTreinoDeHoje(hoje: string): Promise<Blob | null> {
+export type TreinoDeHoje = { foto: Blob; atividades: string | null }
+
+/** Foto do treino de hoje (válido), baixada pelo link assinado, e as atividades marcadas, para entrar na arte. */
+export async function fotoDoTreinoDeHoje(hoje: string): Promise<TreinoDeHoje | null> {
   const { data, error } = await supabase
     .from('checkins')
-    .select('foto_path')
+    .select('foto_path, tipo_treino')
     .eq('tipo', 'treino')
     .eq('dia', hoje)
     .is('invalidado_em', null)
@@ -17,7 +19,7 @@ export async function fotoDoTreinoDeHoje(hoje: string): Promise<Blob | null> {
   const link = (await linksDasFotos('checkins', [caminho])).get(caminho)
   if (!link) return null
   const r = await fetch(link)
-  return r.ok ? r.blob() : null
+  return r.ok ? { foto: await r.blob(), atividades: data[0]?.tipo_treino ?? null } : null
 }
 
 /** Ela já ganhou o ponto do story no Instagram hoje? */

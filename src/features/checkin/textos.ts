@@ -12,13 +12,7 @@ export const HABITOS = [
 /** Todos os tipos de check-in do banco (refeição com foto continua no cardápio). */
 export type Habito = (typeof HABITOS)[number]['id'] | 'refeicao' | 'cardio' | 'tarefa'
 
-export const TIPOS_TREINO = [
-  { id: 'musculacao', nome: 'Musculação' },
-  { id: 'caminhada', nome: 'Caminhada' },
-  { id: 'corrida', nome: 'Corrida' },
-  { id: 'funcional', nome: 'Funcional' },
-  { id: 'outro', nome: 'Outro' },
-] as const
+export { ATIVIDADES as TIPOS_TREINO } from '@/lib/atividades'
 
 export const REFEICOES = [
   { id: 'cafe', nome: 'Café da manhã' },
@@ -64,14 +58,14 @@ export const textos = {
     tirar: 'Tirar ou escolher foto',
     trocar: 'Trocar foto',
     previa: 'Prévia da foto',
-    tipo: 'Tipo de treino',
+    tipo: 'O que você fez hoje (pode marcar mais de um)',
     duracao: 'Duração em minutos (opcional)',
     privado: 'Só você e as profissionais veem esta foto.',
     salvar: 'Salvar check-in',
     salvando: 'Enviando',
     cancelar: 'Cancelar',
     falta: 'Escolha uma foto para continuar.',
-    faltaTipo: 'Escolha o tipo de treino.',
+    faltaTipo: 'Marque pelo menos uma atividade.',
     qualRefeicao: 'Qual refeição?',
     faltaRefeicao: 'Escolha a refeição.',
     duracaoInvalida: 'Use de 1 a 600 minutos.',

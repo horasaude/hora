@@ -1,3 +1,4 @@
+import { nomesDasAtividades } from '@/lib/atividades'
 import { useState } from 'react'
 import { EtiquetaBrilho } from '@/components/ui'
 import { formatarData } from '@/lib/datas'
@@ -38,7 +39,8 @@ function Miniatura({ foto, abrir }: { foto: Foto; abrir: () => void }) {
       <div className="px-3 py-2.5 text-[13px]">
         <p className="truncate font-bold text-tinta">{foto.perfis?.nome ?? '-'}</p>
         <p className="truncate text-xs text-suave">
-          {formatarData(new Date(foto.created_at))} · {foto.tipo_treino ?? f.tipos[foto.tipo]}
+          {formatarData(new Date(foto.created_at))} ·{' '}
+          {foto.tipo_treino ? nomesDasAtividades(foto.tipo_treino) : f.tipos[foto.tipo]}
         </p>
       </div>
     </button>

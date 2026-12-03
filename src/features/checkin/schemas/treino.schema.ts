@@ -4,10 +4,12 @@ import { REFEICOES, TIPOS_TREINO, textos } from '../textos'
 const t = textos.foto
 const tipos = TIPOS_TREINO.map((x) => x.id) as [string, ...string[]]
 
-/** Treino: foto obrigatória, tipo da lista e duração opcional de 1 a 600 minutos. */
+/** Treino: foto obrigatória, uma ou mais atividades da lista (separadas por vírgula) e duração opcional de 1 a 600 minutos. */
 export const esquemaTreino = z.object({
   arquivo: z.instanceof(File, { message: t.falta }),
-  tipoTreino: z.enum(tipos, { message: t.faltaTipo }),
+  tipoTreino: z
+    .string()
+    .refine((v) => v !== '' && v.split(',').every((x) => tipos.includes(x)), t.faltaTipo),
   duracao: z
     .string()
     .trim()

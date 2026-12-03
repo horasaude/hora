@@ -10,9 +10,19 @@ type Campos = {
   setDuracao: (v: string) => void
 }
 
-/** Tipo de treino em pílulas e a duração opcional. */
+/** Liga ou desliga uma atividade no texto separado por vírgula. */
+function alternar(texto: string, item: string) {
+  const lista = texto.split(',').filter(Boolean)
+  const nova = lista.includes(item) ? lista.filter((x) => x !== item) : [...lista, item]
+  return TIPOS_TREINO.map((x) => x.id as string)
+    .filter((x) => nova.includes(x))
+    .join(',')
+}
+
+/** Atividades em pílulas (pode marcar mais de uma) e a duração opcional. */
 export function CamposTreino({ tipoTreino, setTipoTreino, duracao, setDuracao }: Campos) {
   const id = useId()
+  const marcadas = tipoTreino.split(',')
   return (
     <div className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-2">
@@ -21,22 +31,22 @@ export function CamposTreino({ tipoTreino, setTipoTreino, duracao, setDuracao }:
           {TIPOS_TREINO.map((x) => (
             <label key={x.id} className="cursor-pointer">
               <input
-                type="radio"
+                type="checkbox"
                 name={`${id}-tipo`}
                 value={x.id}
-                checked={tipoTreino === x.id}
-                onChange={() => setTipoTreino(x.id)}
+                checked={marcadas.includes(x.id)}
+                onChange={() => setTipoTreino(alternar(tipoTreino, x.id))}
                 className="peer sr-only"
               />
               <span
-                className={`brilho ${tipoTreino === x.id ? 'brilho-coral' : 'brilho-cinza'} inline-flex min-h-9 items-center rounded-full px-4 text-[13px] font-bold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ora`}
+                className={`brilho ${marcadas.includes(x.id) ? 'brilho-coral' : 'brilho-cinza'} inline-flex min-h-9 items-center rounded-full px-4 text-[13px] font-bold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ora`}
               >
                 {x.nome}
               </span>
             </label>
           ))}
         </div>
-        {tipoTreino === 'musculacao' && (
+        {marcadas.includes('musculacao') && (
           <p className="text-[13px] text-suave">{textos.musculacao}</p>
         )}
       </fieldset>

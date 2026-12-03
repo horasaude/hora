@@ -35,7 +35,10 @@ async function rodar() {
 describe('compartilhar o treino no story', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    api.fotoDoTreinoDeHoje.mockResolvedValue(new Blob(['x']))
+    api.fotoDoTreinoDeHoje.mockResolvedValue({
+      foto: new Blob(['x']),
+      atividades: 'yoga,musculacao',
+    })
     api.jaCompartilheiHoje.mockResolvedValue(false)
     api.compartilheiNoInstagram.mockResolvedValue(10)
     arte.montarArte.mockResolvedValue(new Blob(['arte']))
@@ -45,6 +48,8 @@ describe('compartilhar o treino no story', () => {
     arte.compartilharArte.mockResolvedValue('compartilhou')
     expect(await rodar()).toEqual({ pontos: 10, baixou: false })
     expect(arte.montarArte.mock.calls[0]?.[0].detalhe).toBe('4 dias seguidos · 02/12/2026')
+    expect(arte.montarArte.mock.calls[0]?.[0].atividades).toBe('Musculação + Yoga')
+    expect(arte.montarArte.mock.calls[0]?.[0].desenhos).toHaveLength(2)
   })
 
   it('cancelou: não ganha ponto', async () => {

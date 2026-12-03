@@ -1,3 +1,4 @@
+import { nomesDasAtividades } from '@/lib/atividades'
 import { useState } from 'react'
 import { BotaoBrilho, EtiquetaBrilho, Janela } from '@/components/ui'
 import { formatarDataHora } from '@/lib/datas'
@@ -26,7 +27,9 @@ function Detalhe({
         itens={[
           [f.dados.aluna, p?.apelido ? `${p.nome} (${p.apelido})` : (p?.nome ?? '-')],
           [f.dados.data, formatarDataHora(new Date(foto.created_at))],
-          ...(foto.tipo_treino ? [[f.dados.treino, foto.tipo_treino] as [string, string]] : []),
+          ...(foto.tipo_treino
+            ? [[f.dados.treino, nomesDasAtividades(foto.tipo_treino)] as [string, string]]
+            : []),
         ]}
       />
       <div className="flex flex-wrap gap-1.5">

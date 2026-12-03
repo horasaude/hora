@@ -33,8 +33,8 @@ async function musculacao(t) {
   const { esperaValor, db } = t
   await t.comoAluna(ALUNA)
   await esperaValor(
-    'musculação sem treino do app entra sem pontos',
-    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'musculacao', 40)`,
+    'musculação com outra atividade, sem treino do app, entra sem pontos',
+    `select pontos from public.fazer_checkin('treino', '${ALUNA}/t.webp', 'yoga,musculacao', 40)`,
     0,
   )
   await esperaValor(
