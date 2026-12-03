@@ -13,7 +13,8 @@ export const SUPLEMENTOS = [
 
 export const ts = {
   titulo: 'Suplementação',
-  pergunta: 'O que você tomou hoje?',
+  pergunta: 'Qual suplemento você tomou hoje?',
+  vale: (p: number) => `Marque o que você usa e ganhe ${p} pontos por dia`,
   salvar: 'Marcar suplementação',
   atualizar: 'Atualizar',
   feito: 'Suplementação marcada hoje',

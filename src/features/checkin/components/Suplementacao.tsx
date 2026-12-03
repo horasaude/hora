@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AvisoErro, BotaoBrilho, Cartao, Carregando, ErroCarregar } from '@/components/ui'
-import { useHoje } from '../hooks/useCheckin'
+import { useHoje, usePontosDoDia } from '../hooks/useCheckin'
 import { useSalvarSuplementacao, useSuplementacao } from '../hooks/useSuplementacao'
 import { SUPLEMENTOS, ts } from '../textosSuplementos'
 
@@ -51,10 +51,14 @@ function Formulario({ dia, inicial }: { dia: string; inicial: string[] }) {
 export function Suplementacao() {
   const dia = useHoje()
   const meu = useSuplementacao(dia)
+  const pontos = usePontosDoDia().data?.find((r) => r.acao === 'suplementacao')?.pontos ?? 0
   return (
     <Cartao className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[17px] font-bold text-verde-escuro">{ts.titulo}</h2>
+        <div>
+          <h2 className="text-[17px] font-bold text-verde-escuro">{ts.titulo}</h2>
+          {pontos > 0 && <p className="text-[13px] text-suave">{ts.vale(pontos)}</p>}
+        </div>
         {meu.data && meu.data.length > 0 && (
           <span className="text-[13px] font-bold text-[#167a50]">{ts.feito}</span>
         )}

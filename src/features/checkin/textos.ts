@@ -127,17 +127,20 @@ export const textos = {
     curtos: {
       sono: 'Sono',
       agua: 'Água',
-      dieta: 'Dieta',
+      dieta: 'Alimentação',
       treino: 'Treino',
       suplementacao: 'Suplementação',
     },
     suplementacao: 'Suple\u00admentação',
     sono: { nome: 'Dormi bem', sub: '7 horas ou mais' },
     agua: { nome: 'Água', copo: 'Copo de 250 ml' },
-    dieta: { nome: 'Segui o cardápio', sub: '' },
     treino: { nome: 'Treino com foto', sub: 'Tire uma foto do treino' },
-    refeicao: { nome: 'Foto da refeição', sub: 'Tire uma foto do prato' },
+    refeicao: {
+      nome: 'Foto da alimentação',
+      sub: (n: number) => `Até ${n} fotos por dia: café, almoço, lanche e jantar`,
+    },
     enviadas: (nomes: string[]) => `Enviada: ${nomes.join(', ')}`,
+    faltam: (n: number) => (n === 0 ? 'todas enviadas hoje' : n === 1 ? 'falta 1' : `faltam ${n}`),
     mini: (nome: string, feito: boolean) => `${nome}: ${feito ? 'feito' : 'não feito'}`,
     venci: {
       titulo: 'Venci o dia',

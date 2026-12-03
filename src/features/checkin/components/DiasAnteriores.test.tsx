@@ -42,7 +42,7 @@ describe('DiasAnteriores', () => {
       treinoVerificado: false,
     })
     abrir()
-    const b = await screen.findByRole('button', { name: /Segui o cardápio: marcado/ })
+    const b = await screen.findByRole('button', { name: /Alimentação: marcado/ })
     expect((b as HTMLButtonElement).disabled).toBe(true)
   })
 })

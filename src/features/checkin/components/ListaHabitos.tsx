@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { AvisoErro } from '@/components/ui'
 import { useFazerCheckin, useMeusCheckins, usePontosDoDia } from '../hooks/useCheckin'
 import { REFEICOES, textos, type Habito } from '../textos'
-import { IconeCamera, IconeDieta, IconePrato, IconeSono } from './IconesHabito'
+import { IconeCamera, IconePrato, IconeSono } from './IconesHabito'
 import { JanelaFoto } from './JanelaFoto'
 import { LinhaAgua } from './LinhaAgua'
 import { LinhaHabito } from './LinhaHabito'
@@ -22,11 +22,11 @@ const ACAO: Record<string, string> = {
 const sub = (texto: string, pontos: number) =>
   texto ? `${texto} · ${t.pontos(pontos)}` : t.pontos(pontos)
 
-/** Antes da primeira foto, os pontos; depois, quais refeições já foram enviadas hoje. */
+/** Antes da primeira foto, quantas pode enviar e os pontos; depois, quais já foram e quantas faltam. */
 const subRefeicao = (enviadas: string[], pontos: number) =>
   enviadas.length
-    ? t.enviadas(REFEICOES.filter((r) => enviadas.includes(r.id)).map((r) => r.nome))
-    : sub(t.refeicao.sub, pontos)
+    ? `${t.enviadas(REFEICOES.filter((r) => enviadas.includes(r.id)).map((r) => r.nome))} · ${t.faltam(REFEICOES.length - enviadas.length)}`
+    : sub(t.refeicao.sub(REFEICOES.length), pontos)
 
 type ComFoto = 'treino' | 'refeicao'
 
@@ -53,7 +53,7 @@ function useMarcar() {
   return { fazer, foto, setFoto, ganho, registrar, tocar }
 }
 
-/** Sono, Água, Dieta, Treino com foto e Foto da refeição (as duas abrem a câmera antes). */
+/** Sono, Água, Treino com foto e Foto da alimentação (as duas abrem a câmera antes). */
 export function ListaHabitos() {
   const meus = useMeusCheckins()
   const regras = usePontosDoDia().data ?? []
@@ -61,7 +61,7 @@ export function ListaHabitos() {
   const hoje = meus.data?.hoje ?? []
   const enviadas = meus.data?.refeicoesHoje ?? []
   const valor = (h: string) => regras.find((r) => r.acao === ACAO[h])?.pontos ?? 0
-  const linha = (tipo: 'sono' | 'dieta' | 'treino', icone: ReactNode, cor: string) => (
+  const linha = (tipo: 'sono' | 'treino', icone: ReactNode, cor: string) => (
     <LinhaHabito
       icone={icone}
       cor={cor}
@@ -81,7 +81,6 @@ export function ListaHabitos() {
       <ul className="flex flex-col gap-2.5" aria-busy={meus.isPending}>
         {linha('sono', <IconeSono className="size-6" />, 'bg-[#eee9fb] text-[#7a5cc9]')}
         <LinhaAgua feito={hoje.includes('agua')} pontos={valor('agua')} />
-        {linha('dieta', <IconeDieta className="size-6" />, 'bg-[#fde7df] text-[#c8471f]')}
         {linha('treino', <IconeCamera className="size-6" />, 'bg-[#fdf1d8] text-[#a86d05]')}
         <LinhaHabito
           icone={<IconePrato className="size-6" />}

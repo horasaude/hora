@@ -94,6 +94,11 @@ async function checkins(t) {
     `select string_agg(refeicao, ',' order by refeicao) from public.checkins where tipo = 'refeicao'`,
     'almoco,jantar',
   )
+  await esperaValor(
+    'a foto da refeição marca a alimentação do dia',
+    `select count(*)::int from public.checkins where perfil_id = '${ALUNA}' and tipo = 'dieta'`,
+    1,
+  )
   await esperaValor('ainda soma 10', soma(ALUNA), 10)
   await esperaErro(
     'aluna não insere ponto direto',
@@ -181,9 +186,9 @@ async function admin(t) {
   await esperaValor('soma continua 130', soma(ALUNA), 130)
   await t.comoAluna(ADMIN)
   await esperaValor(
-    'painel conta check-ins válidos de hoje (sem o invalidado), cada refeição conta',
+    'painel conta check-ins válidos de hoje (sem o invalidado), cada refeição e a alimentação marcada por ela',
     `select checkins_hoje from public.painel_pontos()`,
-    3,
+    4,
   )
   await esperaValor(
     'participantes do desafio com os dias cumpridos',
