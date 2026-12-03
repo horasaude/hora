@@ -43,6 +43,7 @@ import { testarStoryInstagram } from './story_instagram.test.mjs'
 import { testarTreinoMetade } from './treino_metade.test.mjs'
 import { testarTreinoProtecoes } from './treino_protecoes.test.mjs'
 import { testarBalanco } from './balanco.test.mjs'
+import { testarSuplementacao } from './suplementacao.test.mjs'
 import { testarPerfilBio } from './perfil_bio.test.mjs'
 import { testarSorteios } from './sorteios.test.mjs'
 import { testarDiasAtrasados } from './dias_atrasados.test.mjs'
@@ -81,6 +82,7 @@ const suites = [
   testarTreinoMetade,
   testarTreinoProtecoes,
   testarBalanco,
+  testarSuplementacao,
   testarPerfilBio,
   testarSorteios,
   testarDiasAtrasados,

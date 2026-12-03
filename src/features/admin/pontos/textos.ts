@@ -18,6 +18,7 @@ export const ACOES: Record<string, string> = {
   story: 'Story no app',
   story_instagram: 'Story no Instagram',
   balanco: 'Balanço do dia',
+  suplementacao: 'Suplementação do dia',
 }
 
 const POR_ITEM: Record<string, string> = {

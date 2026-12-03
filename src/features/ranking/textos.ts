@@ -45,6 +45,7 @@ export const textos = {
       desafio_checkin: 'no desafio',
       desafio_bonus: 'no bônus do desafio',
       balanco: 'no balanço do dia',
+      suplementacao: 'na suplementação do dia',
       ajuste: 'em ajuste das profissionais',
     }
     return `+${pontos} pts ${onde[acao] ?? (motivo ? `em ${motivo}` : 'na última ação')}`

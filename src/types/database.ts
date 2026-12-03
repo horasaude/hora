@@ -67,6 +67,12 @@ export type Database = {
         Update: { ativo?: boolean; created_at?: string; id?: string; nome?: string; ordem?: number }
         Relationships: []
       }
+      suplementacoes: {
+        Row: { atualizado_em: string; dia: string; itens: string[]; perfil_id: string }
+        Insert: { atualizado_em?: string; dia?: string; itens?: string[]; perfil_id: string }
+        Update: { atualizado_em?: string; dia?: string; itens?: string[]; perfil_id?: string }
+        Relationships: []
+      }
       balancos: {
         Row: {
           atualizado_em: string
@@ -3594,6 +3600,7 @@ export type Database = {
       remover_profissional: { Args: { p_perfil: string }; Returns: undefined }
       resumo_treinos: { Args: never; Returns: Json }
       retomar_treino: { Args: { p_treino: string }; Returns: Json }
+      salvar_suplementacao: { Args: { p_itens: string[] }; Returns: number }
       salvar_balanco: {
         Args: { p_fome: number | null; p_habitos: string[]; p_sono: number | null }
         Returns: number

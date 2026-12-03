@@ -4,6 +4,7 @@ import { BalancoDoDia } from '../components/BalancoDoDia'
 import { CheckinHoje } from '../components/CheckinHoje'
 import { DiasAnteriores } from '../components/DiasAnteriores'
 import { ListaHabitos } from '../components/ListaHabitos'
+import { Suplementacao } from '../components/Suplementacao'
 import { VenciODia } from '../components/VenciODia'
 import { useMeusCheckins, usePontosDoDia } from '../hooks/useCheckin'
 import { textos } from '../textos'
@@ -47,6 +48,7 @@ export function DiaPage() {
         <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-6">
             <ListaHabitos />
+            <Suplementacao />
             <BalancoDoDia />
             <VenciODia />
           </div>

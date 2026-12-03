@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useMeusCheckins } from '../hooks/useCheckin'
+import { useHoje, useMeusCheckins } from '../hooks/useCheckin'
+import { useSuplementacao } from '../hooks/useSuplementacao'
 import { textos } from '../textos'
 import { IconeAgua, IconeDieta, IconeSono, IconeSuplemento, IconeTreino } from './IconesHabito'
 
@@ -13,17 +14,20 @@ const QUATRO = [
 const CARTAO =
   'flex flex-col items-center gap-1.5 rounded-2xl border border-linha bg-white px-1 py-2.5 text-center text-[12px] leading-tight font-bold text-tinta'
 
-/** Quinto cartão: suplementação é individual, então leva para a consulta com as profissionais. */
+/** Quinto cartão: suplementação do dia, marcada dentro de Seu dia. */
 function Suplementacao() {
+  const feito = (useSuplementacao(useHoje()).data ?? []).length > 0
   return (
-    <a href="#consulta" className={CARTAO} aria-label={t.suplementacaoLeitor}>
-      <span className="grid size-9 place-items-center rounded-full bg-[#e9dcc0] text-[#8a6a2a]">
+    <Link to="/app/dia" className={CARTAO} aria-label={t.mini(t.curtos.suplementacao, feito)}>
+      <span
+        className={`grid size-9 place-items-center rounded-full transition ${feito ? 'bg-verde-vivo text-white' : 'bg-trilho text-suave'}`}
+      >
         <IconeSuplemento className="size-5" />
       </span>
       <span aria-hidden className="break-words">
         {t.suplementacao}
       </span>
-    </a>
+    </Link>
   )
 }
 
